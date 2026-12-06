@@ -1,0 +1,89 @@
+name: Sync Open VPN Intel Mirror
+
+on:
+  schedule:
+    # Run every 2 hours
+    - cron: "15 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout mirror repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch and normalize open VPN intelligence feeds
+        run: |
+          python sync_open_intel.py --out feeds --strict
+
+      - name: Commit updated feeds to repository (for jsDelivr / GitCode)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feeds/
+          if git diff --cached --quiet; then
+            echo "No feed changes."
+          else
+            git commit -m "chore: sync open vpn intel feeds"
+            git push
+          fi
+
+      # ------------------------------------------------------------------
+      # Optional 1: Upload to Aliyun OSS (domestic HTTPS direct pull)
+      # Configure GitHub Repo Secrets:
+      #   ALIYUN_OSS_ENDPOINT, ALIYUN_OSS_BUCKET, ALIYUN_OSS_AK, ALIYUN_OSS_SK
+      # ------------------------------------------------------------------
+      - name: Upload feeds to Aliyun OSS
+        if: ${{ vars.ENABLE_ALIYUN_OSS == 'true' }}
+        env:
+          ALIYUN_OSS_ENDPOINT: ${{ secrets.ALIYUN_OSS_ENDPOINT }}
+          ALIYUN_OSS_BUCKET: ${{ secrets.ALIYUN_OSS_BUCKET }}
+          ALIYUN_OSS_AK: ${{ secrets.ALIYUN_OSS_AK }}
+          ALIYUN_OSS_SK: ${{ secrets.ALIYUN_OSS_SK }}
+        run: |
+          curl -fsSL https://gosspublic.alicdn.com/ossutil/v2/2.0.5-beta.10111200/ossutil-2.0.5-beta.10111200-linux-amd64.zip -o ossutil.zip
+          unzip -q ossutil.zip
+          OSSUTIL=$(find . -name ossutil -type f | head -n1)
+          chmod +x "$OSSUTIL"
+          "$OSSUTIL" cp -rf feeds/ "oss://${ALIYUN_OSS_BUCKET}/watchtower-intel/" \
+            --endpoint "${ALIYUN_OSS_ENDPOINT}" \
+            --access-key-id "${ALIYUN_OSS_AK}" \
+            --access-key-secret "${ALIYUN_OSS_SK}"
+
+      # ------------------------------------------------------------------
+      # Optional 2: Upload to Tencent COS (domestic HTTPS direct pull)
+      # Configure GitHub Repo Secrets:
+      #   TENCENT_COS_BUCKET, TENCENT_COS_REGION, TENCENT_SECRET_ID, TENCENT_SECRET_KEY
+      # ------------------------------------------------------------------
+      - name: Upload feeds to Tencent COS
+        if: ${{ vars.ENABLE_TENCENT_COS == 'true' }}
+        env:
+          TENCENT_COS_BUCKET: ${{ secrets.TENCENT_COS_BUCKET }}
+          TENCENT_COS_REGION: ${{ secrets.TENCENT_COS_REGION }}
+          TENCENT_SECRET_ID: ${{ secrets.TENCENT_SECRET_ID }}
+          TENCENT_SECRET_KEY: ${{ secrets.TENCENT_SECRET_KEY }}
+        run: |
+          pip install -q coscmd
+          coscmd config -a "${TENCENT_SECRET_ID}" -s "${TENCENT_SECRET_KEY}" -b "${TENCENT_COS_BUCKET}" -r "${TENCENT_COS_REGION}"
+          coscmd upload -rs feeds/ watchtower-intel/
+
+      # ------------------------------------------------------------------
+      # Optional 3: Push mirror branch to GitCode (domestic Git mirror)
+      # Configure GitHub Repo Secret: GITCODE_PUSH_URL
+      # Format: https://<gitcode_user>:<gitcode_token>@gitcode.com/<owner>/<repo>.git
+      # ------------------------------------------------------------------
+      - name: Mirror repository to GitCode
+        if: ${{ vars.ENABLE_GITCODE_MIRROR == 'true' }}
+        env:
+          GITCODE_PUSH_URL: ${{ secrets.GITCODE_PUSH_URL }}
+        run: |
+          git push --force "${GITCODE_PUSH_URL}" HEAD:main
