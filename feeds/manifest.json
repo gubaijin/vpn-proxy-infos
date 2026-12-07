@@ -1,74 +1,74 @@
 {
-  "generated_at": "2026-12-07T01:51:44+00:00",
+  "generated_at": "2026-12-07T11:28:15+00:00",
   "succeeded": 4,
   "failed": 5,
   "sources": {
     "vpngate": {
       "ok": true,
-      "updated_at": "2026-12-07T01:51:42+00:00",
+      "updated_at": "2026-12-07T11:28:11+00:00",
       "files": {
         "vpngate.csv": {
-          "count": 99,
-          "bytes": 1333851,
-          "sha256": "1d9e21475b38de3c213380d91e2275b495f152fc785399702af3a90f508d9fb9"
+          "count": 98,
+          "bytes": 1320340,
+          "sha256": "c045004e3ef61c9c99a80be5f762122a663898fa58a9648ef698150436e9a327"
         },
         "vpngate.json": {
-          "count": 99,
-          "bytes": 17138,
-          "sha256": "279bd530ec14d3029650daf97bd327028b0cb059c4690aa601a0f9e69e28f689"
+          "count": 98,
+          "bytes": 16992,
+          "sha256": "dd19599cf2eda2fdd3878077ff546cac527d2de1f91aba6ff06a2274b953fa91"
         }
       }
     },
     "mullvad": {
       "ok": true,
-      "updated_at": "2026-12-07T01:51:43+00:00",
+      "updated_at": "2026-12-07T11:28:13+00:00",
       "files": {
         "mullvad.json": {
-          "count": 984,
-          "bytes": 101277,
-          "sha256": "c1a3a09e7bd2a5e21be072fabc075c916b753f5670fd3978a6ae2668c0e07bfa"
+          "count": 998,
+          "bytes": 101629,
+          "sha256": "f461571a8fb8f813fbbefe6f9b77bd07320ca4eee42469542165c2f3dfb375d1"
         }
       }
     },
     "protonvpn": {
       "ok": false,
       "last_error": "HTTPError: HTTP Error 400: Bad Request",
-      "last_attempt_at": "2026-12-07T01:51:43+00:00"
+      "last_attempt_at": "2026-12-07T11:28:13+00:00"
     },
     "nordvpn": {
       "ok": false,
       "last_error": "HTTPError: HTTP Error 404: Not Found",
-      "last_attempt_at": "2026-12-07T01:51:43+00:00"
+      "last_attempt_at": "2026-12-07T11:28:14+00:00"
     },
     "ivpn": {
       "ok": false,
       "last_error": "HTTPError: HTTP Error 404: Not Found",
-      "last_attempt_at": "2026-12-07T01:51:43+00:00"
+      "last_attempt_at": "2026-12-07T11:28:14+00:00"
     },
     "windscribe": {
       "ok": false,
       "last_error": "HTTPError: HTTP Error 404: Not Found",
-      "last_attempt_at": "2026-12-07T01:51:44+00:00"
+      "last_attempt_at": "2026-12-07T11:28:14+00:00"
     },
     "tor_exit": {
       "ok": true,
-      "updated_at": "2026-12-07T01:51:44+00:00",
+      "updated_at": "2026-12-07T11:28:15+00:00",
       "files": {
         "tor_exit.txt": {
-          "count": 1283,
-          "bytes": 18203,
-          "sha256": "6908c9b54698199da4292ed8d289272527b4656a387cc7f323977671bf212e22"
+          "count": 1281,
+          "bytes": 18175,
+          "sha256": "20a9e77562760f21b5df9d0d213ca660502ee10e49b6684918f3713b6c1d0521"
         }
       }
     },
     "az0_vpn_ip": {
       "ok": false,
       "last_error": "HTTPError: HTTP Error 404: Not Found",
-      "last_attempt_at": "2026-12-07T01:51:44+00:00"
+      "last_attempt_at": "2026-12-07T11:28:15+00:00"
     },
     "x4bnet_vpn_ipv4": {
       "ok": true,
-      "updated_at": "2026-12-07T01:51:44+00:00",
+      "updated_at": "2026-12-07T11:28:15+00:00",
       "files": {
         "x4bnet_vpn_ipv4.txt": {
           "count": 1746,
