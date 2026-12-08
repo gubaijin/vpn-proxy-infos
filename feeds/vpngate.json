@@ -1,110 +1,102 @@
 {
   "source": "vpn_gate",
-  "updated_at": "2026-12-08T01:55:01+00:00",
+  "updated_at": "2026-12-08T13:08:31+00:00",
   "nodes": [
     {
-      "server": "128.211.249.131",
-      "ip": "128.211.249.131",
-      "port": 1195,
+      "server": "219.100.37.14",
+      "ip": "219.100.37.14",
+      "port": 443,
       "protocol": "openvpn",
-      "transport": "udp",
+      "transport": "tcp",
+      "country": "JP"
+    },
+    {
+      "server": "219.100.37.85",
+      "ip": "219.100.37.85",
+      "port": 443,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "JP"
+    },
+    {
+      "server": "74.105.237.161",
+      "ip": "74.105.237.161",
+      "port": 1681,
+      "protocol": "openvpn",
+      "transport": "tcp",
       "country": "US"
     },
     {
-      "server": "219.100.37.105",
-      "ip": "219.100.37.105",
+      "server": "219.100.37.117",
+      "ip": "219.100.37.117",
       "port": 443,
       "protocol": "openvpn",
       "transport": "tcp",
       "country": "JP"
     },
     {
-      "server": "219.100.37.162",
-      "ip": "219.100.37.162",
+      "server": "219.100.37.61",
+      "ip": "219.100.37.61",
       "port": 443,
       "protocol": "openvpn",
       "transport": "tcp",
       "country": "JP"
     },
     {
-      "server": "219.100.37.161",
-      "ip": "219.100.37.161",
+      "server": "219.100.37.127",
+      "ip": "219.100.37.127",
       "port": 443,
       "protocol": "openvpn",
       "transport": "tcp",
       "country": "JP"
     },
     {
-      "server": "219.100.37.209",
-      "ip": "219.100.37.209",
+      "server": "219.100.37.95",
+      "ip": "219.100.37.95",
       "port": 443,
       "protocol": "openvpn",
       "transport": "tcp",
       "country": "JP"
     },
     {
-      "server": "219.100.37.82",
-      "ip": "219.100.37.82",
+      "server": "219.100.37.213",
+      "ip": "219.100.37.213",
       "port": 443,
       "protocol": "openvpn",
       "transport": "tcp",
       "country": "JP"
     },
     {
-      "server": "219.100.37.206",
-      "ip": "219.100.37.206",
+      "server": "219.100.37.25",
+      "ip": "219.100.37.25",
       "port": 443,
       "protocol": "openvpn",
       "transport": "tcp",
       "country": "JP"
     },
     {
-      "server": "219.100.37.1",
-      "ip": "219.100.37.1",
+      "server": "219.100.37.90",
+      "ip": "219.100.37.90",
       "port": 443,
       "protocol": "openvpn",
       "transport": "tcp",
       "country": "JP"
     },
     {
-      "server": "126.36.211.204",
-      "ip": "126.36.211.204",
-      "port": 1556,
+      "server": "113.22.125.144",
+      "ip": "113.22.125.144",
+      "port": 1343,
       "protocol": "openvpn",
       "transport": "tcp",
-      "country": "JP"
+      "country": "VN"
     },
     {
-      "server": "60.32.80.192",
-      "ip": "60.32.80.192",
-      "port": 1787,
+      "server": "115.22.223.14",
+      "ip": "115.22.223.14",
+      "port": 1762,
       "protocol": "openvpn",
       "transport": "tcp",
-      "country": "JP"
-    },
-    {
-      "server": "219.100.37.215",
-      "ip": "219.100.37.215",
-      "port": 443,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "JP"
-    },
-    {
-      "server": "111.238.189.171",
-      "ip": "111.238.189.171",
-      "port": 1214,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "JP"
-    },
-    {
-      "server": "106.168.67.207",
-      "ip": "106.168.67.207",
-      "port": 1903,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "JP"
+      "country": "KR"
     },
     {
       "server": "60.108.251.162",
@@ -115,17 +107,33 @@
       "country": "JP"
     },
     {
-      "server": "42.114.157.74",
-      "ip": "42.114.157.74",
-      "port": 1356,
+      "server": "59.135.18.252",
+      "ip": "59.135.18.252",
+      "port": 1544,
       "protocol": "openvpn",
       "transport": "tcp",
-      "country": "VN"
+      "country": "JP"
     },
     {
-      "server": "27.84.184.174",
-      "ip": "27.84.184.174",
-      "port": 1292,
+      "server": "59.6.114.202",
+      "ip": "59.6.114.202",
+      "port": 1941,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "49.48.68.185",
+      "ip": "49.48.68.185",
+      "port": 1350,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "TH"
+    },
+    {
+      "server": "175.128.18.25",
+      "ip": "175.128.18.25",
+      "port": 1740,
       "protocol": "openvpn",
       "transport": "tcp",
       "country": "JP"
@@ -139,68 +147,60 @@
       "country": "RO"
     },
     {
-      "server": "116.38.204.174",
-      "ip": "116.38.204.174",
+      "server": "121.184.45.123",
+      "ip": "121.184.45.123",
       "port": 995,
       "protocol": "openvpn",
       "transport": "tcp",
       "country": "KR"
     },
     {
-      "server": "211.221.198.244",
-      "ip": "211.221.198.244",
-      "port": 1317,
-      "protocol": "openvpn",
-      "transport": "udp",
-      "country": "KR"
-    },
-    {
-      "server": "115.179.206.241",
-      "ip": "115.179.206.241",
-      "port": 443,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "JP"
-    },
-    {
-      "server": "61.79.9.176",
-      "ip": "61.79.9.176",
-      "port": 1354,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "KR"
-    },
-    {
-      "server": "219.100.37.207",
-      "ip": "219.100.37.207",
-      "port": 443,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "JP"
-    },
-    {
-      "server": "45.152.19.83",
-      "ip": "45.152.19.83",
-      "port": 992,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "FR"
-    },
-    {
-      "server": "121.187.145.64",
-      "ip": "121.187.145.64",
+      "server": "125.139.176.169",
+      "ip": "125.139.176.169",
       "port": 995,
       "protocol": "openvpn",
       "transport": "tcp",
       "country": "KR"
     },
     {
-      "server": "100.10.83.99",
-      "ip": "100.10.83.99",
-      "port": 1437,
+      "server": "175.207.173.82",
+      "ip": "175.207.173.82",
+      "port": 995,
       "protocol": "openvpn",
       "transport": "tcp",
-      "country": "US"
+      "country": "KR"
+    },
+    {
+      "server": "219.100.37.162",
+      "ip": "219.100.37.162",
+      "port": 443,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "JP"
+    },
+    {
+      "server": "219.100.37.200",
+      "ip": "219.100.37.200",
+      "port": 443,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "JP"
+    },
+    {
+      "server": "213.109.64.130",
+      "ip": "213.109.64.130",
+      "port": 1194,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KG"
+    },
+    {
+      "server": "220.127.235.166",
+      "ip": "220.127.235.166",
+      "port": 995,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
     },
     {
       "server": "103.152.178.63",
@@ -211,52 +211,44 @@
       "country": "JP"
     },
     {
-      "server": "58.76.160.111",
-      "ip": "58.76.160.111",
-      "port": 1471,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "KR"
-    },
-    {
-      "server": "1.240.128.118",
-      "ip": "1.240.128.118",
-      "port": 1323,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "KR"
-    },
-    {
-      "server": "221.158.213.241",
-      "ip": "221.158.213.241",
-      "port": 1833,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "KR"
-    },
-    {
-      "server": "126.221.40.75",
-      "ip": "126.221.40.75",
-      "port": 1938,
+      "server": "36.2.152.214",
+      "ip": "36.2.152.214",
+      "port": 1868,
       "protocol": "openvpn",
       "transport": "tcp",
       "country": "JP"
     },
     {
-      "server": "103.198.148.130",
-      "ip": "103.198.148.130",
+      "server": "42.146.135.190",
+      "ip": "42.146.135.190",
       "port": 995,
       "protocol": "openvpn",
       "transport": "tcp",
-      "country": "MM"
+      "country": "JP"
     },
     {
-      "server": "91.236.85.5",
-      "ip": "91.236.85.5",
-      "port": 21512,
+      "server": "118.42.53.222",
+      "ip": "118.42.53.222",
+      "port": 995,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "95.26.86.232",
+      "ip": "95.26.86.232",
+      "port": 27467,
       "protocol": "openvpn",
       "transport": "udp",
-      "country": "PL"
+      "country": "RU"
+    },
+    {
+      "server": "39.123.119.109",
+      "ip": "39.123.119.109",
+      "port": 995,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
     },
     {
       "server": "121.172.192.131",
@@ -267,20 +259,28 @@
       "country": "KR"
     },
     {
-      "server": "112.167.216.2",
-      "ip": "112.167.216.2",
-      "port": 1694,
+      "server": "223.205.179.1",
+      "ip": "223.205.179.1",
+      "port": 1385,
       "protocol": "openvpn",
       "transport": "tcp",
-      "country": "KR"
+      "country": "TH"
     },
     {
-      "server": "219.101.23.84",
-      "ip": "219.101.23.84",
-      "port": 1908,
+      "server": "125.14.144.70",
+      "ip": "125.14.144.70",
+      "port": 995,
       "protocol": "openvpn",
       "transport": "tcp",
       "country": "JP"
+    },
+    {
+      "server": "183.97.71.143",
+      "ip": "183.97.71.143",
+      "port": 1716,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
     },
     {
       "server": "192.162.42.26",
@@ -291,500 +291,476 @@
       "country": "RU"
     },
     {
-      "server": "133.32.1.84",
-      "ip": "133.32.1.84",
-      "port": 27283,
+      "server": "60.91.157.48",
+      "ip": "60.91.157.48",
+      "port": 1956,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "JP"
+    },
+    {
+      "server": "220.93.160.243",
+      "ip": "220.93.160.243",
+      "port": 995,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "138.64.209.183",
+      "ip": "138.64.209.183",
+      "port": 63145,
       "protocol": "openvpn",
       "transport": "udp",
       "country": "JP"
     },
     {
-      "server": "119.230.167.41",
-      "ip": "119.230.167.41",
-      "port": 1746,
+      "server": "222.237.185.3",
+      "ip": "222.237.185.3",
+      "port": 1482,
       "protocol": "openvpn",
       "transport": "tcp",
-      "country": "JP"
+      "country": "KR"
     },
     {
-      "server": "209.226.223.201",
-      "ip": "209.226.223.201",
-      "port": 1725,
+      "server": "121.189.231.253",
+      "ip": "121.189.231.253",
+      "port": 1435,
       "protocol": "openvpn",
       "transport": "tcp",
-      "country": "CA"
+      "country": "KR"
     },
     {
-      "server": "60.104.245.143",
-      "ip": "60.104.245.143",
-      "port": 1249,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "JP"
-    },
-    {
-      "server": "153.225.98.237",
-      "ip": "153.225.98.237",
-      "port": 1994,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "JP"
-    },
-    {
-      "server": "126.11.102.122",
-      "ip": "126.11.102.122",
-      "port": 1518,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "JP"
-    },
-    {
-      "server": "27.130.37.51",
-      "ip": "27.130.37.51",
-      "port": 1882,
+      "server": "27.130.204.186",
+      "ip": "27.130.204.186",
+      "port": 1981,
       "protocol": "openvpn",
       "transport": "tcp",
       "country": "TH"
     },
     {
-      "server": "219.100.26.85",
-      "ip": "219.100.26.85",
-      "port": 1351,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "JP"
-    },
-    {
-      "server": "126.91.70.186",
-      "ip": "126.91.70.186",
-      "port": 1429,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "JP"
-    },
-    {
-      "server": "220.119.207.149",
-      "ip": "220.119.207.149",
-      "port": 1896,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "KR"
-    },
-    {
-      "server": "126.62.110.75",
-      "ip": "126.62.110.75",
-      "port": 1522,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "JP"
-    },
-    {
-      "server": "223.132.79.167",
-      "ip": "223.132.79.167",
+      "server": "113.53.124.124",
+      "ip": "113.53.124.124",
       "port": 1195,
-      "protocol": "openvpn",
-      "transport": "udp",
-      "country": "JP"
-    },
-    {
-      "server": "36.12.228.153",
-      "ip": "36.12.228.153",
-      "port": 1418,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "JP"
-    },
-    {
-      "server": "175.200.186.38",
-      "ip": "175.200.186.38",
-      "port": 1292,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "KR"
-    },
-    {
-      "server": "1.235.178.77",
-      "ip": "1.235.178.77",
-      "port": 995,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "KR"
-    },
-    {
-      "server": "183.176.251.121",
-      "ip": "183.176.251.121",
-      "port": 1448,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "JP"
-    },
-    {
-      "server": "27.130.210.134",
-      "ip": "27.130.210.134",
-      "port": 1449,
       "protocol": "openvpn",
       "transport": "udp",
       "country": "TH"
     },
     {
-      "server": "203.109.204.188",
-      "ip": "203.109.204.188",
-      "port": 1195,
-      "protocol": "openvpn",
-      "transport": "udp",
-      "country": "NZ"
-    },
-    {
-      "server": "50.67.176.122",
-      "ip": "50.67.176.122",
-      "port": 1528,
-      "protocol": "openvpn",
-      "transport": "udp",
-      "country": "CA"
-    },
-    {
-      "server": "82.64.105.160",
-      "ip": "82.64.105.160",
-      "port": 1246,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "FR"
-    },
-    {
-      "server": "152.230.201.68",
-      "ip": "152.230.201.68",
-      "port": 1992,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "CL"
-    },
-    {
-      "server": "222.147.5.142",
-      "ip": "222.147.5.142",
-      "port": 1711,
+      "server": "221.188.59.229",
+      "ip": "221.188.59.229",
+      "port": 1496,
       "protocol": "openvpn",
       "transport": "tcp",
       "country": "JP"
     },
     {
-      "server": "91.102.79.4",
-      "ip": "91.102.79.4",
-      "port": 1652,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "RU"
-    },
-    {
-      "server": "126.145.104.23",
-      "ip": "126.145.104.23",
-      "port": 1945,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "JP"
-    },
-    {
-      "server": "188.191.5.225",
-      "ip": "188.191.5.225",
-      "port": 1653,
-      "protocol": "openvpn",
-      "transport": "udp",
-      "country": "RU"
-    },
-    {
-      "server": "118.236.58.19",
-      "ip": "118.236.58.19",
-      "port": 1195,
-      "protocol": "openvpn",
-      "transport": "udp",
-      "country": "JP"
-    },
-    {
-      "server": "13.143.234.42",
-      "ip": "13.143.234.42",
-      "port": 50982,
-      "protocol": "openvpn",
-      "transport": "udp",
-      "country": "RO"
-    },
-    {
-      "server": "95.190.46.116",
-      "ip": "95.190.46.116",
+      "server": "203.243.28.54",
+      "ip": "203.243.28.54",
       "port": 995,
       "protocol": "openvpn",
       "transport": "tcp",
-      "country": "RU"
-    },
-    {
-      "server": "112.170.67.228",
-      "ip": "112.170.67.228",
-      "port": 1299,
-      "protocol": "openvpn",
-      "transport": "tcp",
       "country": "KR"
     },
     {
-      "server": "61.82.154.123",
-      "ip": "61.82.154.123",
-      "port": 34224,
-      "protocol": "openvpn",
-      "transport": "udp",
-      "country": "KR"
-    },
-    {
-      "server": "183.80.68.216",
-      "ip": "183.80.68.216",
-      "port": 43535,
-      "protocol": "openvpn",
-      "transport": "udp",
-      "country": "VN"
-    },
-    {
-      "server": "220.126.211.10",
-      "ip": "220.126.211.10",
-      "port": 1991,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "KR"
-    },
-    {
-      "server": "178.64.66.222",
-      "ip": "178.64.66.222",
-      "port": 1752,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "RU"
-    },
-    {
-      "server": "218.148.156.132",
-      "ip": "218.148.156.132",
-      "port": 1195,
-      "protocol": "openvpn",
-      "transport": "udp",
-      "country": "KR"
-    },
-    {
-      "server": "220.125.128.62",
-      "ip": "220.125.128.62",
-      "port": 1959,
-      "protocol": "openvpn",
-      "transport": "udp",
-      "country": "KR"
-    },
-    {
-      "server": "125.148.227.117",
-      "ip": "125.148.227.117",
-      "port": 1921,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "KR"
-    },
-    {
-      "server": "118.34.164.234",
-      "ip": "118.34.164.234",
-      "port": 1344,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "KR"
-    },
-    {
-      "server": "77.79.176.161",
-      "ip": "77.79.176.161",
-      "port": 1365,
-      "protocol": "openvpn",
-      "transport": "udp",
-      "country": "RU"
-    },
-    {
-      "server": "185.193.207.27",
-      "ip": "185.193.207.27",
-      "port": 3514,
-      "protocol": "openvpn",
-      "transport": "udp",
-      "country": "RU"
-    },
-    {
-      "server": "119.65.135.214",
-      "ip": "119.65.135.214",
-      "port": 1997,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "KR"
-    },
-    {
-      "server": "176.109.252.165",
-      "ip": "176.109.252.165",
-      "port": 27065,
-      "protocol": "openvpn",
-      "transport": "udp",
-      "country": "RU"
-    },
-    {
-      "server": "113.190.254.210",
-      "ip": "113.190.254.210",
-      "port": 1561,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "VN"
-    },
-    {
-      "server": "176.102.26.170",
-      "ip": "176.102.26.170",
-      "port": 1195,
-      "protocol": "openvpn",
-      "transport": "udp",
-      "country": "RU"
-    },
-    {
-      "server": "47.141.29.68",
-      "ip": "47.141.29.68",
-      "port": 1845,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "US"
-    },
-    {
-      "server": "85.234.45.93",
-      "ip": "85.234.45.93",
-      "port": 8978,
-      "protocol": "openvpn",
-      "transport": "udp",
-      "country": "RU"
-    },
-    {
-      "server": "176.118.235.255",
-      "ip": "176.118.235.255",
-      "port": 4711,
-      "protocol": "openvpn",
-      "transport": "udp",
-      "country": "RU"
-    },
-    {
-      "server": "206.83.109.149",
-      "ip": "206.83.109.149",
-      "port": 443,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "US"
-    },
-    {
-      "server": "109.126.36.140",
-      "ip": "109.126.36.140",
-      "port": 1544,
-      "protocol": "openvpn",
-      "transport": "udp",
-      "country": "RU"
-    },
-    {
-      "server": "78.62.215.221",
-      "ip": "78.62.215.221",
-      "port": 1860,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "LT"
-    },
-    {
-      "server": "151.0.23.84",
-      "ip": "151.0.23.84",
-      "port": 1786,
-      "protocol": "openvpn",
-      "transport": "udp",
-      "country": "RU"
-    },
-    {
-      "server": "153.171.71.209",
-      "ip": "153.171.71.209",
-      "port": 1508,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "JP"
-    },
-    {
-      "server": "82.140.249.47",
-      "ip": "82.140.249.47",
-      "port": 1436,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "RU"
-    },
-    {
-      "server": "90.119.225.201",
-      "ip": "90.119.225.201",
-      "port": 1532,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "FR"
-    },
-    {
-      "server": "188.168.138.149",
-      "ip": "188.168.138.149",
-      "port": 1426,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "RU"
-    },
-    {
-      "server": "121.101.66.91",
-      "ip": "121.101.66.91",
+      "server": "14.41.102.240",
+      "ip": "14.41.102.240",
       "port": 995,
       "protocol": "openvpn",
       "transport": "tcp",
-      "country": "JP"
+      "country": "KR"
     },
     {
-      "server": "150.147.43.142",
-      "ip": "150.147.43.142",
-      "port": 1489,
+      "server": "114.19.189.11",
+      "ip": "114.19.189.11",
+      "port": 1970,
       "protocol": "openvpn",
       "transport": "tcp",
       "country": "JP"
     },
     {
-      "server": "60.146.97.234",
-      "ip": "60.146.97.234",
-      "port": 1474,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "JP"
-    },
-    {
-      "server": "101.141.155.70",
-      "ip": "101.141.155.70",
-      "port": 1602,
-      "protocol": "openvpn",
-      "transport": "tcp",
-      "country": "JP"
-    },
-    {
-      "server": "175.114.178.134",
-      "ip": "175.114.178.134",
+      "server": "60.153.147.72",
+      "ip": "60.153.147.72",
       "port": 1677,
       "protocol": "openvpn",
       "transport": "tcp",
-      "country": "KR"
+      "country": "JP"
     },
     {
-      "server": "147.46.138.174",
-      "ip": "147.46.138.174",
+      "server": "180.200.18.11",
+      "ip": "180.200.18.11",
+      "port": 1717,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "JP"
+    },
+    {
+      "server": "118.240.146.167",
+      "ip": "118.240.146.167",
+      "port": 1710,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "JP"
+    },
+    {
+      "server": "150.147.53.135",
+      "ip": "150.147.53.135",
+      "port": 1386,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "JP"
+    },
+    {
+      "server": "221.166.184.188",
+      "ip": "221.166.184.188",
       "port": 995,
       "protocol": "openvpn",
       "transport": "tcp",
       "country": "KR"
     },
     {
-      "server": "150.40.105.24",
-      "ip": "150.40.105.24",
-      "port": 443,
+      "server": "60.93.146.33",
+      "ip": "60.93.146.33",
+      "port": 1767,
       "protocol": "openvpn",
       "transport": "tcp",
-      "country": "HR"
+      "country": "JP"
     },
     {
-      "server": "49.166.176.121",
-      "ip": "49.166.176.121",
-      "port": 1410,
+      "server": "222.118.226.245",
+      "ip": "222.118.226.245",
+      "port": 995,
       "protocol": "openvpn",
       "transport": "tcp",
       "country": "KR"
+    },
+    {
+      "server": "175.214.80.206",
+      "ip": "175.214.80.206",
+      "port": 33421,
+      "protocol": "openvpn",
+      "transport": "udp",
+      "country": "KR"
+    },
+    {
+      "server": "218.152.135.88",
+      "ip": "218.152.135.88",
+      "port": 995,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "59.17.35.183",
+      "ip": "59.17.35.183",
+      "port": 995,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "220.92.138.37",
+      "ip": "220.92.138.37",
+      "port": 1414,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "126.142.82.83",
+      "ip": "126.142.82.83",
+      "port": 1775,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "JP"
+    },
+    {
+      "server": "187.138.42.15",
+      "ip": "187.138.42.15",
+      "port": 995,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "MX"
+    },
+    {
+      "server": "183.101.255.114",
+      "ip": "183.101.255.114",
+      "port": 995,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "106.243.71.229",
+      "ip": "106.243.71.229",
+      "port": 1761,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "5.134.220.26",
+      "ip": "5.134.220.26",
+      "port": 1362,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "RU"
+    },
+    {
+      "server": "182.228.71.69",
+      "ip": "182.228.71.69",
+      "port": 995,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "222.109.111.249",
+      "ip": "222.109.111.249",
+      "port": 995,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "39.124.91.50",
+      "ip": "39.124.91.50",
+      "port": 1531,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "220.93.159.166",
+      "ip": "220.93.159.166",
+      "port": 995,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "112.184.241.40",
+      "ip": "112.184.241.40",
+      "port": 995,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "175.210.118.154",
+      "ip": "175.210.118.154",
+      "port": 995,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "14.133.57.43",
+      "ip": "14.133.57.43",
+      "port": 1634,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "JP"
+    },
+    {
+      "server": "58.235.123.214",
+      "ip": "58.235.123.214",
+      "port": 1324,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "14.40.19.177",
+      "ip": "14.40.19.177",
+      "port": 995,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "153.216.254.240",
+      "ip": "153.216.254.240",
+      "port": 1398,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "JP"
+    },
+    {
+      "server": "115.179.87.122",
+      "ip": "115.179.87.122",
+      "port": 1961,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "JP"
+    },
+    {
+      "server": "114.176.63.121",
+      "ip": "114.176.63.121",
+      "port": 1339,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "JP"
+    },
+    {
+      "server": "60.101.52.131",
+      "ip": "60.101.52.131",
+      "port": 1672,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "JP"
+    },
+    {
+      "server": "27.130.205.81",
+      "ip": "27.130.205.81",
+      "port": 1579,
+      "protocol": "openvpn",
+      "transport": "udp",
+      "country": "TH"
+    },
+    {
+      "server": "27.130.230.3",
+      "ip": "27.130.230.3",
+      "port": 1582,
+      "protocol": "openvpn",
+      "transport": "udp",
+      "country": "TH"
+    },
+    {
+      "server": "59.138.46.203",
+      "ip": "59.138.46.203",
+      "port": 1949,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "JP"
+    },
+    {
+      "server": "219.104.130.116",
+      "ip": "219.104.130.116",
+      "port": 27072,
+      "protocol": "openvpn",
+      "transport": "udp",
+      "country": "JP"
+    },
+    {
+      "server": "116.98.65.120",
+      "ip": "116.98.65.120",
+      "port": 1750,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "VN"
+    },
+    {
+      "server": "211.198.63.122",
+      "ip": "211.198.63.122",
+      "port": 1805,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "103.81.115.22",
+      "ip": "103.81.115.22",
+      "port": 1847,
+      "protocol": "openvpn",
+      "transport": "udp",
+      "country": "MM"
+    },
+    {
+      "server": "175.125.132.174",
+      "ip": "175.125.132.174",
+      "port": 1697,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "118.40.191.71",
+      "ip": "118.40.191.71",
+      "port": 995,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "221.162.67.165",
+      "ip": "221.162.67.165",
+      "port": 995,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "221.151.163.31",
+      "ip": "221.151.163.31",
+      "port": 1526,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "5.143.44.70",
+      "ip": "5.143.44.70",
+      "port": 1280,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "RU"
+    },
+    {
+      "server": "222.110.61.18",
+      "ip": "222.110.61.18",
+      "port": 995,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "121.148.79.97",
+      "ip": "121.148.79.97",
+      "port": 995,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "112.152.23.113",
+      "ip": "112.152.23.113",
+      "port": 1631,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "KR"
+    },
+    {
+      "server": "121.3.148.39",
+      "ip": "121.3.148.39",
+      "port": 1453,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "JP"
+    },
+    {
+      "server": "61.211.1.60",
+      "ip": "61.211.1.60",
+      "port": 1870,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "JP"
+    },
+    {
+      "server": "42.117.107.136",
+      "ip": "42.117.107.136",
+      "port": 1878,
+      "protocol": "openvpn",
+      "transport": "udp",
+      "country": "VN"
+    },
+    {
+      "server": "49.229.208.114",
+      "ip": "49.229.208.114",
+      "port": 1338,
+      "protocol": "openvpn",
+      "transport": "tcp",
+      "country": "TH"
     }
   ]
 }
