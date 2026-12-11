@@ -4,7 +4,24 @@ on:
   schedule:
     # Run every 2 hours
     - cron: "15 */2 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - "sync_open_intel.py"
+      - ".github/workflows/sync-open-intel.yml"
   workflow_dispatch:
+    inputs:
+      probe_tcp:
+        description: "Enable bounded TCP handshake liveness probing on proxy-URI feeds"
+        required: false
+        default: false
+        type: boolean
+      auto_discovery:
+        description: "Enable automated multi-channel discovery (GitHub Search + Telegram t.me/s + Open Web)"
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: write
@@ -22,14 +39,26 @@ jobs:
           python-version: "3.12"
 
       - name: Fetch and normalize open VPN intelligence feeds
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROBE_TCP: ${{ inputs.probe_tcp == true || vars.ENABLE_TCP_PROBE == 'true' }}
+          AUTO_DISCOVERY: ${{ inputs.auto_discovery != false && vars.ENABLE_AUTO_DISCOVERY != 'false' }}
         run: |
-          python sync_open_intel.py --out feeds --strict
+          EXTRA_ARGS=""
+          if [ "${PROBE_TCP}" = "true" ]; then
+            EXTRA_ARGS="${EXTRA_ARGS} --probe-tcp"
+          fi
+          if [ "${AUTO_DISCOVERY}" = "true" ]; then
+            EXTRA_ARGS="${EXTRA_ARGS} --discover-all --max-discover-repos 20 --max-active-github 35 --max-active-telegram 30 --max-active-web 20"
+          fi
+          python sync_open_intel.py --out feeds --strict ${EXTRA_ARGS}
 
       - name: Commit updated feeds to repository (for jsDelivr / GitCode)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add feeds/
+          git reset -- feeds/discovery_cache.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No feed changes."
           else

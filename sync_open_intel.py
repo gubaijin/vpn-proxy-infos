@@ -17,6 +17,7 @@ import io
 import ipaddress
 import json
 import os
+import random
 import re
 import shlex
 import socket
@@ -25,12 +26,13 @@ import textwrap
 import time
 import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
 from collections import Counter
 from collections.abc import Iterable
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 
 USER_AGENT = "Watchtower-OpenIntelMirror/1.2"
 MAX_FETCH_BYTES = 10 * 1024 * 1024
@@ -202,6 +204,24 @@ _SHARED_CDN_NETWORKS = tuple(
         "185.104.208.0/24",
         "199.207.253.0/24",
         "2a03:90c0::/32",
+        # Akamai CDN Anycast ranges
+        "2.16.0.0/13",
+        "23.32.0.0/11",
+        "23.192.0.0/11",
+        "104.64.0.0/10",
+        "184.24.0.0/13",
+        "184.50.0.0/15",
+        "184.84.0.0/14",
+        "2600:1400::/24",
+        "2a02:26f0::/32",
+        # Azure Front Door / Microsoft Edge Anycast
+        "147.243.0.0/16",
+        "2603:1061:2000::/36",
+        # Google Front End / Cloud CDN Anycast
+        "34.96.0.0/12",
+        "34.112.0.0/12",
+        "130.211.0.0/16",
+        "2600:1901::/32",
     )
 )
 _SCHEME_ALIASES = {
@@ -356,8 +376,8 @@ def _extract_plain_ips(body: bytes) -> list[str]:
             entry = f"[{ip}]:{port_num}" if ":" in ip else f"{ip}:{port_num}"
         else:
             entry = ip
-        if entry not in seen:
-            seen.add(entry)
+        if ip not in seen:
+            seen.add(ip)
             items.append(entry)
     return items
 
@@ -425,14 +445,16 @@ def sync_vpngate(body: bytes) -> dict[str, tuple[bytes, int]]:
     rows = csv.DictReader(io.StringIO(header + "".join(lines[2:-1])), strict=True)
     if not {"IP", "CountryShort", "OpenVPN_ConfigData_Base64"}.issubset(rows.fieldnames or ()):
         raise ValueError("invalid vpngate header")
+    seen_ips: set[str] = set()
     nodes = []
     for rec in rows:
         ip = _public_ip(rec.get("IP", ""))
-        if not ip or ip in _PLACEHOLDER_SERVERS or _is_shared_cdn_ip(ip):
+        if not ip or ip in seen_ips or ip in _PLACEHOLDER_SERVERS or _is_shared_cdn_ip(ip):
             continue
         ep = _openvpn_endpoint(rec.get("OpenVPN_ConfigData_Base64", ""), ip)
         if not ep:
             continue
+        seen_ips.add(ip)
         port, transport = ep
         nodes.append(
             {
@@ -1235,6 +1257,19 @@ def _extract_proxy_lines(text: str) -> list[str]:
     return [line.strip() for line in text.splitlines() if line.strip() and not line.lstrip().startswith("#")]
 
 
+def _proxy_candidate_rank(
+    key: tuple[str, int, str, str],
+    server: str,
+    hit_count: int,
+    liveness: str | None = None,
+) -> tuple[int, int, int, int, str, str, str]:
+    """Deterministic rank (smaller wins) when collapsing multiple endpoints for the same IP."""
+    ip_str, port, protocol, transport = key
+    liveness_rank = 0 if liveness == "tcp_alive" else (1 if liveness else 2)
+    server_rank = 0 if server != ip_str else 1
+    return (liveness_rank, server_rank, -hit_count, port, protocol, transport, server)
+
+
 def _normalize_parsed_proxy_entries(
     parsed_entries: list[tuple[str, bool, int, str, str]],
     *,
@@ -1304,11 +1339,12 @@ def _normalize_parsed_proxy_entries(
             key = (ip_str, port, protocol, transport)
             hit_counts[key] += 1
             prev = dedup.get(key)
-            if prev is None or (not is_literal and (prev == ip_str or server < prev)):
+            if prev is None or (server != ip_str and (prev == ip_str or server < prev)):
                 dedup[key] = server
 
     filtered_dead_tcp = 0
     selected_items = sorted(dedup.items())
+    candidates: list[tuple[tuple[str, int, str, str], str, str | None]] = []
     if probe_tcp:
         tcp_pairs = sorted({(ip_str, port) for (ip_str, port, _, transport) in dedup if transport == "tcp"})
         probe_results = _probe_tcp_endpoints_batch(
@@ -1317,7 +1353,6 @@ def _normalize_parsed_proxy_entries(
             max_workers=probe_workers,
             cache=probe_cache,
         )
-        alive_items: list[tuple[tuple[str, int, str, str], str, str]] = []
         for key, server in selected_items:
             ip_str, port, protocol, transport = key
             if transport == "tcp":
@@ -1327,10 +1362,34 @@ def _normalize_parsed_proxy_entries(
                 liveness = "tcp_alive"
             else:
                 liveness = "unprobed_udp"
-            alive_items.append((key, server, liveness))
-        if max_nodes is not None and len(alive_items) > max_nodes:
-            alive_items.sort(key=lambda item: (-hit_counts[item[0]], item[0]))
-            alive_items = sorted(alive_items[:max_nodes], key=lambda item: item[0])
+            candidates.append((key, server, liveness))
+    else:
+        candidates = [(key, server, None) for key, server in selected_items]
+
+    # Collapse to at most 1 representative record per unique public IP.
+    by_ip: dict[str, tuple[tuple[str, int, str, str], str, str | None]] = {}
+    ip_hits: Counter[str] = Counter()
+    for key, server, liveness in candidates:
+        ip_str = key[0]
+        ep_hits = hit_counts[key]
+        ip_hits[ip_str] += ep_hits
+        prev_choice = by_ip.get(ip_str)
+        if prev_choice is None:
+            by_ip[ip_str] = (key, server, liveness)
+        else:
+            prev_key, prev_server, prev_liveness = prev_choice
+            if _proxy_candidate_rank(key, server, ep_hits, liveness) < _proxy_candidate_rank(
+                prev_key, prev_server, hit_counts[prev_key], prev_liveness
+            ):
+                by_ip[ip_str] = (key, server, liveness)
+
+    deduped_same_ip = len(candidates) - len(by_ip)
+    collapsed_items = sorted(by_ip.values(), key=lambda item: item[0])
+    if max_nodes is not None and len(collapsed_items) > max_nodes:
+        collapsed_items.sort(key=lambda item: (-ip_hits[item[0][0]], item[0]))
+        collapsed_items = sorted(collapsed_items[:max_nodes], key=lambda item: item[0])
+
+    if probe_tcp:
         nodes: list[dict[str, object]] = [
             {
                 "ip": ip_str,
@@ -1340,12 +1399,9 @@ def _normalize_parsed_proxy_entries(
                 "server": server,
                 "liveness": liveness,
             }
-            for (ip_str, port, protocol, transport), server, liveness in alive_items
+            for (ip_str, port, protocol, transport), server, liveness in collapsed_items
         ]
     else:
-        if max_nodes is not None and len(selected_items) > max_nodes:
-            selected_items.sort(key=lambda item: (-hit_counts[item[0]], item[0]))
-            selected_items = sorted(selected_items[:max_nodes], key=lambda item: item[0])
         nodes = [
             {
                 "ip": ip_str,
@@ -1354,7 +1410,7 @@ def _normalize_parsed_proxy_entries(
                 "transport": transport,
                 "server": server,
             }
-            for (ip_str, port, protocol, transport), server in selected_items
+            for (ip_str, port, protocol, transport), server, _liveness in collapsed_items
         ]
 
     stats: dict[str, object] = {
@@ -1366,6 +1422,7 @@ def _normalize_parsed_proxy_entries(
         "filtered_cdn": filtered_cdn,
         "filtered_web_port": filtered_web_port,
         "filtered_dead_tcp": filtered_dead_tcp,
+        "deduped_same_ip": deduped_same_ip,
         "rejected": rejected,
         "total_nodes": len(nodes),
     }
@@ -1454,6 +1511,15 @@ def _serialize_proxy_json(
             trim_to = len(compact_nodes) - 1
         compact_nodes = compact_nodes[:trim_to]
         doc_stats["total_nodes"] = len(compact_nodes)
+        if "unique_nodes" in doc_stats:
+            doc_stats["unique_nodes"] = len(compact_nodes)
+            doc_stats["corroborated_nodes"] = sum(
+                1 for item in compact_nodes if int(item.get("source_count") or 0) >= 2
+            )
+            doc_stats["max_source_count"] = max(
+                (int(item.get("source_count") or 0) for item in compact_nodes),
+                default=0,
+            )
         payload = (
             json.dumps(
                 {"source": source_name, "updated_at": updated_at, "stats": doc_stats, "nodes": compact_nodes},
@@ -1804,9 +1870,10 @@ def build_aggregated_proxy_feed(
     feed_payloads: dict[str, list[dict[str, object]]],
     *,
     probe_tcp: bool = False,
+    max_bytes: int = MAX_FETCH_BYTES,
 ) -> tuple[bytes, int]:
-    """Merge nodes from multiple proxy aggregator feeds with cross-source corroboration metadata."""
-    merged: dict[tuple[str, int, str, str], dict[str, object]] = {}
+    """Merge nodes from multiple proxy aggregator feeds by unique IP with cross-source corroboration metadata."""
+    merged: dict[str, dict[str, object]] = {}
     total_input_nodes = 0
     active_feeds: list[str] = []
 
@@ -1820,43 +1887,71 @@ def build_aggregated_proxy_feed(
             protocol = str(rec.get("protocol") or "").strip().lower()
             transport = str(rec.get("transport") or "").strip().lower()
             server = str(rec.get("server") or ip_str).strip() or ip_str
+            liveness_raw = rec.get("liveness")
+            liveness = str(liveness_raw).strip() if isinstance(liveness_raw, str) and liveness_raw.strip() else None
             if not ip_str or port is None or not protocol or transport not in ("tcp", "udp"):
                 continue
             total_input_nodes += 1
-            key = (ip_str, port, protocol, transport)
-            bucket = merged.get(key)
+            bucket = merged.get(ip_str)
             if bucket is None:
                 bucket = {
-                    "server": server,
                     "sources": {source_name},
-                    "liveness": rec.get("liveness"),
+                    "endpoints": {},
                 }
-                merged[key] = bucket
+                merged[ip_str] = bucket
             else:
-                prev_srv = str(bucket["server"])
-                if server != ip_str and (prev_srv == ip_str or server < prev_srv):
-                    bucket["server"] = server
                 src_set = bucket["sources"]
                 if isinstance(src_set, set):
                     src_set.add(source_name)
-                if rec.get("liveness") == "tcp_alive" or not bucket.get("liveness"):
-                    if rec.get("liveness"):
-                        bucket["liveness"] = rec.get("liveness")
+
+            ep_key = (port, protocol, transport)
+            endpoints = bucket["endpoints"]
+            assert isinstance(endpoints, dict)
+            ep_meta = endpoints.get(ep_key)
+            if ep_meta is None:
+                endpoints[ep_key] = {
+                    "server": server,
+                    "sources": {source_name},
+                    "liveness": liveness,
+                }
+            else:
+                prev_srv = str(ep_meta["server"])
+                if server != ip_str and (prev_srv == ip_str or server < prev_srv):
+                    ep_meta["server"] = server
+                ep_sources = ep_meta["sources"]
+                if isinstance(ep_sources, set):
+                    ep_sources.add(source_name)
+                if liveness == "tcp_alive" or (liveness and not ep_meta.get("liveness")):
+                    ep_meta["liveness"] = liveness
 
     ranked_items: list[dict[str, object]] = []
-    for (ip_str, port, protocol, transport), meta in merged.items():
+    for ip_str, meta in merged.items():
         sources_sorted = sorted(meta["sources"]) if isinstance(meta["sources"], set) else []
+        endpoints = meta["endpoints"]
+        assert isinstance(endpoints, dict)
+        best_choice: tuple[tuple[int, int, int, int, str, str, str], int, str, str, str, str | None] | None = None
+        for (port, protocol, transport), ep_meta in endpoints.items():
+            ep_server = str(ep_meta["server"])
+            ep_sources = ep_meta["sources"]
+            ep_hits = len(ep_sources) if isinstance(ep_sources, set) else 1
+            ep_liveness = ep_meta.get("liveness")
+            ep_liveness_str = str(ep_liveness) if isinstance(ep_liveness, str) and ep_liveness else None
+            rank = _proxy_candidate_rank((ip_str, port, protocol, transport), ep_server, ep_hits, ep_liveness_str)
+            if best_choice is None or rank < best_choice[0]:
+                best_choice = (rank, port, protocol, transport, ep_server, ep_liveness_str)
+        assert best_choice is not None
+        _, port, protocol, transport, rep_server, rep_liveness = best_choice
         node_out: dict[str, object] = {
             "ip": ip_str,
             "port": port,
             "protocol": protocol,
             "transport": transport,
-            "server": meta["server"],
+            "server": rep_server,
             "source_count": len(sources_sorted),
             "sources": sources_sorted,
         }
-        if meta.get("liveness"):
-            node_out["liveness"] = meta["liveness"]
+        if rep_liveness:
+            node_out["liveness"] = rep_liveness
         ranked_items.append(node_out)
 
     ranked_items.sort(
@@ -1872,22 +1967,1495 @@ def build_aggregated_proxy_feed(
         raise ValueError("empty tg_aggregated nodes")
 
     corroborated = sum(1 for item in ranked_items if int(item["source_count"]) >= 2)
-    payload_obj = {
-        "source": "tg_aggregated",
-        "updated_at": _utcnow_iso(),
-        "stats": {
-            "feeds_succeeded": active_feeds,
-            "feed_count": len(active_feeds),
-            "total_input_nodes": total_input_nodes,
-            "unique_nodes": len(ranked_items),
-            "corroborated_nodes": corroborated,
-            "max_source_count": max((int(item["source_count"]) for item in ranked_items), default=0),
-            "probe_tcp": bool(probe_tcp),
-        },
-        "nodes": ranked_items,
+    agg_stats: dict[str, object] = {
+        "feeds_succeeded": active_feeds,
+        "feed_count": len(active_feeds),
+        "total_input_nodes": total_input_nodes,
+        "unique_nodes": len(ranked_items),
+        "corroborated_nodes": corroborated,
+        "max_source_count": max((int(item["source_count"]) for item in ranked_items), default=0),
+        "probe_tcp": bool(probe_tcp),
     }
-    content = (json.dumps(payload_obj, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-    return content, len(ranked_items)
+    return _serialize_proxy_json("tg_aggregated", ranked_items, agg_stats, max_bytes=max_bytes)
+
+
+# ---------------------------------------------------------------------------
+# Multi-format Recursive Extractor & Automated Multi-Channel Discovery
+# ---------------------------------------------------------------------------
+
+DISCOVERY_STATE_FILENAME = "discovery_state.json"
+DISCOVERY_CACHE_FILENAME = "discovery_cache.json"
+AUTO_DISCOVERED_ALL_FILENAME = "auto_discovered_all.json"
+AUTO_VERIFIED_FORMAL_FILENAME = "auto_verified_formal.json"
+AUTO_DISCOVERED_MAX_NODES = 30_000
+AUTO_VERIFIED_MAX_NODES = 20_000
+AUTO_OUTPUT_MAX_BYTES = int(9.5 * 1024 * 1024)
+MAX_DISCOVERY_SOURCES = 1500
+MAX_DISCOVERY_DEPTH = 3
+MAX_FILES_PER_REPO = 3
+MAX_BLOB_BYTES = 5 * 1024 * 1024
+MAX_BASE64_DEPTH = 3
+POISON_RATIO_THRESHOLD = 0.05
+POISON_MIN_COUNT = 10
+
+TELEGRAM_SEED_CHANNELS: tuple[str, ...] = (
+    "v2rayfree",
+    "freev2raym",
+    "v2rayng_org",
+    "v2ray_configs_pool",
+    "FreeV2rays",
+    "freenode",
+    "clashnode",
+    "v2ray_free_conf",
+    "PrivateVPNs",
+    "DirectVPN",
+    "ProxyMTProto",
+    "v2ray_configs_free",
+    "ShadowsocksM",
+    "OutlineVpnOfficial",
+    "V2rayNGn",
+    "free_proxy_001",
+)
+
+GITHUB_DISCOVERY_QUERIES: tuple[tuple[str, int], ...] = (
+    ("(v2ray OR xray OR clash OR mihomo OR sing-box) (free OR sub OR nodes OR configs)", 7),
+    ("(免费节点 OR 公益节点 OR 节点订阅) (clash OR v2ray OR sing-box)", 14),
+    ("topic:free-proxy", 14),
+    ("topic:v2ray-configs", 14),
+    ("topic:clash-config", 14),
+    ("topic:free-nodes", 14),
+    ("topic:sing-box", 14),
+)
+
+OFFICIAL_STRUCTURED_DISCOVERY_SEEDS: tuple[tuple[str, str, str], ...] = (
+    ("web:tor_onionoo", "official_api", "https://onionoo.torproject.org/summary?type=relay&running=true"),
+    ("web:ivpn_official", "official_api", "https://api.ivpn.net/v5/servers.json"),
+    ("web:surfshark_official", "official_api", "https://api.surfshark.com/v4/server/clusters"),
+)
+
+_GITHUB_TREE_INCLUDE_RE = re.compile(
+    r"(?:^|/)(?:sub|node|nodes|clash|mihomo|sing-?box|v2ray|xray|mix|mixed|all|free|proxy|proxies|vless|vmess|trojan|hy2|hysteria|ss|ssr|eternity)"
+    r"[^/]*?(?:\.(?:txt|ya?ml|json|conf|ovpn|sub|list))?$|^(?:sub|v2|nodes|mixed|Eternity)$",
+    re.IGNORECASE,
+)
+_GITHUB_TREE_EXCLUDE_RE = re.compile(
+    r"(?:^|/)(?:white[-_]|26\.txt$|rule-?provider|rulesets?|geosite|geoip|readme|license|changelog|\.github(?!/workflows)|docs/|assets/|images?/|screenshots?/)"
+    r"|\.(?:srs|mrs|png|jpe?g|gif|svg|webp|ico|pdf|zip|tar|gz|exe|apk|dmg|md|py|js|ts|go|rs|sh)$",
+    re.IGNORECASE,
+)
+_PROXY_URI_FIND_RE = re.compile(
+    r"(?:vless|vmess|trojan|ss|ssr|hy2|hysteria2|hysteria|tuic|anytls|wireguard|wg|socks5h|socks5|socks)://[^\s<>\"'`\u3000-\u303f\uff00-\uffef]+",
+    re.IGNORECASE,
+)
+_HTTP_URL_FIND_RE = re.compile(r"https?://[^\s<>\"'`)\]]+", re.IGNORECASE)
+_TG_HANDLE_RE = re.compile(r"(?:https?://)?(?:t|telegram)\.me/(?:s/)?([A-Za-z0-9_]{5,32})(?:/(\d+))?", re.IGNORECASE)
+_TG_MENTION_RE = re.compile(r"(?<![A-Za-z0-9_.-])@([A-Za-z][A-Za-z0-9_]{4,31})\b")
+_TG_EXCLUDED_HANDLES = frozenset({
+    "addstickers", "joinchat", "share", "proxy", "socks", "iv", "login", "setlanguage", "bg", "addtheme", "contact",
+})
+_TG_PROXY_KEYWORD_RE = re.compile(
+    r"(?:vless|vmess|trojan|clash|mihomo|sing-?box|hysteria|hy2|tuic|wireguard|shadowsocks|ssr|sub|订阅|节点|代理|免费|vpn|proxy|config)",
+    re.IGNORECASE,
+)
+_EXCLUDED_NON_PROXY_DOMAINS = frozenset({
+    "github.com", "avatars.githubusercontent.com", "user-images.githubusercontent.com",
+    "shields.io", "img.shields.io", "badge.fury.io", "t.me", "telegram.me", "telegram.org",
+    "youtube.com", "youtu.be", "twitter.com", "x.com", "facebook.com", "instagram.com",
+    "reddit.com", "discord.gg", "discord.com", "wikipedia.org", "cloudflare.com",
+    "microsoft.com", "apple.com", "google.com", "baidu.com", "qq.com", "bilibili.com",
+    "gnu.org", "opensource.org", "creativecommons.org", "w3.org",
+})
+_RULE_PROVIDER_URL_RE = re.compile(
+    r"(?:rule-?provider|ruleset|geosite|geoip|direct|reject|apple|google|china|lan|private|\.srs$|\.mrs$)",
+    re.IGNORECASE,
+)
+_CAPTCHA_MARKER_RE = re.compile(
+    r"(?:cf-turnstile|g-recaptcha|hcaptcha|just a moment\.\.\.|attention required!\s*\|\s*cloudflare|challenge-platform)",
+    re.IGNORECASE,
+)
+_FENCED_BLOCK_RE = re.compile(r"```[A-Za-z0-9_-]*\s*\n(.*?)```", re.DOTALL)
+_DATED_FEED_LINK_RE = re.compile(
+    r"(?:\.(?:ya?ml|txt|json|sub|conf|ovpn|xml)(?:\?|$)|/\d{6,8}\.|/(?:sub|feed|rss|atom)(?:\?|/|$)|subscribe|sitemap)",
+    re.IGNORECASE,
+)
+
+
+def _http_get_conditional(
+    url: str,
+    *,
+    timeout: int = 25,
+    etag: str | None = None,
+    last_modified: str | None = None,
+    headers: dict[str, str] | None = None,
+    max_bytes: int = MAX_BLOB_BYTES,
+) -> tuple[int, bytes | None, dict[str, str]]:
+    req_headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "application/json, text/plain, text/html, application/xml, text/xml, */*",
+    }
+    if etag:
+        req_headers["If-None-Match"] = etag
+    if last_modified:
+        req_headers["If-Modified-Since"] = last_modified
+    if headers:
+        req_headers.update(headers)
+    req = urllib.request.Request(url, headers=req_headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            status = int(getattr(resp, "status", 200) or 200)
+            resp_headers = {k.lower(): v for k, v in resp.headers.items()} if resp.headers else {}
+            data = resp.read(max_bytes + 1)
+            if len(data) > max_bytes:
+                raise ValueError(f"response exceeds {max_bytes} bytes")
+            return status, data, resp_headers
+    except urllib.error.HTTPError as exc:
+        resp_headers = {k.lower(): v for k, v in exc.headers.items()} if exc.headers else {}
+        if exc.code == 304:
+            return 304, None, resp_headers
+        raise
+
+
+def _github_api_get_json(
+    url: str,
+    *,
+    timeout: int = 25,
+    rate_state: dict[str, int] | None = None,
+) -> tuple[object, dict[str, str]]:
+    if rate_state is not None and rate_state.get("remaining", 999) < 10:
+        raise ValueError("github_rate_limit_low")
+    token = (os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or "").strip()
+    headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    status, body, resp_headers = _http_get_conditional(url, timeout=timeout, headers=headers, max_bytes=MAX_FETCH_BYTES)
+    if rate_state is not None and "x-ratelimit-remaining" in resp_headers:
+        try:
+            rate_state["remaining"] = int(resp_headers["x-ratelimit-remaining"])
+        except ValueError:
+            pass
+    if body is None or status == 304:
+        return {}, resp_headers
+    return json.loads(body.decode("utf-8-sig")), resp_headers
+
+
+def _looks_structured_text(text: str) -> bool:
+    stripped = text.lstrip()
+    if not stripped:
+        return True
+    if "://" in text or _has_clash_proxies_section(text):
+        return True
+    if stripped.startswith(("{", "[")) and ('"outbounds"' in text or '"servers"' in text or '"proxies"' in text):
+        return True
+    if "[Peer]" in text and "Endpoint" in text:
+        return True
+    if re.search(r"(?m)^\s*remote\s+\S+", text):
+        return True
+    if stripped.startswith("<") and any(tag in stripped[:512].lower() for tag in ("<rss", "<feed", "<urlset", "<html", "<!doctype")):
+        return True
+    return False
+
+
+def _unwrap_base64_layers(body: bytes, max_depth: int = MAX_BASE64_DEPTH) -> str:
+    text = body.decode("utf-8-sig", errors="replace").strip()
+    for _ in range(max_depth):
+        if not text or _looks_structured_text(text):
+            break
+        compact = re.sub(r"\s+", "", text)
+        if len(compact) < 12 or not re.fullmatch(r"[A-Za-z0-9+/=_-]+", compact):
+            break
+        try:
+            decoded = _decode_base64_flex(compact.encode("ascii")).decode("utf-8-sig", errors="strict").strip()
+        except (ValueError, UnicodeError, binascii.Error):
+            break
+        if not decoded or decoded == text:
+            break
+        text = decoded
+    return text
+
+
+def _is_poisoned_or_bogon_reason(host_raw: object) -> bool:
+    if not isinstance(host_raw, str):
+        return False
+    clean = host_raw.strip().strip("[]")
+    if not clean:
+        return False
+    try:
+        addr = ipaddress.ip_address(clean)
+    except ValueError:
+        return _is_poisoned_server_domain(clean)
+    if isinstance(addr, ipaddress.IPv6Address) and addr.ipv4_mapped:
+        addr = addr.ipv4_mapped
+    if str(addr) in _PLACEHOLDER_SERVERS:
+        return True
+    if addr.is_private or addr.is_loopback or addr.is_link_local or addr.is_multicast or addr.is_reserved:
+        return True
+    return False
+
+
+def _parse_singbox_outbounds(obj: dict) -> tuple[list[tuple[str, bool, int, str, str]], int, int, int] | None:
+    outbounds = obj.get("outbounds")
+    if not isinstance(outbounds, list):
+        return None
+    # Distinguish Sing-box (flat `type` + `server`/`server_port` or `peers`) vs Xray (`protocol` + `settings`)
+    is_singbox = any(
+        isinstance(ob, dict) and ("server" in ob or "peers" in ob or ob.get("type") in {"direct", "block", "dns", "selector", "urltest"})
+        for ob in outbounds
+    )
+    if not is_singbox:
+        return None
+    skip_types = {"direct", "block", "dns", "selector", "urltest"}
+    parsed: list[tuple[str, bool, int, str, str]] = []
+    raw_count = rejected = poison_count = 0
+    for ob in outbounds:
+        if not isinstance(ob, dict):
+            continue
+        raw_type = str(ob.get("type") or "").strip().lower()
+        if raw_type in skip_types:
+            continue
+        if raw_type == "wireguard" and isinstance(ob.get("peers"), list):
+            for peer in ob["peers"]:
+                if not isinstance(peer, dict):
+                    continue
+                raw_count += 1
+                srv, prt = peer.get("server"), peer.get("server_port")
+                ep = _normalize_server_endpoint(srv, prt, "wireguard", "udp")
+                if ep is None:
+                    rejected += 1
+                    if _is_poisoned_or_bogon_reason(srv):
+                        poison_count += 1
+                else:
+                    parsed.append(ep)
+            continue
+        protocol = _YAML_PROTOCOL_ALIASES.get(raw_type, raw_type)
+        if protocol == "shadowtls":
+            protocol = "anytls"
+        if protocol not in (_TCP_PROTOCOLS | _YAML_EXTRA_TCP_PROTOCOLS | _UDP_PROTOCOLS):
+            continue
+        raw_count += 1
+        transport = "udp" if protocol in _UDP_PROTOCOLS else "tcp"
+        tr_obj = ob.get("transport")
+        if isinstance(tr_obj, dict) and protocol in ("vmess", "vless"):
+            if str(tr_obj.get("type") or "").strip().lower() in ("quic", "kcp"):
+                transport = "udp"
+        srv = ob.get("server")
+        prt = ob.get("server_port")
+        ep = _normalize_server_endpoint(srv, prt, protocol, transport)
+        if ep is None:
+            rejected += 1
+            if _is_poisoned_or_bogon_reason(srv):
+                poison_count += 1
+        else:
+            parsed.append(ep)
+    return parsed, raw_count, rejected, poison_count
+
+
+def _parse_xray_outbounds(obj: dict) -> tuple[list[tuple[str, bool, int, str, str]], int, int, int] | None:
+    outbounds = obj.get("outbounds")
+    if not isinstance(outbounds, list):
+        return None
+    skip_protocols = {"freedom", "blackhole", "dns"}
+    parsed: list[tuple[str, bool, int, str, str]] = []
+    raw_count = rejected = poison_count = 0
+    for ob in outbounds:
+        if not isinstance(ob, dict):
+            continue
+        raw_proto = str(ob.get("protocol") or "").strip().lower()
+        if not raw_proto or raw_proto in skip_protocols:
+            continue
+        protocol = _YAML_PROTOCOL_ALIASES.get(raw_proto, raw_proto)
+        if protocol not in (_TCP_PROTOCOLS | _YAML_EXTRA_TCP_PROTOCOLS | _UDP_PROTOCOLS):
+            continue
+        settings = ob.get("settings")
+        if not isinstance(settings, dict):
+            continue
+        stream = ob.get("streamSettings") if isinstance(ob.get("streamSettings"), dict) else {}
+        net_type = str(stream.get("network") or "").strip().lower()
+        transport = "udp" if protocol in _UDP_PROTOCOLS or (protocol in ("vmess", "vless") and net_type in ("quic", "kcp")) else "tcp"
+        for list_key in ("vnext", "servers"):
+            items = settings.get(list_key)
+            if not isinstance(items, list):
+                continue
+            for item in items:
+                if not isinstance(item, dict):
+                    continue
+                raw_count += 1
+                srv = item.get("address") or item.get("server")
+                prt = item.get("port")
+                ep = _normalize_server_endpoint(srv, prt, protocol, transport)
+                if ep is None:
+                    rejected += 1
+                    if _is_poisoned_or_bogon_reason(srv):
+                        poison_count += 1
+                else:
+                    parsed.append(ep)
+    if raw_count == 0 and not parsed:
+        return None
+    return parsed, raw_count, rejected, poison_count
+
+
+def _parse_sip008_json(obj: dict) -> tuple[list[tuple[str, bool, int, str, str]], int, int, int] | None:
+    servers = obj.get("servers")
+    if not isinstance(servers, list):
+        return None
+    parsed: list[tuple[str, bool, int, str, str]] = []
+    raw_count = rejected = poison_count = 0
+    for srv_obj in servers:
+        if not isinstance(srv_obj, dict):
+            continue
+        raw_count += 1
+        srv = srv_obj.get("server")
+        prt = srv_obj.get("server_port")
+        ep = _normalize_server_endpoint(srv, prt, "ss", "tcp")
+        if ep is None:
+            rejected += 1
+            if _is_poisoned_or_bogon_reason(srv):
+                poison_count += 1
+        else:
+            parsed.append(ep)
+    return parsed, raw_count, rejected, poison_count
+
+
+def _parse_wireguard_conf(text: str) -> tuple[list[tuple[str, bool, int, str, str]], int, int, int] | None:
+    if "[Peer]" not in text or "Endpoint" not in text:
+        return None
+    parsed: list[tuple[str, bool, int, str, str]] = []
+    raw_count = rejected = poison_count = 0
+    in_peer = False
+    for raw_line in text.splitlines():
+        line = raw_line.split("#", 1)[0].split(";", 1)[0].strip()
+        if not line:
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            in_peer = line.lower() == "[peer]"
+            continue
+        if in_peer and "=" in line:
+            key, _, val = line.partition("=")
+            if key.strip().lower() == "endpoint":
+                raw_count += 1
+                hp = _split_authority_host_port(val.strip())
+                if hp is None:
+                    rejected += 1
+                else:
+                    ep = _normalize_server_endpoint(hp[0], hp[1], "wireguard", "udp")
+                    if ep is None:
+                        rejected += 1
+                        if _is_poisoned_or_bogon_reason(hp[0]):
+                            poison_count += 1
+                    else:
+                        parsed.append(ep)
+    return (parsed, raw_count, rejected, poison_count) if raw_count > 0 else None
+
+
+def _parse_ovpn_config(text: str) -> tuple[list[tuple[str, bool, int, str, str]], int, int, int] | None:
+    if not re.search(r"(?m)^\s*remote\s+\S+", text):
+        return None
+    protocol = "udp"
+    remotes: list[tuple[str, int, str | None]] = []
+    inline = ""
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith(("#", ";")):
+            continue
+        if inline:
+            if line == f"</{inline}>":
+                inline = ""
+            continue
+        tag = re.fullmatch(r"<([A-Za-z0-9_-]+)>", line)
+        if tag:
+            inline = tag[1]
+            continue
+        try:
+            parts = shlex.split(line, comments=True)
+        except ValueError:
+            continue
+        if not parts:
+            continue
+        cmd = parts[0].lower()
+        if cmd == "proto" and len(parts) >= 2:
+            p = parts[1].lower()
+            protocol = "tcp" if p.startswith("tcp") else "udp"
+        elif cmd == "remote" and len(parts) >= 2:
+            if len(remotes) >= 8:
+                continue
+            host_val = parts[1]
+            port_val = _parse_port(parts[2]) if len(parts) >= 3 else 1194
+            if port_val is None:
+                port_val = 1194
+            r_proto = None
+            if len(parts) >= 4:
+                rp = parts[3].lower()
+                r_proto = "tcp" if rp.startswith("tcp") else ("udp" if rp.startswith("udp") else None)
+            remotes.append((host_val, port_val, r_proto))
+    if not remotes:
+        return None
+    parsed: list[tuple[str, bool, int, str, str]] = []
+    raw_count = rejected = poison_count = 0
+    for host_val, port_val, r_proto in remotes:
+        raw_count += 1
+        ep = _normalize_server_endpoint(host_val, port_val, "openvpn", r_proto or protocol)
+        if ep is None:
+            rejected += 1
+            if _is_poisoned_or_bogon_reason(host_val):
+                poison_count += 1
+        else:
+            parsed.append(ep)
+    return parsed, raw_count, rejected, poison_count
+
+
+def _clean_extracted_uri(raw_uri: str) -> str:
+    uri = html.unescape(raw_uri).strip()
+    while uri and uri[-1] in ("'", '"', "`", ",", ";", ")", "]", "}", "<", ">"):
+        uri = uri[:-1]
+    return uri
+
+
+def _extract_mixed_text_entries(text: str) -> tuple[list[tuple[str, bool, int, str, str]], int, int, int]:
+    """Scan mixed text/Markdown/HTML + fenced code blocks for proxy URIs and Clash/JSON configs."""
+    parsed: list[tuple[str, bool, int, str, str]] = []
+    raw_count = rejected = poison_count = 0
+    unescaped = html.unescape(text)
+
+    for block_match in _FENCED_BLOCK_RE.finditer(unescaped):
+        block = block_match.group(1).strip()
+        if not block:
+            continue
+        if _has_clash_proxies_section(block):
+            b_entries, b_raw, b_rej = _parse_clash_yaml_proxies(block)
+            parsed.extend(b_entries)
+            raw_count += b_raw
+            rejected += b_rej
+        elif block.lstrip().startswith("{"):
+            try:
+                obj = json.loads(block)
+            except json.JSONDecodeError:
+                obj = None
+            if isinstance(obj, dict):
+                res = _parse_singbox_outbounds(obj) or _parse_xray_outbounds(obj) or _parse_sip008_json(obj)
+                if res is not None:
+                    b_entries, b_raw, b_rej, b_pois = res
+                    parsed.extend(b_entries)
+                    raw_count += b_raw
+                    rejected += b_rej
+                    poison_count += b_pois
+
+    seen_uris: set[str] = set()
+    for m in _PROXY_URI_FIND_RE.finditer(unescaped):
+        uri = _clean_extracted_uri(m.group(0))
+        if not uri or uri in seen_uris:
+            continue
+        seen_uris.add(uri)
+        raw_count += 1
+        ep = _parse_proxy_uri(uri)
+        if ep is None:
+            rejected += 1
+            scheme_body = uri.partition("://")[2].partition("#")[0].partition("?")[0]
+            hp = _split_authority_host_port(scheme_body)
+            if hp and _is_poisoned_or_bogon_reason(hp[0]):
+                poison_count += 1
+        else:
+            parsed.append(ep)
+
+    return parsed, raw_count, rejected, poison_count
+
+
+def _extract_entries_from_any_payload(body: bytes) -> tuple[list[tuple[str, bool, int, str, str]], int, int, int]:
+    """Extract credential-free proxy endpoints from Base64/YAML/Sing-box/Xray/SIP008/WG/OVPN/mixed text."""
+    text = _unwrap_base64_layers(body)
+    if not text:
+        return [], 0, 0, 0
+    stripped = text.lstrip()
+    if stripped.startswith("{"):
+        try:
+            obj = json.loads(stripped)
+        except json.JSONDecodeError:
+            obj = None
+        if isinstance(obj, dict):
+            if isinstance(obj.get("proxies"), list):
+                p_entries, p_raw, p_rej = _parse_clash_yaml_proxies(text)
+                return p_entries, p_raw, p_rej, 0
+            res = _parse_singbox_outbounds(obj) or _parse_xray_outbounds(obj) or _parse_sip008_json(obj)
+            if res is not None:
+                return res
+    if _has_clash_proxies_section(text):
+        p_entries, p_raw, p_rej = _parse_clash_yaml_proxies(text)
+        return p_entries, p_raw, p_rej, 0
+    wg_res = _parse_wireguard_conf(text)
+    if wg_res is not None:
+        return wg_res
+    ovpn_res = _parse_ovpn_config(text)
+    if ovpn_res is not None:
+        return ovpn_res
+    return _extract_mixed_text_entries(text)
+
+
+def _normalize_any_proxy_payload(
+    body: bytes,
+    *,
+    exclude_web_ports: bool = False,
+    dns_max_seconds: float = 25.0,
+    dns_max_workers: int = 24,
+    dns_max_domains: int | None = 1000,
+    max_nodes: int | None = 10_000,
+    probe_tcp: bool = False,
+    probe_timeout: float = 1.5,
+    probe_workers: int = 48,
+    dns_cache: dict[str, list[str]] | None = None,
+    probe_cache: dict[tuple[str, int], bool] | None = None,
+) -> tuple[list[dict[str, object]], dict[str, object]]:
+    parsed_entries, raw_count, rejected, poison_count = _extract_entries_from_any_payload(body)
+    if not parsed_entries and raw_count == 0:
+        return [], {"raw_lines": 0, "parsed_uris": 0, "rejected": 0, "poison_count": 0, "total_nodes": 0}
+    nodes, stats = _normalize_parsed_proxy_entries(
+        parsed_entries,
+        raw_count=raw_count,
+        rejected=rejected,
+        exclude_web_ports=exclude_web_ports,
+        dns_max_seconds=dns_max_seconds,
+        dns_max_workers=dns_max_workers,
+        dns_max_domains=dns_max_domains,
+        max_nodes=max_nodes,
+        probe_tcp=probe_tcp,
+        probe_timeout=probe_timeout,
+        probe_workers=probe_workers,
+        dns_cache=dns_cache,
+        probe_cache=probe_cache,
+    )
+    stats["poison_count"] = poison_count
+    return nodes, stats
+
+
+def _unwrap_subconverter_urls(url: str) -> list[str]:
+    """If URL is a subconverter endpoint with ?url=..., extract inner upstream URLs directly."""
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return [url]
+    if "url=" not in (parts.query or ""):
+        return [url]
+    qs = parse_qs(parts.query, max_num_fields=40)
+    raw_vals = qs.get("url") or []
+    unwrapped: list[str] = []
+    for raw_val in raw_vals:
+        for piece in unquote(raw_val).split("|"):
+            candidate = piece.strip()
+            if candidate.startswith(("http://", "https://")) and "url=" not in candidate:
+                unwrapped.append(candidate)
+    return unwrapped or [url]
+
+
+def _canonicalize_discovered_link(raw_url: str) -> tuple[str, str, str] | None:
+    """Classify an external link into (source_id, channel_type, fetch_url) or None if non-proxy/excluded."""
+    clean = _clean_extracted_uri(raw_url)
+    if not clean.startswith(("http://", "https://")):
+        return None
+    try:
+        parts = urlsplit(clean)
+    except ValueError:
+        return None
+    host = (parts.hostname or "").lower()
+    if not host or any(host == dom or host.endswith("." + dom) for dom in _EXCLUDED_NON_PROXY_DOMAINS):
+        if host not in ("t.me", "telegram.me", "github.com"):
+            return None
+    if _RULE_PROVIDER_URL_RE.search(clean) or _is_poisoned_server_domain(host):
+        return None
+    if host in ("t.me", "telegram.me"):
+        m = _TG_HANDLE_RE.match(clean)
+        if not m:
+            return None
+        handle = m.group(1).lower()
+        if handle in _TG_EXCLUDED_HANDLES or handle.endswith("bot"):
+            return None
+        return f"tg:{handle}", "tg_channel", f"https://t.me/s/{handle}"
+    if host == "raw.githubusercontent.com":
+        segs = [s for s in parts.path.split("/") if s]
+        if len(segs) < 4:
+            return None
+        owner, repo, branch = segs[0], segs[1], segs[2]
+        fpath = "/".join(segs[3:])
+        if _GITHUB_TREE_EXCLUDE_RE.search(fpath):
+            return None
+        return f"gh:{owner.lower()}/{repo.lower()}:{fpath}", "github_raw", clean
+    if host == "github.com":
+        segs = [s for s in parts.path.split("/") if s]
+        if len(segs) >= 5 and segs[2] in ("blob", "raw"):
+            owner, repo, branch = segs[0], segs[1], segs[3]
+            fpath = "/".join(segs[4:])
+            if _GITHUB_TREE_EXCLUDE_RE.search(fpath):
+                return None
+            raw_u = f"https://raw.githubusercontent.com/{owner}/{repo}/{branch}/{fpath}"
+            return f"gh:{owner.lower()}/{repo.lower()}:{fpath}", "github_raw", raw_u
+        return None
+    if host == "telegra.ph":
+        slug = parts.path.strip("/")
+        if not slug:
+            return None
+        return f"web:https://telegra.ph/{slug}", "web_page", f"https://telegra.ph/{slug}"
+    if host == "rentry.co":
+        slug = parts.path.strip("/").split("/")[0]
+        if not slug:
+            return None
+        raw_u = f"https://rentry.co/{slug}/raw"
+        return f"web:{raw_u}", "web_page", raw_u
+    if host == "pastebin.com":
+        segs = [s for s in parts.path.split("/") if s]
+        slug = segs[-1] if segs else ""
+        if not slug:
+            return None
+        raw_u = f"https://pastebin.com/raw/{slug}"
+        return f"web:{raw_u}", "web_page", raw_u
+    if host in ("gitee.com", "gitcode.com", "gitlab.com", "codeberg.org") and "/raw/" in parts.path:
+        return f"web:{clean}", "web_page", clean
+    if _DATED_FEED_LINK_RE.search(clean):
+        return f"web:{clean}", "web_page", clean
+    return None
+
+
+def _harvest_links_from_text(text: str) -> list[tuple[str, str, str]]:
+    """Extract canonicalized child sources from Markdown/HTML/plain text (unwrapping subconverters)."""
+    discovered: dict[str, tuple[str, str, str]] = {}
+    for m in _HTTP_URL_FIND_RE.finditer(html.unescape(text)):
+        raw_u = _clean_extracted_uri(m.group(0))
+        for target_u in _unwrap_subconverter_urls(raw_u):
+            item = _canonicalize_discovered_link(target_u)
+            if item is not None:
+                discovered.setdefault(item[0], item)
+    return list(discovered.values())
+
+
+def _load_discovery_state(out_dir: Path) -> dict[str, object]:
+    path = out_dir / DISCOVERY_STATE_FILENAME
+    if path.exists():
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(doc, dict) and isinstance(doc.get("sources"), dict):
+                return doc
+        except (OSError, ValueError, json.JSONDecodeError):
+            pass
+    return {"version": 1, "updated_at": _utcnow_iso(), "query_cursor": 0, "sources": {}}
+
+
+def _save_discovery_state(out_dir: Path, state: dict[str, object]) -> None:
+    sources = state.get("sources")
+    if isinstance(sources, dict) and len(sources) > MAX_DISCOVERY_SOURCES:
+        # Prune dead/cooldown oldest entries first, preserving active & blacklisted records.
+        ranked = sorted(
+            sources.items(),
+            key=lambda kv: (
+                0 if kv[1].get("status") == "dead" else (1 if kv[1].get("status") == "cooldown" else 2),
+                str(kv[1].get("last_fetched_at") or kv[1].get("first_seen_at") or ""),
+            ),
+        )
+        drop_count = len(sources) - MAX_DISCOVERY_SOURCES
+        for sid, _meta in ranked[:drop_count]:
+            sources.pop(sid, None)
+    state["version"] = 1
+    state["updated_at"] = _utcnow_iso()
+    _atomic_write(out_dir / DISCOVERY_STATE_FILENAME, (json.dumps(state, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+
+
+def _load_discovery_cache(out_dir: Path) -> dict[str, list[dict[str, object]]]:
+    path = out_dir / DISCOVERY_CACHE_FILENAME
+    if path.exists():
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(doc, dict):
+                return {str(k): v for k, v in doc.items() if isinstance(v, list)}
+        except (OSError, ValueError, json.JSONDecodeError):
+            pass
+    return {}
+
+
+def _save_discovery_cache(out_dir: Path, cache: dict[str, list[dict[str, object]]], valid_ids: set[str]) -> None:
+    trimmed = {k: v[:2000] for k, v in cache.items() if k in valid_ids and v}
+    payload = (json.dumps(trimmed, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+    if len(payload) > 8 * 1024 * 1024:
+        # Keep highest-yield sources if cache ever exceeds 8 MiB
+        by_len = sorted(trimmed.items(), key=lambda kv: -len(kv[1]))
+        kept: dict[str, list[dict[str, object]]] = {}
+        approx = 2
+        for sid, items in by_len:
+            item_bytes = len(json.dumps(items, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) + len(sid) + 8
+            if approx + item_bytes > 8 * 1024 * 1024:
+                break
+            kept[sid] = items
+            approx += item_bytes
+        payload = (json.dumps(kept, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+    _atomic_write(out_dir / DISCOVERY_CACHE_FILENAME, payload)
+
+
+def _enqueue_discovery_candidate(
+    state: dict[str, object],
+    *,
+    source_id: str,
+    channel_type: str,
+    url: str,
+    discovered_via: str,
+    depth: int,
+) -> bool:
+    if depth > MAX_DISCOVERY_DEPTH:
+        return False
+    sources = state.setdefault("sources", {})
+    assert isinstance(sources, dict)
+    if source_id in sources:
+        return False
+    sources[source_id] = {
+        "channel_type": channel_type,
+        "url": url,
+        "discovered_via": discovered_via,
+        "depth": depth,
+        "status": "candidate",
+        "etag": None,
+        "last_modified": None,
+        "last_msg_id": 0,
+        "commit_oid": None,
+        "yield_count": 0,
+        "total_yield": 0,
+        "consecutive_failures": 0,
+        "consecutive_zero_yield": 0,
+        "poison_strikes": 0,
+        "first_seen_at": _utcnow_iso(),
+        "last_fetched_at": None,
+        "last_yield_at": None,
+    }
+    return True
+
+
+def _update_source_after_fetch(
+    meta: dict[str, object],
+    *,
+    yield_count: int,
+    child_count: int,
+    raw_count: int,
+    poison_count: int,
+    failed: bool = False,
+) -> bool:
+    """Update source state machine; returns True if snapshot should be accepted (False if poisoned/failed)."""
+    now_iso = _utcnow_iso()
+    meta["last_fetched_at"] = now_iso
+    status = str(meta.get("status") or "candidate")
+    if failed:
+        fails = int(meta.get("consecutive_failures") or 0) + 1
+        meta["consecutive_failures"] = fails
+        if fails >= 5:
+            meta["status"] = "cooldown"
+        return False
+
+    meta["consecutive_failures"] = 0
+    if poison_count >= POISON_MIN_COUNT and (poison_count / max(1, raw_count)) > POISON_RATIO_THRESHOLD:
+        strikes = int(meta.get("poison_strikes") or 0) + 1
+        meta["poison_strikes"] = strikes
+        meta["status"] = "blacklisted" if strikes >= 2 else "cooldown"
+        return False
+
+    meta["yield_count"] = yield_count
+    meta["total_yield"] = int(meta.get("total_yield") or 0) + yield_count
+    if yield_count > 0:
+        meta["consecutive_zero_yield"] = 0
+        meta["last_yield_at"] = now_iso
+    else:
+        meta["consecutive_zero_yield"] = int(meta.get("consecutive_zero_yield") or 0) + 1
+
+    if status in ("candidate", "probation"):
+        if yield_count >= 3 or child_count >= 1:
+            meta["status"] = "active"
+        elif int(meta["consecutive_zero_yield"]) >= 2:
+            meta["status"] = "dead"
+        else:
+            meta["status"] = "probation"
+    elif status == "cooldown":
+        if yield_count > 0 or child_count > 0:
+            meta["status"] = "active"
+    elif status == "active":
+        last_y = str(meta.get("last_yield_at") or meta.get("first_seen_at") or "")
+        if yield_count == 0 and last_y:
+            try:
+                last_dt = datetime.fromisoformat(last_y.replace("Z", "+00:00"))
+                if datetime.now(timezone.utc) - last_dt >= timedelta(days=14):
+                    meta["status"] = "dead"
+            except ValueError:
+                pass
+    return True
+
+
+def _discover_github_sources(
+    state: dict[str, object],
+    *,
+    timeout: int = 25,
+    max_discover_repos: int = 20,
+    rate_state: dict[str, int] | None = None,
+) -> int:
+    """Query GitHub Search API + /git/trees + README.md to discover free proxy config files."""
+    if rate_state is None:
+        rate_state = {"remaining": 60}
+    cursor = int(state.get("query_cursor") or 0)
+    queries_per_run = min(3, len(GITHUB_DISCOVERY_QUERIES))
+    added_candidates = 0
+    seen_repos: set[str] = set()
+    discovered_repos: list[tuple[str, str]] = []
+
+    for offset in range(queries_per_run):
+        q_template, days = GITHUB_DISCOVERY_QUERIES[(cursor + offset) % len(GITHUB_DISCOVERY_QUERIES)]
+        since_date = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%d")
+        full_q = f"{q_template} pushed:>={since_date}"
+        url = (
+            "https://api.github.com/search/repositories?q="
+            + urllib.request.quote(full_q, safe="")
+            + "&sort=updated&order=desc&per_page=30"
+        )
+        try:
+            doc, _ = _github_api_get_json(url, timeout=timeout, rate_state=rate_state)
+        except (urllib.error.URLError, TimeoutError, ValueError, OSError, json.JSONDecodeError):
+            break
+        items = doc.get("items") if isinstance(doc, dict) else None
+        if not isinstance(items, list):
+            continue
+        for repo in items:
+            if not isinstance(repo, dict):
+                continue
+            full_name = str(repo.get("full_name") or "").strip()
+            default_branch = str(repo.get("default_branch") or "main").strip() or "main"
+            if not full_name or "/" not in full_name or full_name.lower() in seen_repos:
+                continue
+            seen_repos.add(full_name.lower())
+            discovered_repos.append((full_name, default_branch))
+            if len(discovered_repos) >= max_discover_repos:
+                break
+        if len(discovered_repos) >= max_discover_repos:
+            break
+
+    state["query_cursor"] = (cursor + queries_per_run) % len(GITHUB_DISCOVERY_QUERIES)
+
+    for full_name, default_branch in discovered_repos[:max_discover_repos]:
+        if rate_state.get("remaining", 999) < 10:
+            break
+        tree_url = f"https://api.github.com/repos/{full_name}/git/trees/{default_branch}?recursive=1"
+        try:
+            tree_doc, _ = _github_api_get_json(tree_url, timeout=timeout, rate_state=rate_state)
+        except (urllib.error.URLError, TimeoutError, ValueError, OSError, json.JSONDecodeError):
+            continue
+        tree = tree_doc.get("tree") if isinstance(tree_doc, dict) else None
+        if isinstance(tree, list):
+            chosen_paths: list[str] = []
+            for entry in tree:
+                if not isinstance(entry, dict) or entry.get("type") != "blob":
+                    continue
+                size = int(entry.get("size") or 0)
+                fpath = str(entry.get("path") or "").strip()
+                if not fpath or size <= 0 or size > MAX_BLOB_BYTES:
+                    continue
+                if _GITHUB_TREE_EXCLUDE_RE.search(fpath):
+                    continue
+                if _GITHUB_TREE_INCLUDE_RE.search(fpath):
+                    chosen_paths.append(fpath)
+            chosen_paths.sort(key=lambda p: (p.count("/"), len(p), p))
+            for fpath in chosen_paths[:MAX_FILES_PER_REPO]:
+                raw_url = f"https://raw.githubusercontent.com/{full_name}/{default_branch}/{fpath}"
+                sid = f"gh:{full_name.lower()}:{fpath}"
+                if _enqueue_discovery_candidate(
+                    state, source_id=sid, channel_type="github_raw", url=raw_url, discovered_via="github_search", depth=1
+                ):
+                    added_candidates += 1
+
+        # Zero-REST-quota README crawl to mine referenced raw/TG/paste upstream links
+        readme_url = f"https://raw.githubusercontent.com/{full_name}/{default_branch}/README.md"
+        try:
+            _st, readme_bytes, _hdrs = _http_get_conditional(readme_url, timeout=min(timeout, 12), max_bytes=512 * 1024)
+        except (urllib.error.URLError, TimeoutError, ValueError, OSError):
+            readme_bytes = None
+        if readme_bytes:
+            for c_sid, c_type, c_url in _harvest_links_from_text(readme_bytes.decode("utf-8-sig", errors="replace")):
+                if _enqueue_discovery_candidate(
+                    state, source_id=c_sid, channel_type=c_type, url=c_url, discovered_via=f"readme:{full_name}", depth=2
+                ):
+                    added_candidates += 1
+    return added_candidates
+
+
+def _parse_telegram_channel_html(
+    channel_handle: str,
+    html_bytes: bytes,
+    *,
+    last_msg_id: int = 0,
+    depth: int = 0,
+) -> tuple[bytes, int, list[tuple[str, str, str]], int]:
+    """Parse https://t.me/s/<channel> HTML into proxy payload bytes, max_msg_id, and snowballed sources."""
+    raw_html = html_bytes.decode("utf-8", errors="replace")
+    # Extract channel description for context keyword checking
+    bio_match = re.search(r'<div class="tgme_channel_info_description"[^>]*>(.*?)</div>', raw_html, re.DOTALL)
+    channel_bio = html.unescape(re.sub(r"<[^>]+>", " ", bio_match.group(1))) if bio_match else ""
+    bio_has_kw = bool(_TG_PROXY_KEYWORD_RE.search(channel_bio))
+
+    # Split message widgets via data-post="<channel>/<msg_id>"
+    post_matches = list(re.finditer(r'data-post="([^"/]+)/(\d+)"', raw_html))
+    max_msg_id = last_msg_id
+    msg_chunks: list[str] = []
+    snowballed: dict[str, tuple[str, str, str]] = {}
+
+    for idx, pm in enumerate(post_matches):
+        msg_id = int(pm.group(2))
+        if msg_id <= last_msg_id:
+            continue
+        if msg_id > max_msg_id:
+            max_msg_id = msg_id
+        start = pm.start()
+        end = post_matches[idx + 1].start() if idx + 1 < len(post_matches) else min(len(raw_html), start + 32768)
+        block = raw_html[start:end]
+
+        # Extract visible text & code blocks
+        plain_block = re.sub(r"<br\s*/?>", "\n", block, flags=re.IGNORECASE)
+        plain_block = html.unescape(re.sub(r"<[^>]+>", " ", plain_block))
+        msg_chunks.append(plain_block)
+
+        # Snowballing 1: forwarded-from links inside widget (highest precision)
+        if depth < MAX_DISCOVERY_DEPTH:
+            for fwd_m in re.finditer(r'class="tgme_widget_message_forwarded_from_name"[^>]*href="([^"]+)"', block):
+                cand = _canonicalize_discovered_link(fwd_m.group(1))
+                if cand is not None and cand[0] != f"tg:{channel_handle.lower()}":
+                    snowballed.setdefault(cand[0], cand)
+
+            # Snowballing 2: URLs (sub, raw.githubusercontent, telegra.ph, rentry, t.me)
+            for item in _harvest_links_from_text(block):
+                if item[0] != f"tg:{channel_handle.lower()}":
+                    snowballed.setdefault(item[0], item)
+
+            # Snowballing 3: @channel mentions when message or channel bio has proxy keywords
+            if bio_has_kw or _TG_PROXY_KEYWORD_RE.search(plain_block):
+                for ment in _TG_MENTION_RE.finditer(plain_block):
+                    handle = ment.group(1).lower()
+                    if handle in _TG_EXCLUDED_HANDLES or handle.endswith("bot") or handle == channel_handle.lower():
+                        continue
+                    sid = f"tg:{handle}"
+                    snowballed.setdefault(sid, (sid, "tg_channel", f"https://t.me/s/{handle}"))
+
+    combined_text = "\n".join(msg_chunks)
+    return combined_text.encode("utf-8"), max_msg_id, list(snowballed.values()), len(msg_chunks)
+
+
+def _fetch_structured_official_api(source_id: str, url: str, *, timeout: int = 25) -> tuple[list[dict[str, object]], int]:
+    """Parse Tor Onionoo / IVPN / Surfshark public server APIs into clean credential-free nodes."""
+    _status, body, _hdrs = _http_get_conditional(url, timeout=timeout)
+    if not body:
+        return [], 0
+    doc = json.loads(body.decode("utf-8-sig"))
+    nodes: list[dict[str, object]] = []
+    seen_ips: set[str] = set()
+    if source_id == "web:tor_onionoo" and isinstance(doc, dict):
+        for relay in doc.get("relays") or ():
+            if not isinstance(relay, dict):
+                continue
+            for raw_addr in relay.get("a") or ():
+                ip = _public_ip(str(raw_addr or ""))
+                if not ip or ip in seen_ips or ip in _PLACEHOLDER_SERVERS or _is_shared_cdn_ip(ip):
+                    continue
+                seen_ips.add(ip)
+                nodes.append({"ip": ip, "port": 9001, "protocol": "tor", "transport": "tcp", "server": ip})
+    elif source_id == "web:ivpn_official" and isinstance(doc, dict):
+        for wg in doc.get("wireguard") or ():
+            if not isinstance(wg, dict):
+                continue
+            for host_obj in wg.get("hosts") or ():
+                if not isinstance(host_obj, dict):
+                    continue
+                ip = _public_ip(str(host_obj.get("host") or ""))
+                if not ip or ip in seen_ips or ip in _PLACEHOLDER_SERVERS or _is_shared_cdn_ip(ip):
+                    continue
+                seen_ips.add(ip)
+                nodes.append({"ip": ip, "port": 2049, "protocol": "wireguard", "transport": "udp", "server": str(host_obj.get("hostname") or ip)})
+    elif source_id == "web:surfshark_official" and isinstance(doc, list):
+        domains = [
+            str(item.get("connectionName") or "").strip().lower()
+            for item in doc
+            if isinstance(item, dict) and item.get("connectionName")
+        ]
+        valid_domains = [d for d in domains if _is_valid_domain(d)][:400]
+        resolved = _resolve_domains_batch(valid_domains, max_workers=16, max_seconds=15.0)
+        for dom in valid_domains:
+            for ip in resolved.get(dom, []):
+                if ip in seen_ips or ip in _PLACEHOLDER_SERVERS or _is_shared_cdn_ip(ip):
+                    continue
+                seen_ips.add(ip)
+                nodes.append({"ip": ip, "port": 51820, "protocol": "wireguard", "transport": "udp", "server": dom})
+    return nodes, len(nodes)
+
+
+def _extract_feed_links_from_xml(xml_bytes: bytes, base_url: str) -> list[tuple[str, str, str]]:
+    """Extract subscription/node links from RSS, Atom, or Sitemap XML feeds."""
+    try:
+        root = ET.fromstring(xml_bytes.decode("utf-8-sig", errors="replace"))
+    except ET.ParseError:
+        return []
+    candidates: list[str] = []
+    for elem in root.iter():
+        tag = elem.tag.rsplit("}", 1)[-1].lower()
+        if tag in ("link", "loc", "guid"):
+            href = (elem.attrib.get("href") or elem.text or "").strip()
+            if href.startswith(("http://", "https://")):
+                candidates.append(href)
+        elif tag == "enclosure":
+            href = (elem.attrib.get("url") or "").strip()
+            if href.startswith(("http://", "https://")):
+                candidates.append(href)
+        elif tag in ("description", "summary", "content", "encoded") and elem.text:
+            for m in _HTTP_URL_FIND_RE.finditer(html.unescape(elem.text)):
+                candidates.append(m.group(0))
+    out: dict[str, tuple[str, str, str]] = {}
+    for u in candidates:
+        for unwrapped in _unwrap_subconverter_urls(urljoin(base_url, u)):
+            item = _canonicalize_discovered_link(unwrapped)
+            if item is not None:
+                out.setdefault(item[0], item)
+    return list(out.values())
+
+
+def run_discovery_cycle(
+    out_dir: Path,
+    *,
+    discover_github: bool = False,
+    discover_telegram: bool = False,
+    discover_web: bool = False,
+    timeout: int = 25,
+    max_discover_repos: int = 20,
+    max_active_github: int = 50,
+    max_active_telegram: int = 40,
+    max_active_web: int = 30,
+    probe_tcp: bool = False,
+    probe_timeout: float = 1.5,
+    probe_workers: int = 48,
+    dns_cache: dict[str, list[str]] | None = None,
+    probe_cache: dict[tuple[str, int], bool] | None = None,
+    pace_seconds: float = 0.2,
+) -> tuple[dict[str, list[dict[str, object]]], dict[str, str], dict[str, object]]:
+    """Run automated multi-channel source discovery & extraction, updating discovery_state.json."""
+    state = _load_discovery_state(out_dir)
+    cache = _load_discovery_cache(out_dir)
+    sources = state.setdefault("sources", {})
+    assert isinstance(sources, dict)
+    new_candidates = 0
+
+    if discover_telegram:
+        for handle in TELEGRAM_SEED_CHANNELS:
+            clean_h = handle.strip().lower()
+            if _enqueue_discovery_candidate(
+                state,
+                source_id=f"tg:{clean_h}",
+                channel_type="tg_channel",
+                url=f"https://t.me/s/{clean_h}",
+                discovered_via="seed:telegram",
+                depth=0,
+            ):
+                new_candidates += 1
+
+    if discover_web:
+        for sid, ch_type, seed_url in OFFICIAL_STRUCTURED_DISCOVERY_SEEDS:
+            if _enqueue_discovery_candidate(
+                state,
+                source_id=sid,
+                channel_type=ch_type,
+                url=seed_url,
+                discovered_via="seed:official",
+                depth=0,
+            ):
+                new_candidates += 1
+
+    if discover_github:
+        new_candidates += _discover_github_sources(
+            state,
+            timeout=timeout,
+            max_discover_repos=max_discover_repos,
+        )
+
+    def _pick_targets(channel_types: set[str], limit: int) -> list[tuple[str, dict[str, object]]]:
+        eligible = [
+            (sid, meta)
+            for sid, meta in sources.items()
+            if isinstance(meta, dict)
+            and meta.get("channel_type") in channel_types
+            and meta.get("status") not in ("dead", "blacklisted")
+        ]
+        # Prioritize untested candidates, then active sources by oldest fetch
+        eligible.sort(
+            key=lambda kv: (
+                0 if kv[1].get("status") == "candidate" else (1 if kv[1].get("status") == "probation" else 2),
+                str(kv[1].get("last_fetched_at") or ""),
+                kv[0],
+            )
+        )
+        return eligible[: max(0, limit)]
+
+    discovered_nodes: dict[str, list[dict[str, object]]] = {}
+    channel_of_source: dict[str, str] = {}
+
+    # 1. Fetch active/candidate GitHub raw sources (conditional ETag/Last-Modified)
+    if discover_github:
+        for sid, meta in _pick_targets({"github_raw"}, max_active_github):
+            channel_of_source[sid] = "github"
+            url = str(meta.get("url") or "")
+            has_cached = sid in cache and len(cache[sid]) > 0
+            try:
+                status, body, resp_hdrs = _http_get_conditional(
+                    url,
+                    timeout=timeout,
+                    etag=str(meta.get("etag")) if (has_cached and meta.get("etag")) else None,
+                    last_modified=str(meta.get("last_modified")) if (has_cached and meta.get("last_modified")) else None,
+                )
+            except (urllib.error.URLError, TimeoutError, ValueError, OSError):
+                _update_source_after_fetch(meta, yield_count=0, child_count=0, raw_count=0, poison_count=0, failed=True)
+                continue
+
+            if status == 304 and has_cached:
+                cached_list = cache[sid]
+                if _update_source_after_fetch(meta, yield_count=len(cached_list), child_count=0, raw_count=len(cached_list), poison_count=0):
+                    discovered_nodes[sid] = cached_list
+                continue
+
+            if resp_hdrs.get("etag"):
+                meta["etag"] = resp_hdrs["etag"]
+            if resp_hdrs.get("last-modified"):
+                meta["last_modified"] = resp_hdrs["last-modified"]
+            if not body:
+                _update_source_after_fetch(meta, yield_count=0, child_count=0, raw_count=0, poison_count=0)
+                continue
+
+            text_sample = body.decode("utf-8-sig", errors="replace")
+            child_added = 0
+            depth = int(meta.get("depth") or 1)
+            if depth < MAX_DISCOVERY_DEPTH:
+                for c_sid, c_type, c_url in _harvest_links_from_text(text_sample):
+                    if _enqueue_discovery_candidate(
+                        state, source_id=c_sid, channel_type=c_type, url=c_url, discovered_via=sid, depth=depth + 1
+                    ):
+                        child_added += 1
+                        new_candidates += 1
+
+            nodes, stats = _normalize_any_proxy_payload(
+                body,
+                probe_tcp=probe_tcp,
+                probe_timeout=probe_timeout,
+                probe_workers=probe_workers,
+                dns_cache=dns_cache,
+                probe_cache=probe_cache,
+            )
+            accepted = _update_source_after_fetch(
+                meta,
+                yield_count=len(nodes),
+                child_count=child_added,
+                raw_count=int(stats.get("raw_lines") or 0),
+                poison_count=int(stats.get("poison_count") or 0),
+            )
+            if accepted and nodes:
+                cache[sid] = nodes
+                discovered_nodes[sid] = nodes
+
+    # 2. Fetch Telegram t.me/s/<channel> with incremental last_msg_id cursor & snowballing
+    if discover_telegram:
+        tg_breaker_failures = 0
+        for sid, meta in _pick_targets({"tg_channel"}, max_active_telegram):
+            if tg_breaker_failures >= 5:
+                break
+            channel_of_source[sid] = "telegram"
+            url = str(meta.get("url") or "")
+            handle = sid.removeprefix("tg:")
+            try:
+                _status, body, _hdrs = _http_get_conditional(url, timeout=timeout)
+                tg_breaker_failures = 0
+            except (urllib.error.URLError, TimeoutError, ValueError, OSError):
+                tg_breaker_failures += 1
+                _update_source_after_fetch(meta, yield_count=0, child_count=0, raw_count=0, poison_count=0, failed=True)
+                continue
+
+            if not body:
+                _update_source_after_fetch(meta, yield_count=0, child_count=0, raw_count=0, poison_count=0)
+                continue
+            prev_msg_id = int(meta.get("last_msg_id") or 0)
+            depth = int(meta.get("depth") or 0)
+            payload_bytes, new_max_id, snowballed, new_msg_count = _parse_telegram_channel_html(
+                handle, body, last_msg_id=prev_msg_id, depth=depth
+            )
+            if new_max_id > prev_msg_id:
+                meta["last_msg_id"] = new_max_id
+
+            child_added = 0
+            for c_sid, c_type, c_url in snowballed:
+                if _enqueue_discovery_candidate(
+                    state, source_id=c_sid, channel_type=c_type, url=c_url, discovered_via=sid, depth=depth + 1
+                ):
+                    child_added += 1
+                    new_candidates += 1
+
+            if new_msg_count == 0 and sid in cache and cache[sid]:
+                cached_list = cache[sid]
+                if _update_source_after_fetch(meta, yield_count=len(cached_list), child_count=child_added, raw_count=len(cached_list), poison_count=0):
+                    discovered_nodes[sid] = cached_list
+            else:
+                nodes, stats = _normalize_any_proxy_payload(
+                    payload_bytes,
+                    probe_tcp=probe_tcp,
+                    probe_timeout=probe_timeout,
+                    probe_workers=probe_workers,
+                    dns_cache=dns_cache,
+                    probe_cache=probe_cache,
+                )
+                accepted = _update_source_after_fetch(
+                    meta,
+                    yield_count=len(nodes),
+                    child_count=child_added,
+                    raw_count=int(stats.get("raw_lines") or 0),
+                    poison_count=int(stats.get("poison_count") or 0),
+                )
+                if accepted and nodes:
+                    cache[sid] = nodes
+                    discovered_nodes[sid] = nodes
+            if pace_seconds > 0:
+                time.sleep(pace_seconds * random.uniform(0.5, 1.5))
+
+    # 3. Fetch Web / RSS / Paste / Official API sources (CAPTCHA-safe)
+    if discover_web:
+        for sid, meta in _pick_targets({"official_api", "web_page"}, max_active_web):
+            ch_type = str(meta.get("channel_type") or "web_page")
+            channel_of_source[sid] = "official" if ch_type == "official_api" else "web"
+            url = str(meta.get("url") or "")
+            if ch_type == "official_api":
+                try:
+                    nodes, raw_cnt = _fetch_structured_official_api(sid, url, timeout=timeout)
+                except (urllib.error.URLError, TimeoutError, ValueError, OSError, json.JSONDecodeError):
+                    _update_source_after_fetch(meta, yield_count=0, child_count=0, raw_count=0, poison_count=0, failed=True)
+                    continue
+                if _update_source_after_fetch(meta, yield_count=len(nodes), child_count=0, raw_count=raw_cnt, poison_count=0) and nodes:
+                    cache[sid] = nodes
+                    discovered_nodes[sid] = nodes
+                continue
+
+            try:
+                _status, body, _hdrs = _http_get_conditional(url, timeout=timeout)
+            except (urllib.error.URLError, TimeoutError, ValueError, OSError):
+                _update_source_after_fetch(meta, yield_count=0, child_count=0, raw_count=0, poison_count=0, failed=True)
+                continue
+            if not body:
+                _update_source_after_fetch(meta, yield_count=0, child_count=0, raw_count=0, poison_count=0)
+                continue
+            text_body = body.decode("utf-8-sig", errors="replace")
+            if _CAPTCHA_MARKER_RE.search(text_body[:8192]):
+                meta["status"] = "cooldown"
+                meta["last_fetched_at"] = _utcnow_iso()
+                continue
+
+            child_added = 0
+            depth = int(meta.get("depth") or 1)
+            stripped_body = text_body.lstrip()
+            if stripped_body.startswith("<") and any(t in stripped_body[:512].lower() for t in ("<rss", "<feed", "<urlset")):
+                if depth < MAX_DISCOVERY_DEPTH:
+                    for c_sid, c_type, c_url in _extract_feed_links_from_xml(body, url):
+                        if _enqueue_discovery_candidate(
+                            state, source_id=c_sid, channel_type=c_type, url=c_url, discovered_via=sid, depth=depth + 1
+                        ):
+                            child_added += 1
+                            new_candidates += 1
+                _update_source_after_fetch(meta, yield_count=0, child_count=child_added, raw_count=0, poison_count=0)
+                continue
+
+            if stripped_body.startswith("<") and "<html" in stripped_body[:512].lower():
+                clean_text = re.sub(r"<br\s*/?>", "\n", text_body, flags=re.IGNORECASE)
+                clean_text = html.unescape(re.sub(r"<[^>]+>", "\n", clean_text))
+                payload_bytes = clean_text.encode("utf-8")
+            else:
+                payload_bytes = body
+
+            nodes, stats = _normalize_any_proxy_payload(
+                payload_bytes,
+                probe_tcp=probe_tcp,
+                probe_timeout=probe_timeout,
+                probe_workers=probe_workers,
+                dns_cache=dns_cache,
+                probe_cache=probe_cache,
+            )
+            accepted = _update_source_after_fetch(
+                meta,
+                yield_count=len(nodes),
+                child_count=child_added,
+                raw_count=int(stats.get("raw_lines") or 0),
+                poison_count=int(stats.get("poison_count") or 0),
+            )
+            if accepted and nodes:
+                cache[sid] = nodes
+                discovered_nodes[sid] = nodes
+
+    active_count = sum(1 for m in sources.values() if isinstance(m, dict) and m.get("status") == "active")
+    by_channel: dict[str, int] = Counter()
+    for m in sources.values():
+        if isinstance(m, dict):
+            by_channel[str(m.get("channel_type") or "unknown")] += 1
+
+    _save_discovery_state(out_dir, state)
+    _save_discovery_cache(out_dir, cache, set(sources.keys()))
+    summary: dict[str, object] = {
+        "discovered_sources_total": len(sources),
+        "active_sources": active_count,
+        "new_candidates": new_candidates,
+        "fetched_with_yield": len(discovered_nodes),
+        "by_channel": dict(sorted(by_channel.items())),
+    }
+    return discovered_nodes, channel_of_source, summary
+
+
+def build_auto_tiered_feeds(
+    all_source_payloads: dict[str, list[dict[str, object]]],
+    *,
+    channel_of_source: dict[str, str] | None = None,
+    goida_nodes: list[dict[str, object]] | None = None,
+    official_nodes: dict[str, list[dict[str, object]]] | None = None,
+    probe_tcp: bool = False,
+) -> tuple[tuple[bytes, int], tuple[bytes, int] | None]:
+    """Build auto_discovered_all.json (full pool) and auto_verified_formal.json (auto_approve-ready)."""
+    channel_map = channel_of_source or {}
+    merged: dict[str, dict[str, object]] = {}
+
+    def _ingest_bucket(src_key: str, ch_type: str, nodes: list[dict[str, object]], *, is_goida: bool = False, is_official: bool = False) -> None:
+        for rec in nodes:
+            ip_str = _public_ip(str(rec.get("ip") or ""))
+            port = _parse_port(rec.get("port"))
+            protocol = str(rec.get("protocol") or "").strip().lower()
+            transport = str(rec.get("transport") or "").strip().lower()
+            server = str(rec.get("server") or ip_str or "").strip()
+            if not ip_str or ip_str in _PLACEHOLDER_SERVERS or _is_shared_cdn_ip(ip_str):
+                continue
+            if not is_official and (port is None or not protocol or transport not in ("tcp", "udp")):
+                continue
+            if server and server != ip_str and _is_poisoned_server_domain(server):
+                server = ip_str
+            liveness_raw = rec.get("liveness")
+            liveness = str(liveness_raw).strip() if isinstance(liveness_raw, str) and liveness_raw.strip() else None
+
+            bucket = merged.get(ip_str)
+            if bucket is None:
+                bucket = {
+                    "sources": {src_key},
+                    "channels": {ch_type},
+                    "goida": is_goida,
+                    "official": is_official,
+                    "endpoints": {},
+                }
+                merged[ip_str] = bucket
+            else:
+                bucket["sources"].add(src_key)
+                bucket["channels"].add(ch_type)
+                if is_goida:
+                    bucket["goida"] = True
+                if is_official:
+                    bucket["official"] = True
+
+            eff_port = port if port is not None else 0
+            eff_proto = protocol or "vpn"
+            eff_trans = transport if transport in ("tcp", "udp") else "any"
+            ep_key = (eff_port, eff_proto, eff_trans)
+            ep_meta = bucket["endpoints"].get(ep_key)
+            if ep_meta is None:
+                bucket["endpoints"][ep_key] = {"server": server or ip_str, "sources": {src_key}, "liveness": liveness}
+            else:
+                if server and server != ip_str and (ep_meta["server"] == ip_str or server < ep_meta["server"]):
+                    ep_meta["server"] = server
+                ep_meta["sources"].add(src_key)
+                if liveness == "tcp_alive" or (liveness and not ep_meta.get("liveness")):
+                    ep_meta["liveness"] = liveness
+
+    for src_key, nodes in all_source_payloads.items():
+        if nodes:
+            _ingest_bucket(src_key, channel_map.get(src_key, "github"), nodes)
+    if goida_nodes:
+        _ingest_bucket("goida_proxies", "github", goida_nodes, is_goida=True)
+    for off_key, off_list in (official_nodes or {}).items():
+        if off_list:
+            _ingest_bucket(off_key, "official", off_list, is_official=True)
+
+    all_items: list[dict[str, object]] = []
+    formal_items: list[dict[str, object]] = []
+
+    for ip_str, meta in merged.items():
+        sources_sorted = sorted(meta["sources"])
+        channels_sorted = sorted(meta["channels"])
+        endpoints = meta["endpoints"]
+        # Pick best representative endpoint (prefer non-web-port when available)
+        nonweb_eps = [(ep, em) for ep, em in endpoints.items() if ep[0] not in WEB_PORTS and ep[0] > 0]
+        pool_eps = nonweb_eps if nonweb_eps else list(endpoints.items())
+        best_choice = None
+        for ep_key, ep_meta in pool_eps:
+            ep_port, ep_proto, ep_trans = ep_key
+            ep_srv = str(ep_meta["server"])
+            ep_hits = len(ep_meta["sources"])
+            ep_live = ep_meta.get("liveness")
+            rank = _proxy_candidate_rank((ip_str, ep_port, ep_proto, ep_trans), ep_srv, ep_hits, ep_live)
+            if best_choice is None or rank < best_choice[0]:
+                best_choice = (rank, ep_port, ep_proto, ep_trans, ep_srv, ep_live)
+        assert best_choice is not None
+        _, rep_port, rep_proto, rep_trans, rep_srv, rep_live = best_choice
+
+        src_cnt = len(sources_sorted)
+        ch_cnt = len(channels_sorted)
+        is_nonweb = rep_port > 0 and rep_port not in WEB_PORTS
+        is_corroborated = src_cnt >= 2 or ch_cnt >= 2
+        if is_corroborated and is_nonweb:
+            tier = "corroborated_nonweb"
+        elif is_corroborated:
+            tier = "corroborated_webport"
+        else:
+            tier = "single_source"
+
+        node_obj: dict[str, object] = {
+            "ip": ip_str,
+            "protocol": rep_proto,
+            "transport": rep_trans,
+            "server": rep_srv,
+            "source_count": src_cnt,
+            "sources": sources_sorted[:10],
+            "channel_types": channels_sorted,
+            "verification_tier": tier,
+        }
+        if rep_port > 0:
+            node_obj["port"] = rep_port
+        if rep_live:
+            node_obj["liveness"] = rep_live
+        all_items.append(node_obj)
+
+        # Formal auto_approve eligibility: corroborated non-web-port OR goida_proxies non-web-port OR official non-CDN
+        if (is_corroborated and is_nonweb) or (meta["goida"] and is_nonweb) or meta["official"]:
+            formal_obj = dict(node_obj)
+            if meta["official"]:
+                formal_obj["verification_tier"] = "official"
+            elif meta["goida"] and not is_corroborated:
+                formal_obj["verification_tier"] = "goida_nonweb"
+            formal_items.append(formal_obj)
+
+    def _sort_key(item: dict[str, object]) -> tuple[int, int, int, str]:
+        tier = str(item.get("verification_tier") or "")
+        tier_rank = 0 if tier in ("official", "corroborated_nonweb", "goida_nonweb") else (1 if tier == "corroborated_webport" else 2)
+        live_rank = 0 if item.get("liveness") == "tcp_alive" else 1
+        return (tier_rank, -int(item.get("source_count") or 0), live_rank, str(item["ip"]))
+
+    all_items.sort(key=_sort_key)
+    all_items = all_items[:AUTO_DISCOVERED_MAX_NODES]
+    formal_items.sort(key=_sort_key)
+    formal_items = formal_items[:AUTO_VERIFIED_MAX_NODES]
+
+    all_stats: dict[str, object] = {
+        "unique_nodes": len(all_items),
+        "corroborated_nodes": sum(1 for item in all_items if int(item.get("source_count") or 0) >= 2),
+        "corroborated_nonweb_nodes": sum(1 for item in all_items if item.get("verification_tier") == "corroborated_nonweb"),
+        "max_source_count": max((int(item.get("source_count") or 0) for item in all_items), default=0),
+        "probe_tcp": bool(probe_tcp),
+    }
+    all_out = _serialize_proxy_json("auto_discovered_all", all_items, all_stats, max_bytes=AUTO_OUTPUT_MAX_BYTES)
+
+    formal_out: tuple[bytes, int] | None = None
+    if formal_items:
+        formal_stats: dict[str, object] = {
+            "unique_nodes": len(formal_items),
+            "corroborated_nonweb_nodes": sum(1 for item in formal_items if item.get("verification_tier") == "corroborated_nonweb"),
+            "official_nodes": sum(1 for item in formal_items if item.get("verification_tier") == "official"),
+            "goida_nonweb_nodes": sum(1 for item in formal_items if item.get("verification_tier") == "goida_nonweb"),
+            "probe_tcp": bool(probe_tcp),
+        }
+        formal_out = _serialize_proxy_json("auto_verified_formal", formal_items, formal_stats, max_bytes=AUTO_OUTPUT_MAX_BYTES)
+
+    return all_out, formal_out
 
 
 def _sync_plain_source(filename: str):
@@ -1991,6 +3559,66 @@ def _check_shrink_guard(
     return None
 
 
+def _write_guarded_aggregated_file(
+    out_dir: Path,
+    filename: str,
+    payload: bytes,
+    count: int,
+    aggregated_meta: dict,
+    extra_meta: dict[str, object] | None = None,
+) -> None:
+    prev_entry = aggregated_meta.get(filename)
+    prev_count = (
+        int(prev_entry["count"])
+        if (out_dir / filename).exists()
+        and isinstance(prev_entry, dict)
+        and isinstance(prev_entry.get("count"), int)
+        else _inspect_snapshot_count(out_dir / filename)
+    )
+    if (
+        prev_count is not None
+        and prev_count >= MIN_SHRINK_FLOOR
+        and count < prev_count * MIN_SHRINK_RATIO
+    ):
+        reason = (
+            f"{filename} shrunk from {prev_count} to {count} "
+            f"(< {int(MIN_SHRINK_RATIO * 100)}% of previous snapshot; kept last-known-good)"
+        )
+        aggregated_meta[filename] = {
+            **(prev_entry if isinstance(prev_entry, dict) else {}),
+            "ok": False,
+            "last_error": f"ShrinkGuardError: {reason}",
+            "last_attempt_at": _utcnow_iso(),
+        }
+        print(f"[WARN] {filename} blocked by shrink guard: {reason}", file=sys.stderr)
+        return
+
+    _atomic_write(out_dir / filename, payload)
+    meta_out: dict[str, object] = {
+        "ok": True,
+        "updated_at": _utcnow_iso(),
+        "count": count,
+        "bytes": len(payload),
+        "sha256": hashlib.sha256(payload).hexdigest(),
+    }
+    if extra_meta:
+        meta_out.update(extra_meta)
+    aggregated_meta[filename] = meta_out
+    print(f"[OK] {filename}={count}")
+
+
+def _load_cached_nodes_list(path: Path) -> list[dict[str, object]]:
+    if not path.exists():
+        return []
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(doc, dict) and isinstance(doc.get("nodes"), list):
+            return doc["nodes"]
+    except (OSError, ValueError, json.JSONDecodeError):
+        pass
+    return []
+
+
 def run_sync(
     out_dir: Path,
     selected: list[str],
@@ -1999,6 +3627,14 @@ def run_sync(
     probe_tcp: bool = False,
     probe_timeout: float = 1.5,
     probe_workers: int = 48,
+    discover_github: bool = False,
+    discover_telegram: bool = False,
+    discover_web: bool = False,
+    max_discover_repos: int = 20,
+    max_active_github: int = 50,
+    max_active_telegram: int = 40,
+    max_active_web: int = 30,
+    pace_seconds: float = 0.2,
 ) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest_path = out_dir / "manifest.json"
@@ -2014,6 +3650,7 @@ def run_sync(
     dns_cache: dict[str, list[str]] = {}
     probe_cache: dict[tuple[str, int], bool] = {}
     proxy_feed_nodes: dict[str, list[dict[str, object]]] = {}
+    synced_special_nodes: dict[str, list[dict[str, object]]] = {}
 
     succeeded = 0
     failed = 0
@@ -2064,10 +3701,13 @@ def run_sync(
                     "bytes": len(content),
                     "sha256": hashlib.sha256(content).hexdigest(),
                 }
-                if name in PROXY_AGGREGATOR_SOURCES and filename.endswith(".json"):
+                if filename.endswith(".json"):
                     doc = json.loads(content.decode("utf-8"))
                     if isinstance(doc, dict) and isinstance(doc.get("nodes"), list):
-                        proxy_feed_nodes[name] = doc["nodes"]
+                        if name in PROXY_AGGREGATOR_SOURCES:
+                            proxy_feed_nodes[name] = doc["nodes"]
+                        elif name in ("goida_proxies", "vpngate", "protonvpn"):
+                            synced_special_nodes[name] = doc["nodes"]
             results[name] = {
                 "ok": True,
                 "updated_at": _utcnow_iso(),
@@ -2086,50 +3726,87 @@ def run_sync(
             }
             print(f"[WARN] {name} failed (kept previous snapshot if any): {exc}", file=sys.stderr)
 
+    ordered_payloads: dict[str, list[dict[str, object]]] = {}
     if proxy_feed_nodes:
-        ordered_payloads = {
-            feed_key: proxy_feed_nodes[feed_key]
-            for feed_key in PROXY_AGGREGATOR_SOURCES
-            if feed_key in proxy_feed_nodes
-        }
+        selected_set = set(selected)
+        for feed_key in PROXY_AGGREGATOR_SOURCES:
+            if feed_key in proxy_feed_nodes:
+                ordered_payloads[feed_key] = proxy_feed_nodes[feed_key]
+            elif feed_key in selected_set:
+                cached_nodes = _load_cached_nodes_list(out_dir / f"{feed_key}.json")
+                if cached_nodes:
+                    ordered_payloads[feed_key] = cached_nodes
         for extra_key, extra_nodes in proxy_feed_nodes.items():
             ordered_payloads.setdefault(extra_key, extra_nodes)
         agg_bytes, agg_count = build_aggregated_proxy_feed(ordered_payloads, probe_tcp=probe_tcp)
-        prev_agg = aggregated_meta.get(AGGREGATED_PROXY_FILENAME)
-        prev_agg_count = (
-            int(prev_agg["count"])
-            if (out_dir / AGGREGATED_PROXY_FILENAME).exists()
-            and isinstance(prev_agg, dict)
-            and isinstance(prev_agg.get("count"), int)
-            else _inspect_snapshot_count(out_dir / AGGREGATED_PROXY_FILENAME)
+        _write_guarded_aggregated_file(
+            out_dir,
+            AGGREGATED_PROXY_FILENAME,
+            agg_bytes,
+            agg_count,
+            aggregated_meta,
+            extra_meta={"feeds": list(ordered_payloads.keys())},
         )
-        if (
-            prev_agg_count is not None
-            and prev_agg_count >= MIN_SHRINK_FLOOR
-            and agg_count < prev_agg_count * MIN_SHRINK_RATIO
-        ):
-            agg_reason = (
-                f"{AGGREGATED_PROXY_FILENAME} shrunk from {prev_agg_count} to {agg_count} "
-                f"(< {int(MIN_SHRINK_RATIO * 100)}% of previous snapshot; kept last-known-good)"
+
+    discovery_summary: dict[str, object] | None = None
+    if discover_github or discover_telegram or discover_web:
+        disc_nodes, disc_channels, discovery_summary = run_discovery_cycle(
+            out_dir,
+            discover_github=discover_github,
+            discover_telegram=discover_telegram,
+            discover_web=discover_web,
+            timeout=timeout,
+            max_discover_repos=max_discover_repos,
+            max_active_github=max_active_github,
+            max_active_telegram=max_active_telegram,
+            max_active_web=max_active_web,
+            probe_tcp=probe_tcp,
+            probe_timeout=probe_timeout,
+            probe_workers=probe_workers,
+            dns_cache=dns_cache,
+            probe_cache=probe_cache,
+            pace_seconds=pace_seconds,
+        )
+        # Merge fixed proxy aggregators + newly discovered sources
+        combined_payloads: dict[str, list[dict[str, object]]] = dict(ordered_payloads)
+        combined_channels: dict[str, str] = {k: "github" for k in ordered_payloads}
+        official_buckets: dict[str, list[dict[str, object]]] = {}
+        for off_key in ("vpngate", "protonvpn"):
+            off_list = synced_special_nodes.get(off_key) or _load_cached_nodes_list(out_dir / f"{off_key}.json")
+            if off_list:
+                official_buckets[off_key] = off_list
+        for sid, s_nodes in disc_nodes.items():
+            ch = disc_channels.get(sid, "web")
+            if ch == "official":
+                official_buckets[sid] = s_nodes
+            else:
+                combined_payloads[sid] = s_nodes
+                combined_channels[sid] = ch
+        goida_list = synced_special_nodes.get("goida_proxies") or _load_cached_nodes_list(out_dir / "goida_proxies.json")
+
+        if combined_payloads or goida_list or official_buckets:
+            all_out, formal_out = build_auto_tiered_feeds(
+                combined_payloads,
+                channel_of_source=combined_channels,
+                goida_nodes=goida_list,
+                official_nodes=official_buckets,
+                probe_tcp=probe_tcp,
             )
-            aggregated_meta[AGGREGATED_PROXY_FILENAME] = {
-                **(prev_agg if isinstance(prev_agg, dict) else {}),
-                "ok": False,
-                "last_error": f"ShrinkGuardError: {agg_reason}",
-                "last_attempt_at": _utcnow_iso(),
-            }
-            print(f"[WARN] tg_aggregated blocked by shrink guard: {agg_reason}", file=sys.stderr)
-        else:
-            _atomic_write(out_dir / AGGREGATED_PROXY_FILENAME, agg_bytes)
-            aggregated_meta[AGGREGATED_PROXY_FILENAME] = {
-                "ok": True,
-                "updated_at": _utcnow_iso(),
-                "count": agg_count,
-                "feeds": list(ordered_payloads.keys()),
-                "bytes": len(agg_bytes),
-                "sha256": hashlib.sha256(agg_bytes).hexdigest(),
-            }
-            print(f"[OK] tg_aggregated: {AGGREGATED_PROXY_FILENAME}={agg_count} (from {', '.join(ordered_payloads)})")
+            _write_guarded_aggregated_file(
+                out_dir,
+                AUTO_DISCOVERED_ALL_FILENAME,
+                all_out[0],
+                all_out[1],
+                aggregated_meta,
+            )
+            if formal_out is not None:
+                _write_guarded_aggregated_file(
+                    out_dir,
+                    AUTO_VERIFIED_FORMAL_FILENAME,
+                    formal_out[0],
+                    formal_out[1],
+                    aggregated_meta,
+                )
 
     manifest: dict[str, object] = {
         "generated_at": _utcnow_iso(),
@@ -2139,6 +3816,8 @@ def run_sync(
     }
     if aggregated_meta:
         manifest["aggregated"] = aggregated_meta
+    if discovery_summary is not None:
+        manifest["discovery"] = discovery_summary
     _atomic_write(manifest_path, (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     return manifest
 
@@ -2170,6 +3849,14 @@ def build_arg_parser() -> argparse.ArgumentParser:
         default=48,
         help="Max concurrent worker threads for TCP liveness probing (default: 48)",
     )
+    parser.add_argument("--discover-all", action="store_true", help="Enable automated GitHub + Telegram + Web discovery")
+    parser.add_argument("--discover-github", action="store_true", help="Enable GitHub repository/tree/README discovery")
+    parser.add_argument("--discover-telegram", action="store_true", help="Enable Telegram t.me/s/ scraping and snowballing")
+    parser.add_argument("--discover-web", action="store_true", help="Enable open web/RSS/Telegraph/Rentry/official API discovery")
+    parser.add_argument("--max-discover-repos", type=int, default=20, help="Max new GitHub repos to inspect per run (default: 20)")
+    parser.add_argument("--max-active-github", type=int, default=50, help="Max GitHub raw sources to poll per run (default: 50)")
+    parser.add_argument("--max-active-telegram", type=int, default=40, help="Max Telegram channels to poll per run (default: 40)")
+    parser.add_argument("--max-active-web", type=int, default=30, help="Max open web/RSS/official sources to poll per run (default: 30)")
     return parser
 
 
@@ -2186,6 +3873,9 @@ def main(argv: list[str] | None = None) -> int:
     unknown = [s for s in selected if s not in SOURCES]
     if unknown:
         parser.error(f"unknown sources: {', '.join(unknown)}")
+    d_gh = bool(args.discover_all or args.discover_github)
+    d_tg = bool(args.discover_all or args.discover_telegram)
+    d_web = bool(args.discover_all or args.discover_web)
     manifest = run_sync(
         Path(args.out),
         selected,
@@ -2193,8 +3883,16 @@ def main(argv: list[str] | None = None) -> int:
         probe_tcp=args.probe_tcp,
         probe_timeout=args.probe_timeout,
         probe_workers=args.probe_workers,
+        discover_github=d_gh,
+        discover_telegram=d_tg,
+        discover_web=d_web,
+        max_discover_repos=args.max_discover_repos,
+        max_active_github=args.max_active_github,
+        max_active_telegram=args.max_active_telegram,
+        max_active_web=args.max_active_web,
     )
-    if args.strict and manifest["succeeded"] == 0:
+    disc_yield = int((manifest.get("discovery") or {}).get("fetched_with_yield") or 0)
+    if args.strict and manifest["succeeded"] == 0 and disc_yield == 0:
         return 1
     return 0
 
