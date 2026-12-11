@@ -1,6 +1,6 @@
 {
   "source": "mahdibland",
-  "updated_at": "2026-12-11T14:58:04+00:00",
+  "updated_at": "2026-12-11T15:03:12+00:00",
   "stats": {
     "raw_lines": 200,
     "parsed_uris": 199,
@@ -10,8 +10,9 @@
     "filtered_cdn": 14,
     "filtered_web_port": 0,
     "filtered_dead_tcp": 0,
+    "deduped_same_ip": 7,
     "rejected": 1,
-    "total_nodes": 183
+    "total_nodes": 176
   },
   "nodes": [
     {
@@ -97,13 +98,6 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "138.199.55.243"
-    },
-    {
-      "ip": "141.193.213.20",
-      "port": 443,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "141.193.213.20"
     },
     {
       "ip": "141.193.213.20",
@@ -876,41 +870,6 @@
       "server": "5.188.181.201"
     },
     {
-      "ip": "5.188.181.201",
-      "port": 9019,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "5.188.181.201"
-    },
-    {
-      "ip": "5.188.181.201",
-      "port": 9025,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "5.188.181.201"
-    },
-    {
-      "ip": "5.188.181.201",
-      "port": 9029,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "5.188.181.201"
-    },
-    {
-      "ip": "5.188.181.201",
-      "port": 9037,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "5.188.181.201"
-    },
-    {
-      "ip": "5.188.181.201",
-      "port": 9041,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "5.188.181.201"
-    },
-    {
       "ip": "51.222.12.127",
       "port": 445,
       "protocol": "ss",
@@ -1270,13 +1229,6 @@
     {
       "ip": "84.247.155.196",
       "port": 80,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "84.247.155.196"
-    },
-    {
-      "ip": "84.247.155.196",
-      "port": 443,
       "protocol": "ss",
       "transport": "tcp",
       "server": "84.247.155.196"
