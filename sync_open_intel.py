@@ -1480,21 +1480,23 @@ def _serialize_proxy_json(
     stats: dict[str, object],
     *,
     max_bytes: int = MAX_FETCH_BYTES,
+    compact: bool = False,
 ) -> tuple[bytes, int]:
     """Serialize proxy feed payload to UTF-8 JSON while staying strictly below max_bytes."""
     doc_stats = dict(stats)
     doc_stats["total_nodes"] = len(nodes)
     updated_at = _utcnow_iso()
-    payload = (
-        json.dumps(
-            {"source": source_name, "updated_at": updated_at, "stats": doc_stats, "nodes": nodes},
-            ensure_ascii=False,
-            indent=2,
-        )
-        + "\n"
-    ).encode("utf-8")
-    if len(payload) < max_bytes:
-        return payload, len(nodes)
+    if not compact:
+        payload = (
+            json.dumps(
+                {"source": source_name, "updated_at": updated_at, "stats": doc_stats, "nodes": nodes},
+                ensure_ascii=False,
+                indent=2,
+            )
+            + "\n"
+        ).encode("utf-8")
+        if len(payload) < max_bytes:
+            return payload, len(nodes)
 
     compact_nodes = list(nodes)
     payload = (
@@ -1987,12 +1989,12 @@ DISCOVERY_STATE_FILENAME = "discovery_state.json"
 DISCOVERY_CACHE_FILENAME = "discovery_cache.json"
 AUTO_DISCOVERED_ALL_FILENAME = "auto_discovered_all.json"
 AUTO_VERIFIED_FORMAL_FILENAME = "auto_verified_formal.json"
-AUTO_DISCOVERED_MAX_NODES = 30_000
-AUTO_VERIFIED_MAX_NODES = 20_000
+AUTO_DISCOVERED_MAX_NODES = 35_000
+AUTO_VERIFIED_MAX_NODES = 25_000
 AUTO_OUTPUT_MAX_BYTES = int(9.5 * 1024 * 1024)
-MAX_DISCOVERY_SOURCES = 1500
+MAX_DISCOVERY_SOURCES = 3000
 MAX_DISCOVERY_DEPTH = 3
-MAX_FILES_PER_REPO = 3
+MAX_FILES_PER_REPO = 5
 MAX_BLOB_BYTES = 5 * 1024 * 1024
 MAX_BASE64_DEPTH = 3
 POISON_RATIO_THRESHOLD = 0.05
@@ -2015,17 +2017,64 @@ TELEGRAM_SEED_CHANNELS: tuple[str, ...] = (
     "OutlineVpnOfficial",
     "V2rayNGn",
     "free_proxy_001",
+    "v2rayng_vpnrog",
+    "v2ray_outlineir",
+    "v2rayng_fast",
+    "free_v2rayyy",
+    "vmessorg",
+    "V2ray_Alpha",
+    "v2rayngcloud",
+    "v2rayng_fa2",
+    "v2rayng_city",
+    "free4allVPN",
+    "ConfigsHUB",
+    "v2ray_swhil",
+    "v2rayng_v",
+    "Outline_Vpn",
+    "Hope_Net",
+    "VlessConfig",
+    "v2ray_collector",
+    "FreeSSR",
+    "clash_free",
+    "free_clash_nodes",
+    "v2ray_sub",
+    "DailyV2RY",
+    "v2rayng_vpnn",
 )
 
+# Keep each query <= 5 boolean operators (AND/OR/NOT) per GitHub Search API rules.
 GITHUB_DISCOVERY_QUERIES: tuple[tuple[str, int], ...] = (
-    ("(v2ray OR xray OR clash OR mihomo OR sing-box) (free OR sub OR nodes OR configs)", 7),
-    ("(免费节点 OR 公益节点 OR 节点订阅) (clash OR v2ray OR sing-box)", 14),
-    ("topic:free-proxy", 14),
-    ("topic:v2ray-configs", 14),
-    ("topic:clash-config", 14),
-    ("topic:free-nodes", 14),
-    ("topic:sing-box", 14),
+    ("v2ray free", 14),
+    ("clash free node", 14),
+    ("sing-box free OR sub", 21),
+    ("hysteria2 free OR sub", 30),
+    ("vless reality free", 21),
+    ("免费节点 clash", 21),
+    ("公益节点", 30),
+    ("免费订阅 v2ray OR clash", 21),
+    ("topic:v2ray-configs", 30),
+    ("topic:free-proxy", 30),
+    ("topic:clash-config", 30),
+    ("topic:free-nodes", 30),
+    ("topic:v2ray-sub", 30),
+    ("shadowsocks free sub", 30),
 )
+
+_SKIP_DISCOVERY_REPOS = frozenset({
+    "gubaijin/vpn-proxy-infos",
+    "barry-far/v2ray-configs",
+    "mahdibland/v2rayaggregator",
+    "epodonios/v2ray-configs",
+    "ripaojiedian/freenode",
+    "aiboboxx/v2rayfree",
+    "surfboardv2ray/tgparse",
+    "secops-institute/tor-ip-addresses",
+    "joe12387/open-source-vpn-ip-lists",
+    "x4bnet/lists_vpn",
+    "firehol/blocklist-ipsets",
+    "thespeedx/proxy-list",
+    "tn3w/protonvpn-ips",
+})
 
 OFFICIAL_STRUCTURED_DISCOVERY_SEEDS: tuple[tuple[str, str, str], ...] = (
     ("web:tor_onionoo", "official_api", "https://onionoo.torproject.org/summary?type=relay&running=true"),
@@ -2120,8 +2169,9 @@ def _github_api_get_json(
     *,
     timeout: int = 25,
     rate_state: dict[str, int] | None = None,
+    min_remaining: int = 10,
 ) -> tuple[object, dict[str, str]]:
-    if rate_state is not None and rate_state.get("remaining", 999) < 10:
+    if rate_state is not None and rate_state.get("remaining", 999) < min_remaining:
         raise ValueError("github_rate_limit_low")
     token = (os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or "").strip()
     headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
@@ -2570,17 +2620,51 @@ def _canonicalize_discovered_link(raw_url: str) -> tuple[str, str, str] | None:
         segs = [s for s in parts.path.split("/") if s]
         if len(segs) < 4:
             return None
-        owner, repo, branch = segs[0], segs[1], segs[2]
-        fpath = "/".join(segs[3:])
-        if _GITHUB_TREE_EXCLUDE_RE.search(fpath):
+        owner, repo = segs[0], segs[1]
+        if segs[2] == "refs" and len(segs) >= 6 and segs[3] in ("heads", "tags"):
+            branch = segs[4]
+            fpath = "/".join(segs[5:])
+        else:
+            branch = segs[2]
+            fpath = "/".join(segs[3:])
+        if not fpath or _GITHUB_TREE_EXCLUDE_RE.search(fpath):
             return None
-        return f"gh:{owner.lower()}/{repo.lower()}:{fpath}", "github_raw", clean
+        raw_u = f"https://raw.githubusercontent.com/{owner}/{repo}/{branch}/{fpath}"
+        return f"gh:{owner.lower()}/{repo.lower()}:{fpath}", "github_raw", raw_u
+    if host == "gist.githubusercontent.com":
+        segs = [s for s in parts.path.split("/") if s]
+        if len(segs) >= 3 and segs[2] == "raw":
+            user, gist_id = segs[0], segs[1]
+            tail = segs[3:]
+            if len(tail) >= 2 and re.fullmatch(r"[0-9a-f]{7,40}", tail[0], re.IGNORECASE):
+                tail = tail[1:]
+            fname = "/".join(tail) if tail else "raw"
+            if _GITHUB_TREE_EXCLUDE_RE.search(fname):
+                return None
+            return f"gist:{user.lower()}/{gist_id}:{fname}", "github_raw", clean
+        return None
+    if host in ("cdn.jsdelivr.net", "fastly.jsdelivr.net") and parts.path.startswith("/gh/"):
+        gh_path = parts.path[len("/gh/"):].strip("/")
+        segs = [s for s in gh_path.split("/") if s]
+        if len(segs) >= 3 and "@" in segs[1]:
+            owner = segs[0]
+            repo, _, ref = segs[1].partition("@")
+            fpath = "/".join(segs[2:])
+            if owner and repo and ref and fpath and not _GITHUB_TREE_EXCLUDE_RE.search(fpath):
+                raw_u = f"https://raw.githubusercontent.com/{owner}/{repo}/{ref}/{fpath}"
+                return f"gh:{owner.lower()}/{repo.lower()}:{fpath}", "github_raw", raw_u
+        return None
     if host == "github.com":
         segs = [s for s in parts.path.split("/") if s]
         if len(segs) >= 5 and segs[2] in ("blob", "raw"):
-            owner, repo, branch = segs[0], segs[1], segs[3]
-            fpath = "/".join(segs[4:])
-            if _GITHUB_TREE_EXCLUDE_RE.search(fpath):
+            owner, repo = segs[0], segs[1]
+            if segs[3] == "refs" and len(segs) >= 7 and segs[4] in ("heads", "tags"):
+                branch = segs[5]
+                fpath = "/".join(segs[6:])
+            else:
+                branch = segs[3]
+                fpath = "/".join(segs[4:])
+            if not fpath or _GITHUB_TREE_EXCLUDE_RE.search(fpath):
                 return None
             raw_u = f"https://raw.githubusercontent.com/{owner}/{repo}/{branch}/{fpath}"
             return f"gh:{owner.lower()}/{repo.lower()}:{fpath}", "github_raw", raw_u
@@ -2781,31 +2865,42 @@ def _discover_github_sources(
     state: dict[str, object],
     *,
     timeout: int = 25,
-    max_discover_repos: int = 20,
+    max_discover_repos: int = 60,
     rate_state: dict[str, int] | None = None,
+    pace_seconds: float = 0.2,
 ) -> int:
     """Query GitHub Search API + /git/trees + README.md to discover free proxy config files."""
-    if rate_state is None:
-        rate_state = {"remaining": 60}
+    search_rate = rate_state if rate_state is not None else {"remaining": 30}
+    core_rate = rate_state if rate_state is not None else {"remaining": 1000}
     cursor = int(state.get("query_cursor") or 0)
-    queries_per_run = min(3, len(GITHUB_DISCOVERY_QUERIES))
+    queries_per_run = min(8, len(GITHUB_DISCOVERY_QUERIES))
     added_candidates = 0
     seen_repos: set[str] = set()
     discovered_repos: list[tuple[str, str]] = []
 
     for offset in range(queries_per_run):
+        if offset > 0 and pace_seconds > 0:
+            time.sleep(pace_seconds)
         q_template, days = GITHUB_DISCOVERY_QUERIES[(cursor + offset) % len(GITHUB_DISCOVERY_QUERIES)]
         since_date = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%d")
         full_q = f"{q_template} pushed:>={since_date}"
         url = (
             "https://api.github.com/search/repositories?q="
             + urllib.request.quote(full_q, safe="")
-            + "&sort=updated&order=desc&per_page=30"
+            + "&sort=updated&order=desc&per_page=50"
         )
         try:
-            doc, _ = _github_api_get_json(url, timeout=timeout, rate_state=rate_state)
-        except (urllib.error.URLError, TimeoutError, ValueError, OSError, json.JSONDecodeError):
-            break
+            doc, _ = _github_api_get_json(url, timeout=timeout, rate_state=search_rate, min_remaining=2)
+        except urllib.error.HTTPError as exc:
+            print(f"[WARN] github search query HTTP {exc.code}: {q_template}", file=sys.stderr)
+            if exc.code in (403, 429):
+                break
+            continue
+        except (urllib.error.URLError, TimeoutError, ValueError, OSError, json.JSONDecodeError) as exc:
+            print(f"[WARN] github search query failed ({exc}): {q_template}", file=sys.stderr)
+            if str(exc) == "github_rate_limit_low":
+                break
+            continue
         items = doc.get("items") if isinstance(doc, dict) else None
         if not isinstance(items, list):
             continue
@@ -2814,9 +2909,10 @@ def _discover_github_sources(
                 continue
             full_name = str(repo.get("full_name") or "").strip()
             default_branch = str(repo.get("default_branch") or "main").strip() or "main"
-            if not full_name or "/" not in full_name or full_name.lower() in seen_repos:
+            lower_name = full_name.lower()
+            if not full_name or "/" not in full_name or lower_name in seen_repos or lower_name in _SKIP_DISCOVERY_REPOS:
                 continue
-            seen_repos.add(full_name.lower())
+            seen_repos.add(lower_name)
             discovered_repos.append((full_name, default_branch))
             if len(discovered_repos) >= max_discover_repos:
                 break
@@ -2826,11 +2922,11 @@ def _discover_github_sources(
     state["query_cursor"] = (cursor + queries_per_run) % len(GITHUB_DISCOVERY_QUERIES)
 
     for full_name, default_branch in discovered_repos[:max_discover_repos]:
-        if rate_state.get("remaining", 999) < 10:
+        if core_rate.get("remaining", 999) < 20:
             break
         tree_url = f"https://api.github.com/repos/{full_name}/git/trees/{default_branch}?recursive=1"
         try:
-            tree_doc, _ = _github_api_get_json(tree_url, timeout=timeout, rate_state=rate_state)
+            tree_doc, _ = _github_api_get_json(tree_url, timeout=timeout, rate_state=core_rate, min_remaining=20)
         except (urllib.error.URLError, TimeoutError, ValueError, OSError, json.JSONDecodeError):
             continue
         tree = tree_doc.get("tree") if isinstance(tree_doc, dict) else None
@@ -2869,6 +2965,16 @@ def _discover_github_sources(
                 ):
                     added_candidates += 1
     return added_candidates
+
+
+def _extract_telegram_prev_url(channel_handle: str, html_bytes: bytes) -> str | None:
+    """Extract oldest-page '?before=<msg_id>' pagination URL from t.me/s/<channel> HTML."""
+    raw_html = html.unescape(html_bytes.decode("utf-8", errors="replace"))
+    pattern = re.compile(rf'href="/s/{re.escape(channel_handle)}\?before=(\d+)"', re.IGNORECASE)
+    match = pattern.search(raw_html)
+    if not match:
+        return None
+    return f"https://t.me/s/{channel_handle}?before={match.group(1)}"
 
 
 def _parse_telegram_channel_html(
@@ -3014,10 +3120,10 @@ def run_discovery_cycle(
     discover_telegram: bool = False,
     discover_web: bool = False,
     timeout: int = 25,
-    max_discover_repos: int = 20,
-    max_active_github: int = 50,
-    max_active_telegram: int = 40,
-    max_active_web: int = 30,
+    max_discover_repos: int = 60,
+    max_active_github: int = 160,
+    max_active_telegram: int = 80,
+    max_active_web: int = 50,
     probe_tcp: bool = False,
     probe_timeout: float = 1.5,
     probe_workers: int = 48,
@@ -3062,13 +3168,16 @@ def run_discovery_cycle(
             state,
             timeout=timeout,
             max_discover_repos=max_discover_repos,
+            pace_seconds=pace_seconds,
         )
 
-    def _pick_targets(channel_types: set[str], limit: int) -> list[tuple[str, dict[str, object]]]:
+    def _pick_targets(channel_types: set[str], limit: int, *, exclude: set[str] | None = None) -> list[tuple[str, dict[str, object]]]:
+        excluded = exclude or set()
         eligible = [
             (sid, meta)
             for sid, meta in sources.items()
             if isinstance(meta, dict)
+            and sid not in excluded
             and meta.get("channel_type") in channel_types
             and meta.get("status") not in ("dead", "blacklisted")
         ]
@@ -3085,7 +3194,118 @@ def run_discovery_cycle(
     discovered_nodes: dict[str, list[dict[str, object]]] = {}
     channel_of_source: dict[str, str] = {}
 
-    # 1. Fetch active/candidate GitHub raw sources (conditional ETag/Last-Modified)
+    # 1. Fetch Telegram t.me/s/<channel> first in two waves so snowballed TG & GitHub sources run immediately
+    if discover_telegram and max_active_telegram > 0:
+        tg_breaker_failures = 0
+        fetched_tg_sids: set[str] = set()
+
+        def _fetch_tg_target(sid: str, meta: dict[str, object]) -> None:
+            nonlocal tg_breaker_failures, new_candidates
+            channel_of_source[sid] = "telegram"
+            url = str(meta.get("url") or "")
+            handle = sid.removeprefix("tg:")
+            try:
+                _status, body, _hdrs = _http_get_conditional(url, timeout=timeout)
+                tg_breaker_failures = 0
+            except (urllib.error.URLError, TimeoutError, ValueError, OSError):
+                tg_breaker_failures += 1
+                _update_source_after_fetch(meta, yield_count=0, child_count=0, raw_count=0, poison_count=0, failed=True)
+                return
+
+            if not body:
+                _update_source_after_fetch(meta, yield_count=0, child_count=0, raw_count=0, poison_count=0)
+                return
+            prev_msg_id = int(meta.get("last_msg_id") or 0)
+            depth = int(meta.get("depth") or 0)
+            p1_bytes, new_max_id, snowballed, new_msg_count = _parse_telegram_channel_html(
+                handle, body, last_msg_id=prev_msg_id, depth=depth
+            )
+            payload_parts = [p1_bytes] if p1_bytes else []
+            snowballed_map: dict[str, tuple[str, str, str]] = {item[0]: item for item in snowballed}
+
+            if prev_msg_id == 0:
+                cur_body = body
+                visited_pages = {url}
+                for _page in range(2):
+                    prev_url = _extract_telegram_prev_url(handle, cur_body)
+                    if not prev_url or prev_url in visited_pages:
+                        break
+                    visited_pages.add(prev_url)
+                    if pace_seconds > 0:
+                        time.sleep(pace_seconds * random.uniform(0.4, 0.8))
+                    try:
+                        _pst, cur_body, _phdrs = _http_get_conditional(prev_url, timeout=timeout)
+                    except (urllib.error.URLError, TimeoutError, ValueError, OSError):
+                        break
+                    if not cur_body:
+                        break
+                    pg_bytes, pg_max_id, pg_snow, pg_msgs = _parse_telegram_channel_html(
+                        handle, cur_body, last_msg_id=0, depth=depth
+                    )
+                    if pg_max_id > new_max_id:
+                        new_max_id = pg_max_id
+                    new_msg_count += pg_msgs
+                    if pg_bytes:
+                        payload_parts.append(pg_bytes)
+                    for item in pg_snow:
+                        snowballed_map.setdefault(item[0], item)
+
+            if new_max_id > prev_msg_id:
+                meta["last_msg_id"] = new_max_id
+
+            child_added = 0
+            for c_sid, c_type, c_url in snowballed_map.values():
+                if _enqueue_discovery_candidate(
+                    state, source_id=c_sid, channel_type=c_type, url=c_url, discovered_via=sid, depth=depth + 1
+                ):
+                    child_added += 1
+                    new_candidates += 1
+
+            if new_msg_count == 0 and sid in cache and cache[sid]:
+                cached_list = cache[sid]
+                if _update_source_after_fetch(meta, yield_count=len(cached_list), child_count=child_added, raw_count=len(cached_list), poison_count=0):
+                    discovered_nodes[sid] = cached_list
+            else:
+                payload_bytes = b"\n".join(payload_parts)
+                nodes, stats = _normalize_any_proxy_payload(
+                    payload_bytes,
+                    dns_max_seconds=12.0,
+                    dns_max_domains=400,
+                    probe_tcp=probe_tcp,
+                    probe_timeout=probe_timeout,
+                    probe_workers=probe_workers,
+                    dns_cache=dns_cache,
+                    probe_cache=probe_cache,
+                )
+                accepted = _update_source_after_fetch(
+                    meta,
+                    yield_count=len(nodes),
+                    child_count=child_added,
+                    raw_count=int(stats.get("raw_lines") or 0),
+                    poison_count=int(stats.get("poison_count") or 0),
+                )
+                if accepted and nodes:
+                    cache[sid] = nodes
+                    discovered_nodes[sid] = nodes
+            if pace_seconds > 0:
+                time.sleep(pace_seconds * random.uniform(0.5, 1.5))
+
+        wave1_limit = max(1, max_active_telegram // 2) if max_active_telegram > 1 else max_active_telegram
+        for sid, meta in _pick_targets({"tg_channel"}, wave1_limit):
+            if tg_breaker_failures >= 5:
+                break
+            fetched_tg_sids.add(sid)
+            _fetch_tg_target(sid, meta)
+
+        wave2_budget = max_active_telegram - len(fetched_tg_sids)
+        if wave2_budget > 0 and tg_breaker_failures < 5:
+            for sid, meta in _pick_targets({"tg_channel"}, wave2_budget, exclude=fetched_tg_sids):
+                if tg_breaker_failures >= 5:
+                    break
+                fetched_tg_sids.add(sid)
+                _fetch_tg_target(sid, meta)
+
+    # 2. Fetch active/candidate GitHub raw sources (includes repos & links harvested in Wave 1/2 TG above)
     if discover_github:
         for sid, meta in _pick_targets({"github_raw"}, max_active_github):
             channel_of_source[sid] = "github"
@@ -3129,6 +3349,8 @@ def run_discovery_cycle(
 
             nodes, stats = _normalize_any_proxy_payload(
                 body,
+                dns_max_seconds=12.0,
+                dns_max_domains=400,
                 probe_tcp=probe_tcp,
                 probe_timeout=probe_timeout,
                 probe_workers=probe_workers,
@@ -3145,68 +3367,6 @@ def run_discovery_cycle(
             if accepted and nodes:
                 cache[sid] = nodes
                 discovered_nodes[sid] = nodes
-
-    # 2. Fetch Telegram t.me/s/<channel> with incremental last_msg_id cursor & snowballing
-    if discover_telegram:
-        tg_breaker_failures = 0
-        for sid, meta in _pick_targets({"tg_channel"}, max_active_telegram):
-            if tg_breaker_failures >= 5:
-                break
-            channel_of_source[sid] = "telegram"
-            url = str(meta.get("url") or "")
-            handle = sid.removeprefix("tg:")
-            try:
-                _status, body, _hdrs = _http_get_conditional(url, timeout=timeout)
-                tg_breaker_failures = 0
-            except (urllib.error.URLError, TimeoutError, ValueError, OSError):
-                tg_breaker_failures += 1
-                _update_source_after_fetch(meta, yield_count=0, child_count=0, raw_count=0, poison_count=0, failed=True)
-                continue
-
-            if not body:
-                _update_source_after_fetch(meta, yield_count=0, child_count=0, raw_count=0, poison_count=0)
-                continue
-            prev_msg_id = int(meta.get("last_msg_id") or 0)
-            depth = int(meta.get("depth") or 0)
-            payload_bytes, new_max_id, snowballed, new_msg_count = _parse_telegram_channel_html(
-                handle, body, last_msg_id=prev_msg_id, depth=depth
-            )
-            if new_max_id > prev_msg_id:
-                meta["last_msg_id"] = new_max_id
-
-            child_added = 0
-            for c_sid, c_type, c_url in snowballed:
-                if _enqueue_discovery_candidate(
-                    state, source_id=c_sid, channel_type=c_type, url=c_url, discovered_via=sid, depth=depth + 1
-                ):
-                    child_added += 1
-                    new_candidates += 1
-
-            if new_msg_count == 0 and sid in cache and cache[sid]:
-                cached_list = cache[sid]
-                if _update_source_after_fetch(meta, yield_count=len(cached_list), child_count=child_added, raw_count=len(cached_list), poison_count=0):
-                    discovered_nodes[sid] = cached_list
-            else:
-                nodes, stats = _normalize_any_proxy_payload(
-                    payload_bytes,
-                    probe_tcp=probe_tcp,
-                    probe_timeout=probe_timeout,
-                    probe_workers=probe_workers,
-                    dns_cache=dns_cache,
-                    probe_cache=probe_cache,
-                )
-                accepted = _update_source_after_fetch(
-                    meta,
-                    yield_count=len(nodes),
-                    child_count=child_added,
-                    raw_count=int(stats.get("raw_lines") or 0),
-                    poison_count=int(stats.get("poison_count") or 0),
-                )
-                if accepted and nodes:
-                    cache[sid] = nodes
-                    discovered_nodes[sid] = nodes
-            if pace_seconds > 0:
-                time.sleep(pace_seconds * random.uniform(0.5, 1.5))
 
     # 3. Fetch Web / RSS / Paste / Official API sources (CAPTCHA-safe)
     if discover_web:
@@ -3262,6 +3422,8 @@ def run_discovery_cycle(
 
             nodes, stats = _normalize_any_proxy_payload(
                 payload_bytes,
+                dns_max_seconds=12.0,
+                dns_max_domains=400,
                 probe_tcp=probe_tcp,
                 probe_timeout=probe_timeout,
                 probe_workers=probe_workers,
@@ -3426,7 +3588,13 @@ def build_auto_tiered_feeds(
 
     def _sort_key(item: dict[str, object]) -> tuple[int, int, int, str]:
         tier = str(item.get("verification_tier") or "")
-        tier_rank = 0 if tier in ("official", "corroborated_nonweb", "goida_nonweb") else (1 if tier == "corroborated_webport" else 2)
+        tier_rank_map = {
+            "corroborated_nonweb": 0,
+            "goida_nonweb": 1,
+            "official": 2,
+            "corroborated_webport": 3,
+        }
+        tier_rank = tier_rank_map.get(tier, 4)
         live_rank = 0 if item.get("liveness") == "tcp_alive" else 1
         return (tier_rank, -int(item.get("source_count") or 0), live_rank, str(item["ip"]))
 
@@ -3442,7 +3610,9 @@ def build_auto_tiered_feeds(
         "max_source_count": max((int(item.get("source_count") or 0) for item in all_items), default=0),
         "probe_tcp": bool(probe_tcp),
     }
-    all_out = _serialize_proxy_json("auto_discovered_all", all_items, all_stats, max_bytes=AUTO_OUTPUT_MAX_BYTES)
+    all_out = _serialize_proxy_json(
+        "auto_discovered_all", all_items, all_stats, max_bytes=AUTO_OUTPUT_MAX_BYTES, compact=True
+    )
 
     formal_out: tuple[bytes, int] | None = None
     if formal_items:
@@ -3453,7 +3623,9 @@ def build_auto_tiered_feeds(
             "goida_nonweb_nodes": sum(1 for item in formal_items if item.get("verification_tier") == "goida_nonweb"),
             "probe_tcp": bool(probe_tcp),
         }
-        formal_out = _serialize_proxy_json("auto_verified_formal", formal_items, formal_stats, max_bytes=AUTO_OUTPUT_MAX_BYTES)
+        formal_out = _serialize_proxy_json(
+            "auto_verified_formal", formal_items, formal_stats, max_bytes=AUTO_OUTPUT_MAX_BYTES, compact=True
+        )
 
     return all_out, formal_out
 
@@ -3630,10 +3802,10 @@ def run_sync(
     discover_github: bool = False,
     discover_telegram: bool = False,
     discover_web: bool = False,
-    max_discover_repos: int = 20,
-    max_active_github: int = 50,
-    max_active_telegram: int = 40,
-    max_active_web: int = 30,
+    max_discover_repos: int = 60,
+    max_active_github: int = 160,
+    max_active_telegram: int = 80,
+    max_active_web: int = 50,
     pace_seconds: float = 0.2,
 ) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -3853,10 +4025,10 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--discover-github", action="store_true", help="Enable GitHub repository/tree/README discovery")
     parser.add_argument("--discover-telegram", action="store_true", help="Enable Telegram t.me/s/ scraping and snowballing")
     parser.add_argument("--discover-web", action="store_true", help="Enable open web/RSS/Telegraph/Rentry/official API discovery")
-    parser.add_argument("--max-discover-repos", type=int, default=20, help="Max new GitHub repos to inspect per run (default: 20)")
-    parser.add_argument("--max-active-github", type=int, default=50, help="Max GitHub raw sources to poll per run (default: 50)")
-    parser.add_argument("--max-active-telegram", type=int, default=40, help="Max Telegram channels to poll per run (default: 40)")
-    parser.add_argument("--max-active-web", type=int, default=30, help="Max open web/RSS/official sources to poll per run (default: 30)")
+    parser.add_argument("--max-discover-repos", type=int, default=60, help="Max new GitHub repos to inspect per run (default: 60)")
+    parser.add_argument("--max-active-github", type=int, default=160, help="Max GitHub raw sources to poll per run (default: 160)")
+    parser.add_argument("--max-active-telegram", type=int, default=80, help="Max Telegram channels to poll per run (default: 80)")
+    parser.add_argument("--max-active-web", type=int, default=50, help="Max open web/RSS/official sources to poll per run (default: 50)")
     return parser
 
 
