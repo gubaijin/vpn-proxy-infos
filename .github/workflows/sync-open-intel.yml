@@ -42,7 +42,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROBE_TCP: ${{ inputs.probe_tcp == true || vars.ENABLE_TCP_PROBE == 'true' }}
-          AUTO_DISCOVERY: ${{ inputs.auto_discovery != false && vars.ENABLE_AUTO_DISCOVERY != 'false' }}
+          AUTO_DISCOVERY: ${{ !(github.event_name == 'workflow_dispatch' && inputs.auto_discovery == false) && vars.ENABLE_AUTO_DISCOVERY != 'false' }}
         run: |
           EXTRA_ARGS=""
           if [ "${PROBE_TCP}" = "true" ]; then
