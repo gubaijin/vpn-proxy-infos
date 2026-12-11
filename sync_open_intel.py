@@ -1991,7 +1991,7 @@ AUTO_DISCOVERED_ALL_FILENAME = "auto_discovered_all.json"
 AUTO_VERIFIED_FORMAL_FILENAME = "auto_verified_formal.json"
 AUTO_DISCOVERED_MAX_NODES = 35_000
 AUTO_VERIFIED_MAX_NODES = 25_000
-AUTO_OUTPUT_MAX_BYTES = int(9.5 * 1024 * 1024)
+AUTO_OUTPUT_MAX_BYTES = int(5.5 * 1024 * 1024)
 MAX_DISCOVERY_SOURCES = 3000
 MAX_DISCOVERY_DEPTH = 3
 MAX_FILES_PER_REPO = 5
@@ -3569,7 +3569,7 @@ def build_auto_tiered_feeds(
             "transport": rep_trans,
             "server": rep_srv,
             "source_count": src_cnt,
-            "sources": sources_sorted[:10],
+            "sources": [s[:48] for s in sources_sorted[:3]],
             "channel_types": channels_sorted,
             "verification_tier": tier,
         }
