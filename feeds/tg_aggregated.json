@@ -1,6 +1,6 @@
 {
   "source": "tg_aggregated",
-  "updated_at": "2026-12-11T16:10:37+00:00",
+  "updated_at": "2026-12-11T16:26:40+00:00",
   "stats": {
     "feeds_succeeded": [
       "tgparse",
@@ -8,12 +8,12 @@
       "ripaojiedian"
     ],
     "feed_count": 3,
-    "total_input_nodes": 2688,
-    "unique_nodes": 2562,
+    "total_input_nodes": 2687,
+    "unique_nodes": 2561,
     "corroborated_nodes": 126,
     "max_source_count": 2,
     "probe_tcp": false,
-    "total_nodes": 2562
+    "total_nodes": 2561
   },
   "nodes": [
     {
@@ -1540,7 +1540,7 @@
       ]
     },
     {
-      "ip": "1.160.11.59",
+      "ip": "1.160.9.65",
       "port": 47396,
       "protocol": "vless",
       "transport": "tcp",
@@ -4081,17 +4081,6 @@
       ]
     },
     {
-      "ip": "138.199.234.8",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "n2.topingr.ir",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "138.201.117.173",
       "port": 2434,
       "protocol": "vless",
@@ -6473,6 +6462,17 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "153.56.231.249",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "153.76.171.159",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "msk-bridge.vz-or.com",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -17259,17 +17259,6 @@
       ]
     },
     {
-      "ip": "45.10.219.15",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "msk-bridge.vz-or.com",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "45.10.59.177",
       "port": 443,
       "protocol": "vless",
@@ -22891,17 +22880,6 @@
       ]
     },
     {
-      "ip": "77.74.123.178",
-      "port": 8443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "cdn7-39.vk-cdnvideo.com",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "77.83.247.149",
       "port": 443,
       "protocol": "vless",
@@ -28022,6 +28000,17 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "95.129.236.252",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "95.133.245.109",
+      "port": 8443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "cdn7-39.vk-cdnvideo.com",
       "source_count": 1,
       "sources": [
         "tgparse"

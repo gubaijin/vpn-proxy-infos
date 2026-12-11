@@ -1,6 +1,6 @@
 {
   "source": "goida_proxies",
-  "updated_at": "2026-12-11T16:10:37+00:00",
+  "updated_at": "2026-12-11T16:26:40+00:00",
   "stats": {
     "sublists_ok": 23,
     "sublists_failed": 2,
@@ -10,16 +10,16 @@
     "unique_domains": 1936,
     "resolved_domains": 1035,
     "unresolved_domains": 901,
-    "filtered_cdn": 17988,
+    "filtered_cdn": 17964,
     "filtered_web_port": 24345,
     "filtered_dead_tcp": 0,
     "deduped_same_ip": 1567,
     "rejected": 710,
-    "total_nodes": 6320
+    "total_nodes": 6319
   },
   "nodes": [
     {
-      "ip": "1.160.11.59",
+      "ip": "1.160.9.65",
       "port": 47396,
       "protocol": "vless",
       "transport": "tcp",
@@ -4513,6 +4513,13 @@
       "server": "112.213.102.188"
     },
     {
+      "ip": "112.49.49.154",
+      "port": 2086,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "visa.cn"
+    },
+    {
       "ip": "114.129.43.168",
       "port": 8880,
       "protocol": "vless",
@@ -4560,13 +4567,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "115.94.122.118"
-    },
-    {
-      "ip": "116.179.52.208",
-      "port": 2086,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "visa.cn"
     },
     {
       "ip": "116.202.177.190",
@@ -6639,13 +6639,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "s1.berluno.ir"
-    },
-    {
-      "ip": "138.199.234.8",
-      "port": 2097,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "tnl.topingr.ir"
     },
     {
       "ip": "138.199.55.230",
@@ -11555,7 +11548,7 @@
       "server": "159.89.87.21"
     },
     {
-      "ip": "16.106.25.46",
+      "ip": "16.106.28.30",
       "port": 20103,
       "protocol": "trojan",
       "transport": "tcp",
@@ -25023,7 +25016,21 @@
       "server": "sclass-00.catcat321.com"
     },
     {
-      "ip": "240e:974:e200:2305:3c81:3a93:93b1:fffe",
+      "ip": "2407:d140:100a:b::2",
+      "port": 2377,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "3ce8ee8.b5.gladns.com"
+    },
+    {
+      "ip": "2407:d140:100a:b::3",
+      "port": 2377,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "3ce8ee8.b5.gladns.com"
+    },
+    {
+      "ip": "2408:8726:3000:fff4:3c71:8fa1:77a6:fffe",
       "port": 2086,
       "protocol": "vmess",
       "transport": "tcp",
@@ -25063,20 +25070,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "25.26.27.158"
-    },
-    {
-      "ip": "2602:feda:30:cafe:1602:ecff:fe49:1cf4",
-      "port": 2377,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "3ce8ee8.b5.gladns.com"
-    },
-    {
-      "ip": "2602:feda:30:cafe:1602:ecff:fe49:1e10",
-      "port": 2377,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "3ce8ee8.b5.gladns.com"
     },
     {
       "ip": "2602:feda:30:cafe:1602:ecff:fe49:207c",
@@ -36140,17 +36133,17 @@
     },
     {
       "ip": "64.190.63.111",
-      "port": 50206,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "hk07.ssyhi.xyz"
-    },
-    {
-      "ip": "64.190.63.222",
       "port": 5743,
       "protocol": "trojan",
       "transport": "tcp",
       "server": "ufbji.zippydeal.xyz"
+    },
+    {
+      "ip": "64.190.63.222",
+      "port": 27101,
+      "protocol": "trojan",
+      "transport": "tcp",
+      "server": "aafrtpfxr.hkl01i9zjfegelp.5xfsur8v62.gosdk.xyz"
     },
     {
       "ip": "64.225.109.206",
@@ -41655,13 +41648,6 @@
       "server": "tnl.topingr.ir"
     },
     {
-      "ip": "91.107.172.17",
-      "port": 2087,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "tgju.org"
-    },
-    {
       "ip": "91.107.173.93",
       "port": 33801,
       "protocol": "vless",
@@ -41723,6 +41709,13 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "91.107.180.206"
+    },
+    {
+      "ip": "91.107.181.184",
+      "port": 2087,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "tgju.org"
     },
     {
       "ip": "91.107.182.189",
