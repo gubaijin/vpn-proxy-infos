@@ -3368,22 +3368,24 @@ def run_discovery_cycle(
                 cache[sid] = nodes
                 discovered_nodes[sid] = nodes
 
-    # 3. Fetch Web / RSS / Paste / Official API sources (CAPTCHA-safe)
+    # 3. Fetch Official structured APIs unconditionally first, then Web / RSS / Paste (CAPTCHA-safe)
     if discover_web:
-        for sid, meta in _pick_targets({"official_api", "web_page"}, max_active_web):
-            ch_type = str(meta.get("channel_type") or "web_page")
-            channel_of_source[sid] = "official" if ch_type == "official_api" else "web"
+        official_budget = max(10, len(OFFICIAL_STRUCTURED_DISCOVERY_SEEDS) + 5)
+        for sid, meta in _pick_targets({"official_api"}, official_budget):
+            channel_of_source[sid] = "official"
             url = str(meta.get("url") or "")
-            if ch_type == "official_api":
-                try:
-                    nodes, raw_cnt = _fetch_structured_official_api(sid, url, timeout=timeout)
-                except (urllib.error.URLError, TimeoutError, ValueError, OSError, json.JSONDecodeError):
-                    _update_source_after_fetch(meta, yield_count=0, child_count=0, raw_count=0, poison_count=0, failed=True)
-                    continue
-                if _update_source_after_fetch(meta, yield_count=len(nodes), child_count=0, raw_count=raw_cnt, poison_count=0) and nodes:
-                    cache[sid] = nodes
-                    discovered_nodes[sid] = nodes
+            try:
+                nodes, raw_cnt = _fetch_structured_official_api(sid, url, timeout=timeout)
+            except (urllib.error.URLError, TimeoutError, ValueError, OSError, json.JSONDecodeError):
+                _update_source_after_fetch(meta, yield_count=0, child_count=0, raw_count=0, poison_count=0, failed=True)
                 continue
+            if _update_source_after_fetch(meta, yield_count=len(nodes), child_count=0, raw_count=raw_cnt, poison_count=0) and nodes:
+                cache[sid] = nodes
+                discovered_nodes[sid] = nodes
+
+        for sid, meta in _pick_targets({"web_page"}, max_active_web):
+            channel_of_source[sid] = "web"
+            url = str(meta.get("url") or "")
 
             try:
                 _status, body, _hdrs = _http_get_conditional(url, timeout=timeout)

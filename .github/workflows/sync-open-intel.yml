@@ -49,7 +49,7 @@ jobs:
             EXTRA_ARGS="${EXTRA_ARGS} --probe-tcp"
           fi
           if [ "${AUTO_DISCOVERY}" = "true" ]; then
-            EXTRA_ARGS="${EXTRA_ARGS} --discover-all --max-discover-repos 20 --max-active-github 35 --max-active-telegram 30 --max-active-web 20"
+            EXTRA_ARGS="${EXTRA_ARGS} --discover-all"
           fi
           python sync_open_intel.py --out feeds --strict ${EXTRA_ARGS}
 
