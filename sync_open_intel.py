@@ -2142,6 +2142,17 @@ MULTI_PLATFORM_DISCOVERY_SEEDS: tuple[tuple[str, str, str], ...] = (
     ("gh:peasoft/nomorewalls:list.txt", "github_raw", "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt"),
     ("gh:yebekhe/tvc:subscriptions/xray/normal/mix", "github_raw", "https://raw.githubusercontent.com/yebekhe/TVC/main/subscriptions/xray/normal/mix"),
     ("gh:soroushmirzaei/telegram-configs-collector:protocols/vless", "github_raw", "https://raw.githubusercontent.com/soroushmirzaei/telegram-configs-collector/main/protocols/vless"),
+    ("gh:au1rxx/free-vpn-subscriptions:output/v2ray-base64.txt", "github_raw", "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt"),
+    ("gh:au1rxx/free-vpn-subscriptions:output/all-verified/v2ray-base64-0001.txt", "github_raw", "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0001.txt"),
+    ("gh:au1rxx/free-vpn-subscriptions:output/all-verified/v2ray-base64-0002.txt", "github_raw", "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0002.txt"),
+    ("gh:au1rxx/free-vpn-subscriptions:output/all-verified/v2ray-base64-0003.txt", "github_raw", "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0003.txt"),
+    ("gh:au1rxx/free-vpn-subscriptions:output/all-verified/v2ray-base64-0004.txt", "github_raw", "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0004.txt"),
+    ("gh:au1rxx/free-vpn-subscriptions:output/all-verified/v2ray-base64-0005.txt", "github_raw", "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0005.txt"),
+    ("gh:passionsu-su/free-nodes:v2ray/all.txt", "github_raw", "https://raw.githubusercontent.com/passionsu-su/free-nodes/main/v2ray/all.txt"),
+    ("gh:sunmiao4458/free-proxy-airport:output/clash.yaml", "github_raw", "https://raw.githubusercontent.com/sunmiao4458/free-proxy-airport/main/output/clash.yaml"),
+    ("gh:ermaozi/get_subscribe:subscribe/v2ray.txt", "github_raw", "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt"),
+    ("gh:snakem982/proxypool:source/v2ray-2.txt", "github_raw", "https://raw.githubusercontent.com/snakem982/proxypool/main/source/v2ray-2.txt"),
+    ("gh:haiwanai/free-nodes:sub.txt", "github_raw", "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.txt"),
 )
 
 _GITHUB_TREE_INCLUDE_RE = re.compile(
@@ -3468,8 +3479,10 @@ def run_discovery_cycle(
             ):
                 new_candidates += 1
 
+    seed_github_sids: set[str] = set()
     if discover_github:
         for sid, ch_type, seed_url in MULTI_PLATFORM_DISCOVERY_SEEDS:
+            seed_github_sids.add(sid)
             if _enqueue_discovery_candidate(
                 state,
                 source_id=sid,
@@ -3479,6 +3492,13 @@ def run_discovery_cycle(
                 depth=0,
             ):
                 new_candidates += 1
+            else:
+                existing_meta = sources.get(sid)
+                if isinstance(existing_meta, dict) and existing_meta.get("status") not in ("blacklisted", "dead"):
+                    existing_meta["channel_type"] = ch_type
+                    existing_meta["url"] = seed_url
+                    existing_meta["discovered_via"] = "seed:multiplatform"
+                    existing_meta["depth"] = 0
         new_candidates += _discover_github_sources(
             state,
             timeout=timeout,
@@ -3489,8 +3509,15 @@ def run_discovery_cycle(
     if discover_github or discover_web:
         new_candidates += _discover_multiplatform_sources(state, timeout=timeout, state_lock=data_lock)
 
-    def _pick_targets(channel_types: set[str], limit: int, *, exclude: set[str] | None = None) -> list[tuple[str, dict[str, object]]]:
+    def _pick_targets(
+        channel_types: set[str],
+        limit: int,
+        *,
+        exclude: set[str] | None = None,
+        priority_sids: set[str] | None = None,
+    ) -> list[tuple[str, dict[str, object]]]:
         excluded = exclude or set()
+        prioritized = priority_sids or set()
         with data_lock:
             eligible = [
                 (sid, meta)
@@ -3500,9 +3527,10 @@ def run_discovery_cycle(
                 and meta.get("channel_type") in channel_types
                 and meta.get("status") not in ("dead", "blacklisted")
             ]
-            # Prioritize untested candidates, then active sources by oldest fetch
+            # Prioritize curated seeds (when given), then untested candidates, then active sources by oldest fetch
             eligible.sort(
                 key=lambda kv: (
+                    0 if kv[0] in prioritized else 1,
                     0 if kv[1].get("status") == "candidate" else (1 if kv[1].get("status") == "probation" else 2),
                     str(kv[1].get("last_fetched_at") or ""),
                     kv[0],
@@ -3658,7 +3686,7 @@ def run_discovery_cycle(
 
     # 2. Fetch active/candidate GitHub raw sources concurrently (max_workers=12)
     if discover_github:
-        gh_targets = _pick_targets({"github_raw"}, max_active_github)
+        gh_targets = _pick_targets({"github_raw"}, max_active_github, priority_sids=seed_github_sids)
 
         def _fetch_gh_target(sid: str, meta: dict[str, object]) -> None:
             nonlocal new_candidates
