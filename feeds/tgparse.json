@@ -1,18 +1,18 @@
 {
   "source": "tgparse",
-  "updated_at": "2026-12-12T08:12:33+00:00",
+  "updated_at": "2026-12-12T10:54:00+00:00",
   "stats": {
     "raw_lines": 8347,
     "parsed_uris": 8317,
     "unique_domains": 876,
-    "resolved_domains": 637,
-    "unresolved_domains": 239,
-    "filtered_cdn": 1779,
+    "resolved_domains": 636,
+    "unresolved_domains": 240,
+    "filtered_cdn": 1735,
     "filtered_web_port": 0,
     "filtered_dead_tcp": 0,
     "deduped_same_ip": 162,
     "rejected": 30,
-    "total_nodes": 2524
+    "total_nodes": 2526
   },
   "nodes": [
     {
@@ -1745,7 +1745,7 @@
       "server": "14.137.238.40"
     },
     {
-      "ip": "14.23.28.107",
+      "ip": "14.23.28.104",
       "port": 13483,
       "protocol": "vmess",
       "transport": "tcp",
@@ -2963,13 +2963,6 @@
       "server": "152.233.35.228"
     },
     {
-      "ip": "152.233.92.152",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "sos.v4.rnpteam.com"
-    },
-    {
       "ip": "152.234.249.46",
       "port": 443,
       "protocol": "vless",
@@ -3717,6 +3710,13 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "162.217.248.241"
+    },
+    {
+      "ip": "162.249.126.47",
+      "port": 8443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "cdn7-39.vk-cdnvideo.com"
     },
     {
       "ip": "162.251.60.97",
@@ -5056,7 +5056,7 @@
       "server": "178.95.170.115"
     },
     {
-      "ip": "179.236.128.108",
+      "ip": "179.236.128.109",
       "port": 3280,
       "protocol": "vless",
       "transport": "tcp",
@@ -9165,6 +9165,34 @@
       "server": "3.169.84.61"
     },
     {
+      "ip": "3.171.102.120",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "dgmhuqm87ko3p.cloudfront.net"
+    },
+    {
+      "ip": "3.171.102.160",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "dgmhuqm87ko3p.cloudfront.net"
+    },
+    {
+      "ip": "3.171.102.51",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "dgmhuqm87ko3p.cloudfront.net"
+    },
+    {
+      "ip": "3.171.102.70",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "dgmhuqm87ko3p.cloudfront.net"
+    },
+    {
       "ip": "3.248.201.197",
       "port": 443,
       "protocol": "ss",
@@ -10514,13 +10542,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "45.141.148.251"
-    },
-    {
-      "ip": "45.141.202.52",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "mail.stargazing.wiki"
     },
     {
       "ip": "45.142.120.9",
@@ -13013,13 +13034,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "static.47.77.238.62.clients.your-server.de"
-    },
-    {
-      "ip": "62.60.135.219",
-      "port": 2020,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "sunop.pirersina.ir"
     },
     {
       "ip": "62.60.144.122",
@@ -15843,6 +15857,13 @@
       "server": "85.234.86.20"
     },
     {
+      "ip": "85.9.106.234",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "vpn.brbpanel.ir"
+    },
+    {
       "ip": "85.9.106.76",
       "port": 2030,
       "protocol": "vmess",
@@ -16198,6 +16219,13 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "88.151.197.87"
+    },
+    {
+      "ip": "88.198.9.155",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "sos.v4.rnpteam.com"
     },
     {
       "ip": "88.216.188.113",
@@ -16697,6 +16725,13 @@
       "server": "hw7.jirjirakirani.com"
     },
     {
+      "ip": "91.107.162.14",
+      "port": 2020,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "sunop.pirersina.ir"
+    },
+    {
       "ip": "91.107.162.230",
       "port": 443,
       "protocol": "vless",
@@ -16732,13 +16767,6 @@
       "server": "91.107.169.16"
     },
     {
-      "ip": "91.107.171.10",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "www.tgju.org"
-    },
-    {
       "ip": "91.107.174.133",
       "port": 14639,
       "protocol": "trojan",
@@ -16765,13 +16793,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "91.107.179.0"
-    },
-    {
-      "ip": "91.107.181.62",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "n2.topingr.ir"
     },
     {
       "ip": "91.107.182.189",
@@ -16807,6 +16828,13 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "n2.topingr.ir"
+    },
+    {
+      "ip": "91.107.189.203",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "www.tgju.org"
     },
     {
       "ip": "91.107.191.110",
@@ -17299,13 +17327,6 @@
       "server": "94.183.171.3"
     },
     {
-      "ip": "94.183.180.9",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "vpn.brbpanel.ir"
-    },
-    {
       "ip": "94.183.209.43",
       "port": 443,
       "protocol": "vless",
@@ -17465,13 +17486,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "95.129.236.252"
-    },
-    {
-      "ip": "95.133.245.106",
-      "port": 8443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "cdn7-39.vk-cdnvideo.com"
     },
     {
       "ip": "95.174.68.188",
