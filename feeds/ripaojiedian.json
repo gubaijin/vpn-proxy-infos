@@ -1,75 +1,68 @@
 {
   "source": "ripaojiedian",
-  "updated_at": "2026-12-13T13:19:04+00:00",
+  "updated_at": "2026-12-14T05:00:38+00:00",
   "stats": {
-    "raw_lines": 18,
-    "parsed_uris": 18,
-    "unique_domains": 6,
-    "resolved_domains": 6,
+    "raw_lines": 20,
+    "parsed_uris": 20,
+    "unique_domains": 7,
+    "resolved_domains": 7,
     "unresolved_domains": 0,
     "filtered_cdn": 0,
     "filtered_web_port": 0,
     "filtered_dead_tcp": 0,
-    "deduped_same_ip": 0,
+    "deduped_same_ip": 1,
     "rejected": 0,
-    "total_nodes": 21
+    "total_nodes": 22
   },
   "nodes": [
     {
-      "ip": "1.36.67.202",
-      "port": 443,
-      "protocol": "anytls",
-      "transport": "tcp",
-      "server": "ibsdsf.df6h451rh.xin"
-    },
-    {
-      "ip": "107.148.2.129",
+      "ip": "104.192.82.14",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "107.148.2.129"
+      "server": "104.192.82.14"
     },
     {
-      "ip": "107.149.126.52",
+      "ip": "107.149.126.23",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "107.149.126.52"
+      "server": "107.149.126.23"
     },
     {
-      "ip": "107.149.188.172",
+      "ip": "107.149.188.44",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "107.149.188.172"
+      "server": "107.149.188.44"
     },
     {
-      "ip": "116.49.46.78",
-      "port": 443,
-      "protocol": "anytls",
-      "transport": "tcp",
-      "server": "5641sdds.df6h451rh.xin"
-    },
-    {
-      "ip": "125.224.63.186",
+      "ip": "111.252.180.208",
       "port": 443,
       "protocol": "anytls",
       "transport": "tcp",
       "server": "mfjh645drfj1dr6j5.df6h451rh.xin"
     },
     {
-      "ip": "125.230.108.210",
+      "ip": "116.49.107.213",
+      "port": 443,
+      "protocol": "anytls",
+      "transport": "tcp",
+      "server": "5641sdds.df6h451rh.xin"
+    },
+    {
+      "ip": "125.224.61.38",
       "port": 443,
       "protocol": "anytls",
       "transport": "tcp",
       "server": "a54ge.df6h451rh.xin"
     },
     {
-      "ip": "13.214.136.57",
-      "port": 50000,
-      "protocol": "hysteria2",
-      "transport": "udp",
-      "server": "13.214.136.57"
+      "ip": "139.162.91.137",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "139.162.91.137"
     },
     {
       "ip": "139.162.91.182",
@@ -114,11 +107,11 @@
       "server": "172.236.241.130"
     },
     {
-      "ip": "191.223.39.246",
+      "ip": "191.223.39.187",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "191.223.39.246"
+      "server": "191.223.39.187"
     },
     {
       "ip": "2001:b030:a429:61b:600c:ca6:a415:fcdc",
@@ -142,6 +135,20 @@
       "server": "er8u54dh.df6h451rh.xin"
     },
     {
+      "ip": "219.79.226.5",
+      "port": 443,
+      "protocol": "anytls",
+      "transport": "tcp",
+      "server": "ibsdsf.df6h451rh.xin"
+    },
+    {
+      "ip": "35.185.183.217",
+      "port": 27160,
+      "protocol": "trojan",
+      "transport": "tcp",
+      "server": "f01.fzvip1.com"
+    },
+    {
       "ip": "45.76.100.165",
       "port": 443,
       "protocol": "vless",
@@ -149,18 +156,18 @@
       "server": "45.76.100.165"
     },
     {
-      "ip": "61.224.80.164",
-      "port": 443,
-      "protocol": "trojan",
-      "transport": "tcp",
-      "server": "zhilegelian444.bpca2026.top"
-    },
-    {
-      "ip": "61.224.82.211",
+      "ip": "61.224.101.26",
       "port": 443,
       "protocol": "anytls",
       "transport": "tcp",
       "server": "er8u54dh.df6h451rh.xin"
+    },
+    {
+      "ip": "61.224.124.93",
+      "port": 443,
+      "protocol": "trojan",
+      "transport": "tcp",
+      "server": "zhilegelian444.bpca2026.top"
     }
   ]
 }

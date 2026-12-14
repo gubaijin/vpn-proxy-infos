@@ -1,16 +1,16 @@
 {
   "source": "mahdibland",
-  "updated_at": "2026-12-13T13:19:03+00:00",
+  "updated_at": "2026-12-14T05:00:37+00:00",
   "stats": {
     "raw_lines": 200,
     "parsed_uris": 200,
-    "unique_domains": 7,
-    "resolved_domains": 7,
+    "unique_domains": 5,
+    "resolved_domains": 5,
     "unresolved_domains": 0,
-    "filtered_cdn": 15,
+    "filtered_cdn": 12,
     "filtered_web_port": 0,
     "filtered_dead_tcp": 0,
-    "deduped_same_ip": 11,
+    "deduped_same_ip": 10,
     "rejected": 0,
     "total_nodes": 176
   },
@@ -108,17 +108,10 @@
     },
     {
       "ip": "141.193.213.20",
-      "port": 8443,
+      "port": 443,
       "protocol": "vmess",
       "transport": "tcp",
-      "server": "news.zoom.us"
-    },
-    {
-      "ip": "141.193.213.21",
-      "port": 8443,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "news.zoom.us"
+      "server": "141.193.213.20"
     },
     {
       "ip": "141.98.101.178",
@@ -154,6 +147,13 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "142.202.51.22"
+    },
+    {
+      "ip": "146.70.61.37",
+      "port": 8080,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "146.70.61.37"
     },
     {
       "ip": "149.40.57.133",
@@ -233,13 +233,6 @@
       "server": "15.204.247.124"
     },
     {
-      "ip": "15.204.247.206",
-      "port": 4444,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "15.204.247.206"
-    },
-    {
       "ip": "15.204.247.244",
       "port": 443,
       "protocol": "ss",
@@ -317,13 +310,6 @@
       "server": "sclass-c2.catcat321.com"
     },
     {
-      "ip": "158.51.123.34",
-      "port": 443,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "avgobeat.org"
-    },
-    {
       "ip": "162.19.226.84",
       "port": 80,
       "protocol": "vmess",
@@ -385,13 +371,6 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "169.197.142.68"
-    },
-    {
-      "ip": "169.197.143.223",
-      "port": 443,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "avgobeat.org"
     },
     {
       "ip": "172.111.36.123",
@@ -469,6 +448,13 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "185.230.230.18"
+    },
+    {
+      "ip": "192.9.250.241",
+      "port": 443,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "192.9.250.241"
     },
     {
       "ip": "193.122.110.139",
@@ -650,7 +636,7 @@
       "port": 443,
       "protocol": "vmess",
       "transport": "tcp",
-      "server": "avgobeat.org"
+      "server": "204.28.128.85"
     },
     {
       "ip": "213.176.92.148",
@@ -674,18 +660,11 @@
       "server": "216.106.178.169"
     },
     {
-      "ip": "216.106.185.141",
-      "port": 443,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "avgobeat.org"
-    },
-    {
       "ip": "216.106.187.137",
       "port": 443,
       "protocol": "vmess",
       "transport": "tcp",
-      "server": "avgobeat.org"
+      "server": "216.106.187.137"
     },
     {
       "ip": "23.150.152.38",
@@ -735,6 +714,13 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "23.230.52.119"
+    },
+    {
+      "ip": "38.107.234.57",
+      "port": 80,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "3h-kazakhstan1.09vpn.com"
     },
     {
       "ip": "38.109.228.110",
@@ -814,6 +800,13 @@
       "server": "45.86.51.18"
     },
     {
+      "ip": "47.242.116.137",
+      "port": 10612,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "47.242.116.137"
+    },
+    {
       "ip": "47.252.44.8",
       "port": 80,
       "protocol": "vmess",
@@ -847,6 +840,13 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "51.222.141.125"
+    },
+    {
+      "ip": "51.222.155.113",
+      "port": 5601,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "51.222.155.113"
     },
     {
       "ip": "51.79.85.185",
