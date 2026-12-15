@@ -2,8 +2,8 @@ name: Sync Open VPN Intel Mirror
 
 on:
   schedule:
-    # Run every 2 hours
-    - cron: "15 */2 * * *"
+    # Run every 3 hours at off-peak minute to reduce GitHub cron contention
+    - cron: "37 */3 * * *"
   push:
     branches:
       - main
@@ -26,9 +26,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: sync-open-intel
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout mirror repository
         uses: actions/checkout@v4
@@ -96,7 +101,9 @@ jobs:
           "$OSSUTIL" cp -rf feeds/ "oss://${ALIYUN_OSS_BUCKET}/watchtower-intel/" \
             --endpoint "${ALIYUN_OSS_ENDPOINT}" \
             --access-key-id "${ALIYUN_OSS_AK}" \
-            --access-key-secret "${ALIYUN_OSS_SK}"
+            --access-key-secret "${ALIYUN_OSS_SK}" \
+            --exclude "*discovery_cache.json" \
+            --exclude "*ip_persistence.json"
 
       # ------------------------------------------------------------------
       # Optional 2: Upload to Tencent COS (domestic HTTPS direct pull)
@@ -113,7 +120,7 @@ jobs:
         run: |
           pip install -q coscmd
           coscmd config -a "${TENCENT_SECRET_ID}" -s "${TENCENT_SECRET_KEY}" -b "${TENCENT_COS_BUCKET}" -r "${TENCENT_COS_REGION}"
-          coscmd upload -rs feeds/ watchtower-intel/
+          coscmd upload -rs feeds/ watchtower-intel/ --ignore "*discovery_cache.json,*ip_persistence.json"
 
       # ------------------------------------------------------------------
       # Optional 3: Push mirror branch to GitCode (domestic Git mirror)

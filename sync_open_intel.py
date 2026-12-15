@@ -223,6 +223,9 @@ _SHARED_CDN_NETWORKS = tuple(
         "34.112.0.0/12",
         "130.211.0.0/16",
         "2600:1901::/32",
+        # Shopify Anycast CDN & Cloudflare BYOIP / WP Engine shared edge
+        "23.227.38.0/24",
+        "141.193.213.0/24",
     )
 )
 _SCHEME_ALIASES = {
@@ -2005,19 +2008,19 @@ IP_PERSISTENCE_FILENAME = "ip_persistence.json"
 AUTO_DISCOVERED_ALL_FILENAME = "auto_discovered_all.json"
 AUTO_VERIFIED_FORMAL_FILENAME = "auto_verified_formal.json"
 AUTO_PENDING_DELTA_FILENAME = "auto_pending_delta.json"
-AUTO_DISCOVERED_MAX_NODES = 35_000
-AUTO_VERIFIED_MAX_NODES = 25_000
-AUTO_PENDING_DELTA_MAX_NODES = 25_000
-AUTO_OUTPUT_MAX_BYTES = int(5.5 * 1024 * 1024)
-MAX_DISCOVERY_SOURCES = 5000
+AUTO_DISCOVERED_MAX_NODES = 45_000
+AUTO_VERIFIED_MAX_NODES = 35_000
+AUTO_PENDING_DELTA_MAX_NODES = 35_000
+AUTO_OUTPUT_MAX_BYTES = int(9.5 * 1024 * 1024)
+MAX_DISCOVERY_SOURCES = 8000
 MAX_DISCOVERY_DEPTH = 3
 MAX_FILES_PER_REPO = 6
 MAX_BLOB_BYTES = 5 * 1024 * 1024
 MAX_BASE64_DEPTH = 3
 POISON_RATIO_THRESHOLD = 0.05
 POISON_MIN_COUNT = 10
-AUTO_PROBE_MAX_ENDPOINTS = 3000
-AUTO_PROBE_MAX_SECONDS = 45.0
+AUTO_PROBE_MAX_ENDPOINTS = 4500
+AUTO_PROBE_MAX_SECONDS = 55.0
 AUTO_PROBE_TIMEOUT = 1.2
 AUTO_PROBE_WORKERS = 64
 MAX_PERSISTENCE_IPS = 150_000
@@ -3435,9 +3438,9 @@ def run_discovery_cycle(
     discover_web: bool = False,
     timeout: int = 25,
     max_discover_repos: int = 80,
-    max_active_github: int = 400,
-    max_active_telegram: int = 100,
-    max_active_web: int = 80,
+    max_active_github: int = 600,
+    max_active_telegram: int = 120,
+    max_active_web: int = 120,
     probe_tcp: bool = False,
     probe_timeout: float = 1.5,
     probe_workers: int = 48,
@@ -3757,7 +3760,7 @@ def run_discovery_cycle(
                     discovered_nodes[sid] = nodes
 
         if gh_targets:
-            with ThreadPoolExecutor(max_workers=min(12, len(gh_targets))) as pool:
+            with ThreadPoolExecutor(max_workers=min(16, len(gh_targets))) as pool:
                 futs = [pool.submit(_fetch_gh_target, sid, meta) for sid, meta in gh_targets]
                 for fut in futs:
                     try:
@@ -3863,7 +3866,7 @@ def run_discovery_cycle(
                     discovered_nodes[sid] = nodes
 
         if web_targets:
-            with ThreadPoolExecutor(max_workers=min(8, len(web_targets))) as pool:
+            with ThreadPoolExecutor(max_workers=min(10, len(web_targets))) as pool:
                 futs = [pool.submit(_fetch_web_target, sid, meta) for sid, meta in web_targets]
                 for fut in futs:
                     try:
@@ -4130,6 +4133,7 @@ def build_auto_tiered_outputs(
     auto_probe_max_endpoints: int = AUTO_PROBE_MAX_ENDPOINTS,
     persistence_records: dict[str, dict[str, object]] | None = None,
     fixed_source_ips: set[str] | None = None,
+    max_output_bytes: int = AUTO_OUTPUT_MAX_BYTES,
 ) -> tuple[tuple[bytes, int], tuple[bytes, int] | None, tuple[bytes, int]]:
     """Build auto_discovered_all.json, auto_verified_formal.json, and auto_pending_delta.json."""
     channel_map = channel_of_source or {}
@@ -4269,8 +4273,15 @@ def build_auto_tiered_outputs(
             and _is_persistent_alive(ip_str, persistence_records, now_dt=now_dt)
         )
 
-        # Formal auto_approve eligibility: corroborated non-web-port OR persistent_alive OR goida_proxies non-web-port OR official non-CDN
-        if (is_corroborated and is_nonweb) or is_persistent or (meta["goida"] and is_nonweb) or meta["official"]:
+        socks5_probed_blocked = (
+            probe_auto_tcp
+            and rep_proto == "socks5"
+            and not meta["official"]
+            and not meta["goida"]
+            and rep_live != "tcp_alive"
+        )
+        # Formal auto_approve eligibility: corroborated non-web-port (tcp_alive required for socks5 when probing) OR persistent_alive OR goida_proxies non-web-port OR official non-CDN
+        if (is_corroborated and is_nonweb and not socks5_probed_blocked) or is_persistent or (meta["goida"] and is_nonweb) or meta["official"]:
             formal_obj = dict(node_obj)
             if meta["official"]:
                 formal_obj["verification_tier"] = "official"
@@ -4300,7 +4311,34 @@ def build_auto_tiered_outputs(
     formal_items.sort(key=_sort_key)
     formal_items = formal_items[:AUTO_VERIFIED_MAX_NODES]
 
-    formal_ips = {str(item["ip"]) for item in formal_items}
+    all_stats: dict[str, object] = {
+        "unique_nodes": len(all_items),
+        "corroborated_nodes": sum(1 for item in all_items if int(item.get("source_count") or 0) >= 2),
+        "corroborated_nonweb_nodes": sum(1 for item in all_items if item.get("verification_tier") == "corroborated_nonweb"),
+        "max_source_count": max((int(item.get("source_count") or 0) for item in all_items), default=0),
+        "probe_tcp": bool(probe_tcp or probe_auto_tcp),
+    }
+    all_out = _serialize_proxy_json(
+        "auto_discovered_all", all_items, all_stats, max_bytes=max_output_bytes, compact=True
+    )
+
+    formal_out: tuple[bytes, int] | None = None
+    kept_formal_count = 0
+    if formal_items:
+        formal_stats: dict[str, object] = {
+            "unique_nodes": len(formal_items),
+            "corroborated_nonweb_nodes": sum(1 for item in formal_items if item.get("verification_tier") == "corroborated_nonweb"),
+            "persistent_alive_nodes": sum(1 for item in formal_items if item.get("verification_tier") == "persistent_alive"),
+            "official_nodes": sum(1 for item in formal_items if item.get("verification_tier") == "official"),
+            "goida_nonweb_nodes": sum(1 for item in formal_items if item.get("verification_tier") == "goida_nonweb"),
+            "probe_tcp": bool(probe_tcp or probe_auto_tcp),
+        }
+        formal_out = _serialize_proxy_json(
+            "auto_verified_formal", formal_items, formal_stats, max_bytes=max_output_bytes, compact=True
+        )
+        kept_formal_count = int(formal_out[1])
+
+    formal_ips = {str(item["ip"]) for item in formal_items[:kept_formal_count]}
     excluded_fixed_ips = fixed_source_ips or set()
     delta_items = [
         dict(item)
@@ -4313,31 +4351,6 @@ def build_auto_tiered_outputs(
     delta_items.sort(key=_sort_key)
     delta_items = delta_items[:AUTO_PENDING_DELTA_MAX_NODES]
 
-    all_stats: dict[str, object] = {
-        "unique_nodes": len(all_items),
-        "corroborated_nodes": sum(1 for item in all_items if int(item.get("source_count") or 0) >= 2),
-        "corroborated_nonweb_nodes": sum(1 for item in all_items if item.get("verification_tier") == "corroborated_nonweb"),
-        "max_source_count": max((int(item.get("source_count") or 0) for item in all_items), default=0),
-        "probe_tcp": bool(probe_tcp or probe_auto_tcp),
-    }
-    all_out = _serialize_proxy_json(
-        "auto_discovered_all", all_items, all_stats, max_bytes=AUTO_OUTPUT_MAX_BYTES, compact=True
-    )
-
-    formal_out: tuple[bytes, int] | None = None
-    if formal_items:
-        formal_stats: dict[str, object] = {
-            "unique_nodes": len(formal_items),
-            "corroborated_nonweb_nodes": sum(1 for item in formal_items if item.get("verification_tier") == "corroborated_nonweb"),
-            "persistent_alive_nodes": sum(1 for item in formal_items if item.get("verification_tier") == "persistent_alive"),
-            "official_nodes": sum(1 for item in formal_items if item.get("verification_tier") == "official"),
-            "goida_nonweb_nodes": sum(1 for item in formal_items if item.get("verification_tier") == "goida_nonweb"),
-            "probe_tcp": bool(probe_tcp or probe_auto_tcp),
-        }
-        formal_out = _serialize_proxy_json(
-            "auto_verified_formal", formal_items, formal_stats, max_bytes=AUTO_OUTPUT_MAX_BYTES, compact=True
-        )
-
     delta_stats: dict[str, object] = {
         "unique_nodes": len(delta_items),
         "corroborated_nodes": sum(1 for item in delta_items if int(item.get("source_count") or 0) >= 2),
@@ -4345,7 +4358,7 @@ def build_auto_tiered_outputs(
         "probe_tcp": bool(probe_tcp or probe_auto_tcp),
     }
     delta_out = _serialize_proxy_json(
-        "auto_pending_delta", delta_items, delta_stats, max_bytes=AUTO_OUTPUT_MAX_BYTES, compact=True
+        "auto_pending_delta", delta_items, delta_stats, max_bytes=max_output_bytes, compact=True
     )
 
     return all_out, formal_out, delta_out
@@ -4544,9 +4557,9 @@ def run_sync(
     discover_telegram: bool = False,
     discover_web: bool = False,
     max_discover_repos: int = 80,
-    max_active_github: int = 400,
-    max_active_telegram: int = 100,
-    max_active_web: int = 80,
+    max_active_github: int = 600,
+    max_active_telegram: int = 120,
+    max_active_web: int = 120,
     pace_seconds: float = 0.2,
 ) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -4796,7 +4809,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--probe-auto-tcp",
         action="store_true",
-        help="Bounded TCP probe on up to 3,000 uncached non-official endpoints in auto-discovery pool",
+        help="Bounded TCP probe on up to 4,500 uncached non-official endpoints in auto-discovery pool",
     )
     parser.add_argument(
         "--probe-timeout",
@@ -4815,9 +4828,9 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--discover-telegram", action="store_true", help="Enable Telegram t.me/s/ scraping and snowballing")
     parser.add_argument("--discover-web", action="store_true", help="Enable open web/RSS/Telegraph/Rentry/official API discovery")
     parser.add_argument("--max-discover-repos", type=int, default=80, help="Max new GitHub repos to inspect per run (default: 80)")
-    parser.add_argument("--max-active-github", type=int, default=400, help="Max GitHub raw sources to poll per run (default: 400)")
-    parser.add_argument("--max-active-telegram", type=int, default=100, help="Max Telegram channels to poll per run (default: 100)")
-    parser.add_argument("--max-active-web", type=int, default=80, help="Max open web/RSS/official sources to poll per run (default: 80)")
+    parser.add_argument("--max-active-github", type=int, default=600, help="Max GitHub raw sources to poll per run (default: 600)")
+    parser.add_argument("--max-active-telegram", type=int, default=120, help="Max Telegram channels to poll per run (default: 120)")
+    parser.add_argument("--max-active-web", type=int, default=120, help="Max open web/RSS/official sources to poll per run (default: 120)")
     return parser
 
 
