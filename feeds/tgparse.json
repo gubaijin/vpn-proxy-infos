@@ -1,22 +1,22 @@
 {
   "source": "tgparse",
-  "updated_at": "2026-12-15T01:27:15+00:00",
+  "updated_at": "2026-12-15T08:50:55+00:00",
   "stats": {
     "raw_lines": 8316,
     "parsed_uris": 8283,
     "unique_domains": 876,
-    "resolved_domains": 643,
-    "unresolved_domains": 233,
-    "filtered_cdn": 1199,
+    "resolved_domains": 644,
+    "unresolved_domains": 232,
+    "filtered_cdn": 1323,
     "filtered_web_port": 0,
     "filtered_dead_tcp": 0,
-    "deduped_same_ip": 173,
+    "deduped_same_ip": 172,
     "rejected": 33,
-    "total_nodes": 2586
+    "total_nodes": 2585
   },
   "nodes": [
     {
-      "ip": "1.160.16.245",
+      "ip": "1.160.27.28",
       "port": 47396,
       "protocol": "vless",
       "transport": "tcp",
@@ -548,13 +548,6 @@
       "server": "gl5.cryposikel.ru"
     },
     {
-      "ip": "109.120.183.55",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "api.vk-proxy.com"
-    },
-    {
       "ip": "109.122.195.183",
       "port": 25565,
       "protocol": "vless",
@@ -763,6 +756,13 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "116.203.1.152"
+    },
+    {
+      "ip": "116.203.60.242",
+      "port": 25186,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "netherrap.extraservices.ir"
     },
     {
       "ip": "116.203.65.246",
@@ -1948,27 +1948,6 @@
       "server": "141.164.45.187"
     },
     {
-      "ip": "141.193.213.172",
-      "port": 443,
-      "protocol": "trojan",
-      "transport": "tcp",
-      "server": "141.193.213.172"
-    },
-    {
-      "ip": "141.193.213.20",
-      "port": 8443,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "news.zoom.us"
-    },
-    {
-      "ip": "141.193.213.21",
-      "port": 8443,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "news.zoom.us"
-    },
-    {
       "ip": "141.227.134.63",
       "port": 17000,
       "protocol": "ss",
@@ -2008,7 +1987,7 @@
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "us02.dedione.mirrorspeed.com"
+      "server": "142.111.17.243"
     },
     {
       "ip": "142.202.48.87",
@@ -2121,6 +2100,13 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "144.225.65.111"
+    },
+    {
+      "ip": "144.225.7.189",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "us02.dedione.mirrorspeed.com"
     },
     {
       "ip": "144.24.226.223",
@@ -2401,6 +2387,13 @@
       "protocol": "trojan",
       "transport": "tcp",
       "server": "144.48.80.235"
+    },
+    {
+      "ip": "144.76.79.22",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "sos.v4.rnpteam.com"
     },
     {
       "ip": "145.225.74.146",
@@ -3635,6 +3628,20 @@
       "server": "157.90.165.181"
     },
     {
+      "ip": "157.90.33.73",
+      "port": 443,
+      "protocol": "trojan",
+      "transport": "tcp",
+      "server": "www.multiplydose.com"
+    },
+    {
+      "ip": "157.90.33.74",
+      "port": 443,
+      "protocol": "trojan",
+      "transport": "tcp",
+      "server": "www.multiplydose.com"
+    },
+    {
       "ip": "158.173.20.171",
       "port": 443,
       "protocol": "ss",
@@ -4300,13 +4307,6 @@
       "server": "168.222.43.165"
     },
     {
-      "ip": "169.150.247.35",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "sos.v4.rnpteam.com"
-    },
-    {
       "ip": "169.197.140.214",
       "port": 443,
       "protocol": "trojan",
@@ -4769,13 +4769,6 @@
       "server": "176.120.17.194"
     },
     {
-      "ip": "176.120.17.202",
-      "port": 25186,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "netherrap.extraservices.ir"
-    },
-    {
       "ip": "176.120.17.21",
       "port": 1013,
       "protocol": "vmess",
@@ -4914,13 +4907,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "177.202.76.30"
-    },
-    {
-      "ip": "177.202.77.226",
-      "port": 9443,
-      "protocol": "trojan",
-      "transport": "tcp",
-      "server": "nl42.x8lab.org"
     },
     {
       "ip": "177.202.79.146",
@@ -6456,6 +6442,13 @@
       "server": "191.101.130.131"
     },
     {
+      "ip": "191.101.239.34",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "us2.x8lab.org"
+    },
+    {
       "ip": "191.217.215.186",
       "port": 2053,
       "protocol": "vless",
@@ -6505,14 +6498,21 @@
       "server": "192.0.54.181"
     },
     {
-      "ip": "192.0.54.6",
+      "ip": "192.0.54.184",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "cnam2.avngshop.ir"
+    },
+    {
+      "ip": "192.0.54.5",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
       "server": "cdn.speedur.org"
     },
     {
-      "ip": "192.0.63.19",
+      "ip": "192.0.63.28",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
@@ -7513,7 +7513,7 @@
       "server": "196.240.125.18"
     },
     {
-      "ip": "196.240.125.197",
+      "ip": "196.240.125.198",
       "port": 8443,
       "protocol": "vless",
       "transport": "tcp",
@@ -7611,7 +7611,7 @@
       "server": "196.240.5.28"
     },
     {
-      "ip": "196.240.5.32",
+      "ip": "196.240.5.33",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
@@ -7639,7 +7639,7 @@
       "server": "196.240.6.122"
     },
     {
-      "ip": "196.240.6.123",
+      "ip": "196.240.6.124",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
@@ -7954,13 +7954,6 @@
       "server": "2.59.41.70"
     },
     {
-      "ip": "20.101.146.127",
-      "port": 443,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "c3.nastuh.link"
-    },
-    {
       "ip": "20.123.34.66",
       "port": 443,
       "protocol": "ss",
@@ -8008,6 +8001,13 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "20.166.121.63"
+    },
+    {
+      "ip": "20.234.237.215",
+      "port": 443,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "c3.nastuh.link"
     },
     {
       "ip": "20.238.125.195",
@@ -8400,13 +8400,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "mild-wolf.nyc.boxd.sh"
-    },
-    {
-      "ip": "206.238.236.73",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "cnam2.avngshop.ir"
     },
     {
       "ip": "206.71.158.124",
@@ -9326,34 +9319,6 @@
       "server": "3.16.49.81"
     },
     {
-      "ip": "3.162.3.116",
-      "port": 80,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "aisplay.ais.co.th"
-    },
-    {
-      "ip": "3.162.3.16",
-      "port": 80,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "aisplay.ais.co.th"
-    },
-    {
-      "ip": "3.162.3.2",
-      "port": 80,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "aisplay.ais.co.th"
-    },
-    {
-      "ip": "3.162.3.72",
-      "port": 80,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "aisplay.ais.co.th"
-    },
-    {
       "ip": "3.248.201.197",
       "port": 443,
       "protocol": "ss",
@@ -10012,6 +9977,13 @@
       "server": "35.158.143.139"
     },
     {
+      "ip": "35.161.90.249",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "vl.005.node-for-bigairport.com"
+    },
+    {
       "ip": "35.177.221.187",
       "port": 443,
       "protocol": "ss",
@@ -10164,6 +10136,13 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "3h-unitedstates1.09vpn.com"
+    },
+    {
+      "ip": "38.107.233.61",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "us2.x8lab.org"
     },
     {
       "ip": "38.107.234.57",
@@ -10544,7 +10523,7 @@
       "server": "frn3.mobileemdad.top"
     },
     {
-      "ip": "45.128.131.7",
+      "ip": "45.128.131.9",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
@@ -10829,13 +10808,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "45.151.101.103"
-    },
-    {
-      "ip": "45.154.96.18",
-      "port": 1349,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "dash.chiex.ir"
     },
     {
       "ip": "45.155.52.231",
@@ -11748,18 +11720,18 @@
       "server": "48.102.143.203"
     },
     {
+      "ip": "48.102.160.201",
+      "port": 9443,
+      "protocol": "trojan",
+      "transport": "tcp",
+      "server": "nl42.x8lab.org"
+    },
+    {
       "ip": "48.102.163.136",
       "port": 8443,
       "protocol": "vless",
       "transport": "tcp",
       "server": "48.102.163.136"
-    },
-    {
-      "ip": "48.102.167.137",
-      "port": 9443,
-      "protocol": "trojan",
-      "transport": "tcp",
-      "server": "nl42.x8lab.org"
     },
     {
       "ip": "48.102.167.254",
@@ -11781,6 +11753,13 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "48.102.204.17"
+    },
+    {
+      "ip": "48.102.205.196",
+      "port": 9443,
+      "protocol": "trojan",
+      "transport": "tcp",
+      "server": "nl42.x8lab.org"
     },
     {
       "ip": "48.102.207.167",
@@ -12021,7 +12000,7 @@
       "server": "usa3.mobileemdad.top"
     },
     {
-      "ip": "5.161.30.233",
+      "ip": "5.161.31.227",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
@@ -12161,6 +12140,20 @@
       "server": "swe4.mlbaz.ir"
     },
     {
+      "ip": "5.222.115.80",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "n2.topingr.ir"
+    },
+    {
+      "ip": "5.222.123.7",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "n2.topingr.ir"
+    },
+    {
       "ip": "5.222.124.170",
       "port": 443,
       "protocol": "vless",
@@ -12208,6 +12201,13 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "static.191.66.222.5.clients.your-server.de"
+    },
+    {
+      "ip": "5.222.89.125",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "n2.topingr.ir"
     },
     {
       "ip": "5.223.74.174",
@@ -12313,6 +12313,13 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "5.255.100.156"
+    },
+    {
+      "ip": "5.255.118.24",
+      "port": 1349,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "dash.chiex.ir"
     },
     {
       "ip": "5.255.121.5",
@@ -12777,13 +12784,6 @@
       "server": "51.89.224.94"
     },
     {
-      "ip": "52.12.244.0",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "vl.005.node-for-bigairport.com"
-    },
-    {
       "ip": "52.236.66.41",
       "port": 443,
       "protocol": "ss",
@@ -12812,18 +12812,18 @@
       "server": "52.56.191.141"
     },
     {
+      "ip": "54.149.101.41",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "vl.030.node-for-bigairport.com"
+    },
+    {
       "ip": "54.154.184.35",
       "port": 443,
       "protocol": "ss",
       "transport": "tcp",
       "server": "54.154.184.35"
-    },
-    {
-      "ip": "54.184.145.230",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "vl.030.node-for-bigairport.com"
     },
     {
       "ip": "54.194.198.81",
@@ -15031,7 +15031,7 @@
       "server": "81.208.170.142"
     },
     {
-      "ip": "81.229.254.160",
+      "ip": "81.230.244.168",
       "port": 504,
       "protocol": "vless",
       "transport": "tcp",
@@ -15213,7 +15213,7 @@
       "server": "bdc5a0t.lt4.h1clayd.click"
     },
     {
-      "ip": "82.24.145.182",
+      "ip": "82.24.145.164",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
@@ -16508,6 +16508,13 @@
       "server": "de6newsbarka.velnux.ir"
     },
     {
+      "ip": "88.99.172.35",
+      "port": 1209,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "t1.progr.rnpteam.com"
+    },
+    {
       "ip": "89.105.195.149",
       "port": 443,
       "protocol": "vless",
@@ -16949,7 +16956,7 @@
       "server": "jjmamad.qevmar.ir"
     },
     {
-      "ip": "90.98.28.51",
+      "ip": "90.98.28.59",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
@@ -16977,7 +16984,7 @@
       "server": "url.valuenethealth.ir"
     },
     {
-      "ip": "90.98.49.47",
+      "ip": "90.98.49.55",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
@@ -16998,18 +17005,18 @@
       "server": "ipfast.kingmna.com"
     },
     {
-      "ip": "90.98.55.90",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "ipfaast3.kingmna.com"
-    },
-    {
       "ip": "90.98.7.244",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
       "server": "ipfaast5.kingmna.com"
+    },
+    {
+      "ip": "90.98.8.66",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "ipfaast3.kingmna.com"
     },
     {
       "ip": "91.102.127.131",
@@ -17096,6 +17103,13 @@
       "server": "91.107.169.224"
     },
     {
+      "ip": "91.107.172.17",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "www.tgju.org"
+    },
+    {
       "ip": "91.107.174.133",
       "port": 14639,
       "protocol": "trojan",
@@ -17124,13 +17138,6 @@
       "server": "91.107.179.0"
     },
     {
-      "ip": "91.107.181.184",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "www.tgju.org"
-    },
-    {
       "ip": "91.107.181.45",
       "port": 47936,
       "protocol": "vless",
@@ -17152,25 +17159,11 @@
       "server": "91.107.185.86"
     },
     {
-      "ip": "91.107.187.253",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "n2.topingr.ir"
-    },
-    {
       "ip": "91.107.188.182",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
       "server": "91.107.188.182"
-    },
-    {
-      "ip": "91.107.189.200",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "n2.topingr.ir"
     },
     {
       "ip": "91.107.191.110",
@@ -17278,6 +17271,13 @@
       "server": "www.2freenet.ddns.info"
     },
     {
+      "ip": "91.219.227.73",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "api.vk-proxy.com"
+    },
+    {
       "ip": "91.233.8.25",
       "port": 443,
       "protocol": "trojan",
@@ -17355,7 +17355,7 @@
       "server": "static.65.102.98.91.clients.your-server.de"
     },
     {
-      "ip": "91.98.102.84",
+      "ip": "91.98.102.82",
       "port": 4680,
       "protocol": "ss",
       "transport": "tcp",
@@ -17458,13 +17458,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "b2a6d3eacf6cf285.5z6.ir"
-    },
-    {
-      "ip": "91.99.52.229",
-      "port": 1209,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "t1.progr.rnpteam.com"
     },
     {
       "ip": "91.99.72.205",
@@ -17901,7 +17894,7 @@
       "server": "95.129.236.252"
     },
     {
-      "ip": "95.133.245.110",
+      "ip": "95.133.245.102",
       "port": 8443,
       "protocol": "vless",
       "transport": "tcp",
