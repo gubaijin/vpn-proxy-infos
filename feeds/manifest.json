@@ -1,60 +1,60 @@
 {
-  "generated_at": "2026-12-14T05:03:33+00:00",
-  "succeeded": 20,
-  "failed": 1,
+  "generated_at": "2026-12-15T01:30:04+00:00",
+  "succeeded": 21,
+  "failed": 0,
   "sources": {
     "vpngate": {
       "ok": true,
-      "updated_at": "2026-12-14T05:00:18+00:00",
+      "updated_at": "2026-12-15T01:26:52+00:00",
       "files": {
         "vpngate.csv": {
-          "count": 96,
-          "bytes": 1306934,
-          "sha256": "97e66922a3c666b79c6f3aff218bbc57abae636feeddf23173736f566d0f4d71"
+          "count": 98,
+          "bytes": 1320491,
+          "sha256": "8f0e3c21bd2e1e72646af2dd8fd8c94e50e4bea4b04b4f1d9941958129edf269"
         },
         "vpngate.json": {
-          "count": 96,
-          "bytes": 16656,
-          "sha256": "b1a636a7f50d63c3a507cbe286278b2af5f715291aff89fb65ec5050c6efd626"
+          "count": 98,
+          "bytes": 17021,
+          "sha256": "100c2e44958f5ef3d1d382ce39ecb37dd6650d08010a78df604aa9e8f77b9392"
         }
       }
     },
     "mullvad": {
       "ok": true,
-      "updated_at": "2026-12-14T05:00:19+00:00",
+      "updated_at": "2026-12-15T01:26:53+00:00",
       "files": {
         "mullvad.json": {
-          "count": 1026,
-          "bytes": 102521,
-          "sha256": "f16af54f59eec0155afc8595e22c4fb2d4d4c6a951372a474da03719f126d23c"
+          "count": 1024,
+          "bytes": 102522,
+          "sha256": "9947eb9fa3481b8799abe384cf08ac9d061b95f374549d77aeac3fc90e9a067f"
         }
       }
     },
     "protonvpn": {
       "ok": true,
-      "updated_at": "2026-12-14T05:00:19+00:00",
+      "updated_at": "2026-12-15T01:26:53+00:00",
       "files": {
         "protonvpn.json": {
-          "count": 645,
-          "bytes": 57558,
-          "sha256": "0f9a990743f958f1f3924f07b7d22ae18472ec3b43bd01aa45ada33bbe958b09"
+          "count": 622,
+          "bytes": 55495,
+          "sha256": "0d04d01d084f0facf465dceadd7305d2fddeb68a39b217ccf43d0c9f966ea118"
         }
       }
     },
     "nordvpn": {
       "ok": true,
-      "updated_at": "2026-12-14T05:00:20+00:00",
+      "updated_at": "2026-12-15T01:26:53+00:00",
       "files": {
         "nordvpn.txt": {
           "count": 6931,
-          "bytes": 98391,
-          "sha256": "68411b235dde7458827e830adf6ae2761973f1118e6d10655dc4166641eb7baf"
+          "bytes": 98399,
+          "sha256": "12701842290a0225973a20764d0c4fc336bf1393c3cbfe1fad2a90eae20ecd63"
         }
       }
     },
     "ivpn": {
       "ok": true,
-      "updated_at": "2026-12-14T05:00:20+00:00",
+      "updated_at": "2026-12-15T01:26:53+00:00",
       "files": {
         "ivpn.txt": {
           "count": 267,
@@ -65,27 +65,25 @@
     },
     "windscribe": {
       "ok": true,
-      "updated_at": "2026-12-14T05:00:20+00:00",
+      "updated_at": "2026-12-15T01:26:53+00:00",
       "files": {
         "windscribe.txt": {
-          "count": 1086,
-          "bytes": 15435,
-          "sha256": "cb6a78a17a32d0293422db7af980eea288d7ad02245dd75c078d3fb0405cf4a5"
+          "count": 1077,
+          "bytes": 15313,
+          "sha256": "79747bde6246dfbeb11b498e85aace1421bec59cbce79e09484f6cc0e92a8206"
         }
       }
     },
     "tor_exit": {
-      "ok": false,
-      "updated_at": "2026-12-13T13:18:46+00:00",
+      "ok": true,
+      "updated_at": "2026-12-15T01:26:59+00:00",
       "files": {
         "tor_exit.txt": {
-          "count": 1343,
-          "bytes": 19155,
-          "sha256": "be96b322bb8190cf60f48c28805af532b6a94e46825eea884d8175945c9af440"
+          "count": 1354,
+          "bytes": 19295,
+          "sha256": "3dc1b51a27e68578f94029d1537a3c08f04cea3b98384bb72313399f5c8c6221"
         }
-      },
-      "last_error": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
-      "last_attempt_at": "2026-12-14T05:00:21+00:00"
+      }
     },
     "az0_vpn_ip": {
       "ok": false,
@@ -94,7 +92,7 @@
     },
     "x4bnet_vpn_ipv4": {
       "ok": true,
-      "updated_at": "2026-12-14T05:00:22+00:00",
+      "updated_at": "2026-12-15T01:27:00+00:00",
       "files": {
         "x4bnet_vpn_ipv4.txt": {
           "count": 1752,
@@ -105,29 +103,29 @@
     },
     "surfshark": {
       "ok": true,
-      "updated_at": "2026-12-14T05:00:20+00:00",
+      "updated_at": "2026-12-15T01:26:54+00:00",
       "files": {
         "surfshark.txt": {
-          "count": 280,
-          "bytes": 3908,
-          "sha256": "b3f1c28d99c07df871d8b0b0cd459a403b375d1b9eb2799d72b50ab55c9fb6e0"
+          "count": 281,
+          "bytes": 3919,
+          "sha256": "29c4592f722b511993bba1c4d34916e620ed9153960adb19931156435869cb50"
         }
       }
     },
     "pia": {
       "ok": true,
-      "updated_at": "2026-12-14T05:00:20+00:00",
+      "updated_at": "2026-12-15T01:26:54+00:00",
       "files": {
         "pia.txt": {
-          "count": 1584,
-          "bytes": 23041,
-          "sha256": "3cccaff8806dee521ced998a04bf28cd3c5b593285b9bc3d141448e6ffdf10e2"
+          "count": 1567,
+          "bytes": 22777,
+          "sha256": "ea87b91fa5d5d2fd7c3d802e8d64d3991fdefc5dda51868372bb1801da5b58b7"
         }
       }
     },
     "airvpn": {
       "ok": true,
-      "updated_at": "2026-12-14T05:00:20+00:00",
+      "updated_at": "2026-12-15T01:26:54+00:00",
       "files": {
         "airvpn.txt": {
           "count": 2008,
@@ -138,7 +136,7 @@
     },
     "ovpn": {
       "ok": true,
-      "updated_at": "2026-12-14T05:00:21+00:00",
+      "updated_at": "2026-12-15T01:26:54+00:00",
       "files": {
         "ovpn.txt": {
           "count": 96,
@@ -149,7 +147,7 @@
     },
     "riseupvpn": {
       "ok": true,
-      "updated_at": "2026-12-14T05:00:21+00:00",
+      "updated_at": "2026-12-15T01:26:54+00:00",
       "files": {
         "riseupvpn.txt": {
           "count": 16,
@@ -160,56 +158,56 @@
     },
     "tor_nodes": {
       "ok": true,
-      "updated_at": "2026-12-14T05:00:22+00:00",
+      "updated_at": "2026-12-15T01:27:00+00:00",
       "files": {
         "tor_nodes.txt": {
-          "count": 10762,
-          "bytes": 186230,
-          "sha256": "9eb45afa1a6bd4289328990c4f5c89757f0482f7e23469cf53c6c9be41f50650"
+          "count": 10870,
+          "bytes": 188266,
+          "sha256": "e1f3644a300881b14b06869d119cb232b0b0b31ea90befbf8bd7d5b4c2cd4c6d"
         }
       }
     },
     "firehol_socks": {
       "ok": true,
-      "updated_at": "2026-12-14T05:00:22+00:00",
+      "updated_at": "2026-12-15T01:27:00+00:00",
       "files": {
         "firehol_socks.txt": {
           "count": 302,
-          "bytes": 4305,
-          "sha256": "e5340fb94b0a43b559d950044cb5839a32229e263fdcf8f5f0b5d663fbc47a51"
+          "bytes": 4318,
+          "sha256": "3c92e6a2616794d415834eef3f91ab2b878242937f554fb15867154ac9f1f945"
         }
       }
     },
     "firehol_sslproxies": {
       "ok": true,
-      "updated_at": "2026-12-14T05:00:22+00:00",
+      "updated_at": "2026-12-15T01:27:00+00:00",
       "files": {
         "firehol_sslproxies.txt": {
           "count": 102,
           "bytes": 1451,
-          "sha256": "deaa3f1808eff0eaf6f5e504e324d2524854522679bbe2612a3bedd2227c20dd"
+          "sha256": "d041248de63cdf1d3c3107a623e3f937c92de140a6cb58a9c2ebe63454ec260e"
         }
       }
     },
     "thespeedx_socks5": {
       "ok": true,
-      "updated_at": "2026-12-14T05:00:22+00:00",
+      "updated_at": "2026-12-15T01:27:00+00:00",
       "files": {
         "thespeedx_socks5.txt": {
-          "count": 1952,
-          "bytes": 37609,
-          "sha256": "cef759dc2b9e49efca757dd8401814f43ee55d6c29a0d2a304b3243a65c60a8a"
+          "count": 1495,
+          "bytes": 28792,
+          "sha256": "2482d8a567efb96c06c6911acd632abc8c21281d900405b37ef2bf3d7706c999"
         }
       }
     },
     "tgparse": {
       "ok": true,
-      "updated_at": "2026-12-14T05:00:37+00:00",
+      "updated_at": "2026-12-15T01:27:15+00:00",
       "files": {
         "tgparse.json": {
-          "count": 2547,
-          "bytes": 377771,
-          "sha256": "826dd271030ff55725bda4dca0282b1241dfa40fa859ceac469a6283a3ad621a"
+          "count": 2586,
+          "bytes": 383518,
+          "sha256": "e5728069f80ed7131639dc03deb363ed2f34491bd93bcd3222c48f6dba901d05"
         }
       }
     },
@@ -220,12 +218,12 @@
     },
     "mahdibland": {
       "ok": true,
-      "updated_at": "2026-12-14T05:00:37+00:00",
+      "updated_at": "2026-12-15T01:27:15+00:00",
       "files": {
         "mahdibland.json": {
           "count": 176,
           "bytes": 25873,
-          "sha256": "b136a74128a2b3d659e4459e26f8f95d242dad144d9870a39d4382262f5dac64"
+          "sha256": "bbbe55b52974744245fb26748d95182d762327be31b5193a215ab69747129331"
         }
       }
     },
@@ -236,12 +234,12 @@
     },
     "ripaojiedian": {
       "ok": true,
-      "updated_at": "2026-12-14T05:00:38+00:00",
+      "updated_at": "2026-12-15T01:27:16+00:00",
       "files": {
         "ripaojiedian.json": {
-          "count": 22,
-          "bytes": 3802,
-          "sha256": "c478122a3e5710a1a48bdaf2921ff006244ecd8ba1cce177b85c0337ba87214f"
+          "count": 28,
+          "bytes": 4658,
+          "sha256": "e269283611fa79d108dde4791cd405dcc4796f199b73c4b25c4ac375493565bb"
         }
       }
     },
@@ -252,12 +250,12 @@
     },
     "goida_proxies": {
       "ok": true,
-      "updated_at": "2026-12-14T05:01:12+00:00",
+      "updated_at": "2026-12-15T01:27:48+00:00",
       "files": {
         "goida_proxies.json": {
-          "count": 6133,
-          "bytes": 910278,
-          "sha256": "742563e8f614ae27ec47d313d2888f4ceb598527c00571761f80d3482693ffdd"
+          "count": 6148,
+          "bytes": 912435,
+          "sha256": "5b9f7483309e458c13dc823898d2dd7d4919df648b5f51cb594cda0b7f638387"
         }
       }
     }
@@ -265,10 +263,10 @@
   "aggregated": {
     "tg_aggregated.json": {
       "ok": true,
-      "updated_at": "2026-12-14T05:01:12+00:00",
-      "count": 2617,
-      "bytes": 577028,
-      "sha256": "38990621008e8a918befebb3a10142b85a8379b45eccf14dc558665726e70c25",
+      "updated_at": "2026-12-15T01:27:48+00:00",
+      "count": 2655,
+      "bytes": 585469,
+      "sha256": "f0936d68c5828434ccb6bc0fb131309a52f902a7990f2c034c6d4a70b0ed491a",
       "feeds": [
         "tgparse",
         "mahdibland",
@@ -277,36 +275,36 @@
     },
     "auto_discovered_all.json": {
       "ok": true,
-      "updated_at": "2026-12-14T05:03:33+00:00",
-      "count": 18663,
-      "bytes": 5735655,
-      "sha256": "94e9c55d1c8bcf211156b867595a3ce058629ce64eb4155d4977c2d6e93250da"
+      "updated_at": "2026-12-15T01:30:04+00:00",
+      "count": 18821,
+      "bytes": 5703500,
+      "sha256": "69b4509ab49d2e6ad78fa2e6c5ba53715581c5e830a4d3801e21c73c8b245a92"
     },
     "auto_verified_formal.json": {
       "ok": true,
-      "updated_at": "2026-12-14T05:03:33+00:00",
-      "count": 19522,
-      "bytes": 5545574,
-      "sha256": "6cd524627505ae1534856365be1142c5a4aed65305d7629d083dc5f6b0f05069"
+      "updated_at": "2026-12-15T01:30:04+00:00",
+      "count": 19482,
+      "bytes": 5538857,
+      "sha256": "e8d77e13d703d2d74f8eb380fc1a6f23da61ac979d889e75b729cdb31ace7acf"
     },
     "auto_pending_delta.json": {
       "ok": true,
-      "updated_at": "2026-12-14T05:03:33+00:00",
-      "count": 12425,
-      "bytes": 3393042,
-      "sha256": "5a0a94153986cad22d7f402d4cac03bfe24d140557653b1f5f7a490561ca52e8"
+      "updated_at": "2026-12-15T01:30:04+00:00",
+      "count": 14744,
+      "bytes": 3839097,
+      "sha256": "038dbeecc74ccc99ce3c4dd2c72754c6ed005ff164e1124d95660189c40a7a07"
     }
   },
   "discovery": {
     "discovered_sources_total": 5000,
-    "active_sources": 1912,
-    "new_candidates": 683,
-    "fetched_with_yield": 264,
+    "active_sources": 1953,
+    "new_candidates": 547,
+    "fetched_with_yield": 322,
     "by_channel": {
-      "github_raw": 4180,
+      "github_raw": 4118,
       "official_api": 3,
-      "tg_channel": 157,
-      "web_page": 1343
+      "tg_channel": 167,
+      "web_page": 1259
     }
   }
 }
