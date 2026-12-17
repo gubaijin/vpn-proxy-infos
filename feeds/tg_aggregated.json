@@ -1,6 +1,6 @@
 {
   "source": "tg_aggregated",
-  "updated_at": "2026-12-17T06:29:28+00:00",
+  "updated_at": "2026-12-17T13:41:23+00:00",
   "stats": {
     "feeds_succeeded": [
       "tgparse",
@@ -8,26 +8,14 @@
       "ripaojiedian"
     ],
     "feed_count": 3,
-    "total_input_nodes": 2945,
-    "unique_nodes": 2796,
-    "corroborated_nodes": 149,
+    "total_input_nodes": 2984,
+    "unique_nodes": 2860,
+    "corroborated_nodes": 124,
     "max_source_count": 2,
     "probe_tcp": false,
-    "total_nodes": 2796
+    "total_nodes": 2860
   },
   "nodes": [
-    {
-      "ip": "107.149.35.18",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "107.149.35.18",
-      "source_count": 2,
-      "sources": [
-        "mahdibland",
-        "tgparse"
-      ]
-    },
     {
       "ip": "108.181.121.170",
       "port": 443,
@@ -53,14 +41,14 @@
       ]
     },
     {
-      "ip": "108.181.124.226",
-      "port": 443,
-      "protocol": "ss",
+      "ip": "136.176.200.8",
+      "port": 1270,
+      "protocol": "vmess",
       "transport": "tcp",
-      "server": "108.181.124.226",
+      "server": "136.176.200.8",
       "source_count": 2,
       "sources": [
-        "mahdibland",
+        "ripaojiedian",
         "tgparse"
       ]
     },
@@ -82,18 +70,6 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "138.197.89.234",
-      "source_count": 2,
-      "sources": [
-        "mahdibland",
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "138.199.55.243",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "138.199.55.243",
       "source_count": 2,
       "sources": [
         "mahdibland",
@@ -197,35 +173,11 @@
       ]
     },
     {
-      "ip": "151.241.19.29",
+      "ip": "152.233.16.130",
       "port": 19999,
       "protocol": "ss",
       "transport": "tcp",
-      "server": "151.241.19.29",
-      "source_count": 2,
-      "sources": [
-        "mahdibland",
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "151.241.19.36",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "151.241.19.36",
-      "source_count": 2,
-      "sources": [
-        "mahdibland",
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "151.247.44.9",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "151.247.44.9",
+      "server": "152.233.16.130",
       "source_count": 2,
       "sources": [
         "mahdibland",
@@ -245,11 +197,11 @@
       ]
     },
     {
-      "ip": "152.233.3.33",
-      "port": 19999,
-      "protocol": "ss",
+      "ip": "154.9.249.77",
+      "port": 20244,
+      "protocol": "vmess",
       "transport": "tcp",
-      "server": "152.233.3.33",
+      "server": "154.9.249.77",
       "source_count": 2,
       "sources": [
         "mahdibland",
@@ -257,11 +209,11 @@
       ]
     },
     {
-      "ip": "154.9.249.77",
-      "port": 20244,
-      "protocol": "vmess",
+      "ip": "158.173.140.209",
+      "port": 19999,
+      "protocol": "ss",
       "transport": "tcp",
-      "server": "154.9.249.77",
+      "server": "158.173.140.209",
       "source_count": 2,
       "sources": [
         "mahdibland",
@@ -294,8 +246,8 @@
     },
     {
       "ip": "158.173.247.130",
-      "port": 11371,
-      "protocol": "vmess",
+      "port": 19999,
+      "protocol": "ss",
       "transport": "tcp",
       "server": "158.173.247.130",
       "source_count": 2,
@@ -317,18 +269,6 @@
       ]
     },
     {
-      "ip": "162.251.60.45",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "162.251.60.45",
-      "source_count": 2,
-      "sources": [
-        "mahdibland",
-        "tgparse"
-      ]
-    },
-    {
       "ip": "162.251.61.239",
       "port": 19999,
       "protocol": "ss",
@@ -342,46 +282,10 @@
     },
     {
       "ip": "162.251.62.31",
-      "port": 1270,
-      "protocol": "vmess",
+      "port": 19999,
+      "protocol": "ss",
       "transport": "tcp",
       "server": "162.251.62.31",
-      "source_count": 2,
-      "sources": [
-        "mahdibland",
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "163.8.44.8",
-      "port": 1270,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "163.8.44.8",
-      "source_count": 2,
-      "sources": [
-        "ripaojiedian",
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "163.8.44.9",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "163.8.44.9",
-      "source_count": 2,
-      "sources": [
-        "mahdibland",
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "167.17.64.22",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "167.17.64.22",
       "source_count": 2,
       "sources": [
         "mahdibland",
@@ -425,35 +329,11 @@
       ]
     },
     {
-      "ip": "172.111.36.105",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "172.111.36.105",
-      "source_count": 2,
-      "sources": [
-        "mahdibland",
-        "tgparse"
-      ]
-    },
-    {
       "ip": "172.111.36.151",
       "port": 19999,
       "protocol": "ss",
       "transport": "tcp",
       "server": "172.111.36.151",
-      "source_count": 2,
-      "sources": [
-        "mahdibland",
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "172.111.38.69",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "172.111.38.69",
       "source_count": 2,
       "sources": [
         "mahdibland",
@@ -473,7 +353,7 @@
       ]
     },
     {
-      "ip": "172.239.98.89",
+      "ip": "172.237.104.241",
       "port": 443,
       "protocol": "vmess",
       "transport": "tcp",
@@ -545,11 +425,11 @@
       ]
     },
     {
-      "ip": "176.116.34.18",
-      "port": 19999,
+      "ip": "178.83.185.156",
+      "port": 8080,
       "protocol": "ss",
       "transport": "tcp",
-      "server": "176.116.34.18",
+      "server": "178.83.185.156",
       "source_count": 2,
       "sources": [
         "mahdibland",
@@ -574,18 +454,6 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "178.94.213.9",
-      "source_count": 2,
-      "sources": [
-        "mahdibland",
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "178.94.237.9",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "178.94.237.9",
       "source_count": 2,
       "sources": [
         "mahdibland",
@@ -677,18 +545,6 @@
       ]
     },
     {
-      "ip": "188.208.51.18",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "188.208.51.18",
-      "source_count": 2,
-      "sources": [
-        "mahdibland",
-        "tgparse"
-      ]
-    },
-    {
       "ip": "193.151.160.9",
       "port": 19999,
       "protocol": "ss",
@@ -754,18 +610,6 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "198.244.202.215",
-      "source_count": 2,
-      "sources": [
-        "mahdibland",
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "202.50.253.119",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "202.50.253.119",
       "source_count": 2,
       "sources": [
         "mahdibland",
@@ -893,18 +737,6 @@
       ]
     },
     {
-      "ip": "207.210.125.36",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "207.210.125.36",
-      "source_count": 2,
-      "sources": [
-        "mahdibland",
-        "tgparse"
-      ]
-    },
-    {
       "ip": "216.122.186.18",
       "port": 19999,
       "protocol": "ss",
@@ -946,18 +778,6 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "23.154.136.130",
-      "source_count": 2,
-      "sources": [
-        "mahdibland",
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "23.154.136.86",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "23.154.136.86",
       "source_count": 2,
       "sources": [
         "mahdibland",
@@ -1025,11 +845,11 @@
       ]
     },
     {
-      "ip": "38.109.228.110",
+      "ip": "38.114.120.191",
       "port": 19999,
       "protocol": "ss",
       "transport": "tcp",
-      "server": "38.109.228.110",
+      "server": "38.114.120.191",
       "source_count": 2,
       "sources": [
         "mahdibland",
@@ -1037,11 +857,11 @@
       ]
     },
     {
-      "ip": "38.114.120.191",
+      "ip": "38.114.120.221",
       "port": 19999,
       "protocol": "ss",
       "transport": "tcp",
-      "server": "38.114.120.191",
+      "server": "38.114.120.221",
       "source_count": 2,
       "sources": [
         "mahdibland",
@@ -1074,8 +894,8 @@
     },
     {
       "ip": "38.121.43.38",
-      "port": 1270,
-      "protocol": "vmess",
+      "port": 19999,
+      "protocol": "ss",
       "transport": "tcp",
       "server": "38.121.43.38",
       "source_count": 2,
@@ -1114,42 +934,6 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "38.68.134.94",
-      "source_count": 2,
-      "sources": [
-        "mahdibland",
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "38.91.100.216",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "38.91.100.216",
-      "source_count": 2,
-      "sources": [
-        "mahdibland",
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "38.91.107.244",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "38.91.107.244",
-      "source_count": 2,
-      "sources": [
-        "mahdibland",
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "45.133.192.254",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "45.133.192.254",
       "source_count": 2,
       "sources": [
         "mahdibland",
@@ -1246,30 +1030,6 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "67.220.71.53",
-      "source_count": 2,
-      "sources": [
-        "mahdibland",
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "67.220.74.86",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "67.220.74.86",
-      "source_count": 2,
-      "sources": [
-        "mahdibland",
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "67.220.85.175",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "67.220.85.175",
       "source_count": 2,
       "sources": [
         "mahdibland",
@@ -1433,18 +1193,6 @@
       ]
     },
     {
-      "ip": "82.38.31.191",
-      "port": 8080,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "82.38.31.191",
-      "source_count": 2,
-      "sources": [
-        "mahdibland",
-        "tgparse"
-      ]
-    },
-    {
       "ip": "82.38.31.192",
       "port": 8080,
       "protocol": "ss",
@@ -1601,18 +1349,6 @@
       ]
     },
     {
-      "ip": "82.38.31.216",
-      "port": 8080,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "82.38.31.216",
-      "source_count": 2,
-      "sources": [
-        "mahdibland",
-        "tgparse"
-      ]
-    },
-    {
       "ip": "82.38.31.217",
       "port": 8080,
       "protocol": "ss",
@@ -1697,42 +1433,6 @@
       ]
     },
     {
-      "ip": "82.47.142.9",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "82.47.142.9",
-      "source_count": 2,
-      "sources": [
-        "mahdibland",
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "87.83.171.8",
-      "port": 1270,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "87.83.171.8",
-      "source_count": 2,
-      "sources": [
-        "ripaojiedian",
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "87.83.235.9",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "87.83.235.9",
-      "source_count": 2,
-      "sources": [
-        "mahdibland",
-        "tgparse"
-      ]
-    },
-    {
       "ip": "89.222.112.197",
       "port": 19999,
       "protocol": "ss",
@@ -1801,6 +1501,17 @@
       "source_count": 2,
       "sources": [
         "mahdibland",
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "1.160.20.11",
+      "port": 47396,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "free.fugui.lol",
+      "source_count": 1,
+      "sources": [
         "tgparse"
       ]
     },
@@ -2190,11 +1901,11 @@
       ]
     },
     {
-      "ip": "104.224.170.55",
-      "port": 443,
-      "protocol": "vless",
+      "ip": "104.224.80.123",
+      "port": 48048,
+      "protocol": "ss",
       "transport": "tcp",
-      "server": "104.224.170.55",
+      "server": "lists.damnsanket.link",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -2267,6 +1978,17 @@
       ]
     },
     {
+      "ip": "104.252.89.250",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "se.shahankhan.ir",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "104.31.16.197",
       "port": 80,
       "protocol": "vless",
@@ -2308,6 +2030,17 @@
       "source_count": 1,
       "sources": [
         "tgparse"
+      ]
+    },
+    {
+      "ip": "107.149.35.18",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "107.149.35.18",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
       ]
     },
     {
@@ -2465,6 +2198,17 @@
       ]
     },
     {
+      "ip": "108.181.124.226",
+      "port": 443,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "108.181.124.226",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
+      ]
+    },
+    {
       "ip": "108.181.58.239",
       "port": 8388,
       "protocol": "ss",
@@ -2487,33 +2231,11 @@
       ]
     },
     {
-      "ip": "108.61.208.183",
-      "port": 12190,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "frq1.sublinkplas.ir",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "109.104.152.88",
       "port": 19999,
       "protocol": "ss",
       "transport": "tcp",
       "server": "109.104.152.88",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "109.120.147.59",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "109.120.147.59",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -2602,17 +2324,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "109.176.202.177",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "109.176.202.74",
-      "port": 443,
-      "protocol": "trojan",
-      "transport": "tcp",
-      "server": "alireza.karamoz1.ir",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -2762,44 +2473,22 @@
       ]
     },
     {
-      "ip": "109.66.98.252",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "8d3887t.nl25.h1clayd.shop",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "109.66.98.46",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "15b171g.nl7.h1clayd.click",
+      "server": "109.66.98.46",
       "source_count": 1,
       "sources": [
         "tgparse"
       ]
     },
     {
-      "ip": "109.66.98.59",
+      "ip": "109.66.98.89",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "e9cc2et.se-p1.hopnode.icu",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "109.66.98.77",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "55661dt.nl15.fenwould.pics",
+      "server": "109.66.98.89",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -2872,11 +2561,55 @@
       ]
     },
     {
+      "ip": "111.252.177.137",
+      "port": 443,
+      "protocol": "anytls",
+      "transport": "tcp",
+      "server": "mfjh645drfj1dr6j5.df6h451rh.xin",
+      "source_count": 1,
+      "sources": [
+        "ripaojiedian"
+      ]
+    },
+    {
       "ip": "111.88.128.167",
       "port": 8517,
       "protocol": "vless",
       "transport": "tcp",
       "server": "111.88.128.167",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "112.118.30.13",
+      "port": 443,
+      "protocol": "anytls",
+      "transport": "tcp",
+      "server": "56481.df6h451rh.xin",
+      "source_count": 1,
+      "sources": [
+        "ripaojiedian"
+      ]
+    },
+    {
+      "ip": "113.20.5.153",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "113.20.5.153",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "115.161.136.145",
+      "port": 10099,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "115.161.136.145",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -2949,6 +2682,17 @@
       ]
     },
     {
+      "ip": "116.203.127.132",
+      "port": 2028,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "port.zorfel.ir",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "116.203.60.242",
       "port": 25186,
       "protocol": "vless",
@@ -2993,6 +2737,17 @@
       ]
     },
     {
+      "ip": "122.118.137.186",
+      "port": 443,
+      "protocol": "anytls",
+      "transport": "tcp",
+      "server": "er8u54dh.df6h451rh.xin",
+      "source_count": 1,
+      "sources": [
+        "ripaojiedian"
+      ]
+    },
+    {
       "ip": "123.31.38.177",
       "port": 19999,
       "protocol": "ss",
@@ -3004,22 +2759,11 @@
       ]
     },
     {
-      "ip": "125.224.48.141",
+      "ip": "125.230.105.53",
       "port": 443,
       "protocol": "anytls",
       "transport": "tcp",
       "server": "a54ge.df6h451rh.xin",
-      "source_count": 1,
-      "sources": [
-        "ripaojiedian"
-      ]
-    },
-    {
-      "ip": "125.230.96.244",
-      "port": 443,
-      "protocol": "anytls",
-      "transport": "tcp",
-      "server": "mfjh645drfj1dr6j5.df6h451rh.xin",
       "source_count": 1,
       "sources": [
         "ripaojiedian"
@@ -3136,6 +2880,17 @@
       ]
     },
     {
+      "ip": "129.146.138.113",
+      "port": 58,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "129.146.138.113",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "129.146.143.80",
       "port": 48111,
       "protocol": "vmess",
@@ -3213,6 +2968,17 @@
       ]
     },
     {
+      "ip": "13.135.160.74",
+      "port": 22222,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "13.135.160.74",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "13.135.250.89",
       "port": 443,
       "protocol": "ss",
@@ -3235,22 +3001,22 @@
       ]
     },
     {
-      "ip": "13.140.56.100",
-      "port": 14430,
-      "protocol": "vless",
+      "ip": "13.140.68.94",
+      "port": 80,
+      "protocol": "vmess",
       "transport": "tcp",
-      "server": "13.140.56.100",
+      "server": "13.140.68.94",
       "source_count": 1,
       "sources": [
         "tgparse"
       ]
     },
     {
-      "ip": "13.140.68.94",
-      "port": 80,
-      "protocol": "vmess",
+      "ip": "13.140.80.35",
+      "port": 1080,
+      "protocol": "ss",
       "transport": "tcp",
-      "server": "13.140.68.94",
+      "server": "fins.zqpm.ir",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -3295,28 +3061,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "13.141.37.75",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "13.141.51.162",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "13.141.51.162",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "13.143.166.245",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "13.143.166.245",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -3433,6 +3177,17 @@
       ]
     },
     {
+      "ip": "13.37.177.182",
+      "port": 22222,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "13.37.177.182",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "13.37.225.213",
       "port": 443,
       "protocol": "ss",
@@ -3499,6 +3254,28 @@
       ]
     },
     {
+      "ip": "13.38.54.58",
+      "port": 443,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "13.38.54.58",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "13.38.76.129",
+      "port": 443,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "13.38.76.129",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "13.39.158.181",
       "port": 443,
       "protocol": "ss",
@@ -3521,17 +3298,6 @@
       ]
     },
     {
-      "ip": "13.39.44.139",
-      "port": 22222,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "13.39.44.139",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "13.40.132.25",
       "port": 443,
       "protocol": "ss",
@@ -3548,6 +3314,17 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "13.40.45.212",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "13.41.103.10",
+      "port": 22222,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "13.41.103.10",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -3587,22 +3364,22 @@
       ]
     },
     {
-      "ip": "13.60.44.34",
-      "port": 443,
+      "ip": "13.60.223.89",
+      "port": 8080,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "jize.behmangt.qzz.io",
+      "server": "buds.samesung.tr",
       "source_count": 1,
       "sources": [
         "tgparse"
       ]
     },
     {
-      "ip": "13.62.224.122",
-      "port": 8080,
+      "ip": "13.60.44.34",
+      "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "buds.samesung.tr",
+      "server": "jize.behmangt.qzz.io",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -3653,22 +3430,22 @@
       ]
     },
     {
-      "ip": "130.12.242.68",
+      "ip": "130.185.123.32",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "baseshield.comparecarprices.org",
+      "server": "130.185.123.32",
       "source_count": 1,
       "sources": [
         "tgparse"
       ]
     },
     {
-      "ip": "130.185.123.32",
+      "ip": "130.250.137.90",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "130.185.123.32",
+      "server": "cnam2.avngshop.ir",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -3983,17 +3760,6 @@
       ]
     },
     {
-      "ip": "132.243.242.82",
-      "port": 110,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "riality-germany4-cc.gamelip.ir",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "134.122.154.210",
       "port": 443,
       "protocol": "vless",
@@ -4148,6 +3914,17 @@
       ]
     },
     {
+      "ip": "136.148.77.250",
+      "port": 8388,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "136.148.77.250",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "136.148.83.69",
       "port": 443,
       "protocol": "vless",
@@ -4214,17 +3991,6 @@
       ]
     },
     {
-      "ip": "136.176.200.8",
-      "port": 1270,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "136.176.200.8",
-      "source_count": 1,
-      "sources": [
-        "ripaojiedian"
-      ]
-    },
-    {
       "ip": "136.176.66.193",
       "port": 443,
       "protocol": "ss",
@@ -4274,6 +4040,17 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "136.234.44.23",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "136.234.9.12",
+      "port": 52915,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "136.234.9.12",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -4445,22 +4222,22 @@
       ]
     },
     {
-      "ip": "138.124.37.18",
+      "ip": "138.124.250.114",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "138.124.37.18",
+      "server": "138.124.250.114",
       "source_count": 1,
       "sources": [
         "tgparse"
       ]
     },
     {
-      "ip": "138.124.37.196",
+      "ip": "138.124.37.18",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "138.124.37.196",
+      "server": "138.124.37.18",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -4486,6 +4263,17 @@
       "source_count": 1,
       "sources": [
         "tgparse"
+      ]
+    },
+    {
+      "ip": "138.199.55.243",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "138.199.55.243",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
       ]
     },
     {
@@ -4676,17 +4464,6 @@
       ]
     },
     {
-      "ip": "140.225.209.132",
-      "port": 2083,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "140.225.209.132",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "140.225.209.136",
       "port": 24443,
       "protocol": "vless",
@@ -4841,6 +4618,17 @@
       ]
     },
     {
+      "ip": "141.164.34.105",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "141.164.34.105",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "141.227.134.63",
       "port": 17000,
       "protocol": "ss",
@@ -4901,6 +4689,17 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "142.111.17.243",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "142.202.49.80",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "142.202.49.80",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -5017,17 +4816,6 @@
       ]
     },
     {
-      "ip": "143.246.183.15",
-      "port": 1500,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "bn.krypton.info.tr",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "143.246.202.102",
       "port": 8010,
       "protocol": "vless",
@@ -5127,17 +4915,6 @@
       ]
     },
     {
-      "ip": "144.31.119.115",
-      "port": 4443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "fi3.nucu4ka.space",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "144.31.125.60",
       "port": 443,
       "protocol": "vless",
@@ -5231,17 +5008,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "144.31.157.93",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "144.31.166.216",
-      "port": 8443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "144.31.166.216",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -5622,6 +5388,17 @@
       ]
     },
     {
+      "ip": "147.136.86.6",
+      "port": 11371,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "147.136.86.6",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "147.45.221.88",
       "port": 443,
       "protocol": "vless",
@@ -5721,6 +5498,17 @@
       ]
     },
     {
+      "ip": "148.72.132.151",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "148.72.132.151",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "149.210.243.176",
       "port": 443,
       "protocol": "vless",
@@ -5732,20 +5520,9 @@
       ]
     },
     {
-      "ip": "149.22.83.129",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "149.22.83.129",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "149.22.91.238",
-      "port": 19999,
-      "protocol": "ss",
+      "port": 1270,
+      "protocol": "vmess",
       "transport": "tcp",
       "server": "149.22.91.238",
       "source_count": 1,
@@ -5853,17 +5630,6 @@
       ]
     },
     {
-      "ip": "149.88.107.51",
-      "port": 1270,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "149.88.107.51",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "149.88.109.2",
       "port": 1270,
       "protocol": "vmess",
@@ -5902,6 +5668,17 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "15.188.147.219",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "15.188.244.152",
+      "port": 22222,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "15.188.244.152",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -6381,17 +6158,6 @@
       ]
     },
     {
-      "ip": "150.95.109.109",
-      "port": 2086,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "150.95.109.109",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "151.115.164.134",
       "port": 8880,
       "protocol": "vless",
@@ -6502,6 +6268,50 @@
       ]
     },
     {
+      "ip": "151.241.19.29",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "151.241.19.29",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
+      ]
+    },
+    {
+      "ip": "151.241.19.36",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "151.241.19.36",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
+      ]
+    },
+    {
+      "ip": "151.242.31.115",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "151.242.31.115",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "151.242.31.144",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "151.242.31.144",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "151.242.31.162",
       "port": 19999,
       "protocol": "ss",
@@ -6521,6 +6331,39 @@
       "source_count": 1,
       "sources": [
         "mahdibland"
+      ]
+    },
+    {
+      "ip": "151.242.31.178",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "151.242.31.178",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "151.242.31.187",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "151.242.31.187",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "151.242.31.197",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "151.242.31.197",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
       ]
     },
     {
@@ -6546,17 +6389,6 @@
       ]
     },
     {
-      "ip": "151.245.149.15",
-      "port": 11371,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "151.245.149.15",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "151.245.149.18",
       "port": 19999,
       "protocol": "ss",
@@ -6565,39 +6397,6 @@
       "source_count": 1,
       "sources": [
         "mahdibland"
-      ]
-    },
-    {
-      "ip": "151.245.168.2",
-      "port": 52014,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "151.245.168.2",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "151.245.168.3",
-      "port": 11371,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "151.245.168.3",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "151.245.168.8",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "151.245.168.8",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
       ]
     },
     {
@@ -6623,6 +6422,17 @@
       ]
     },
     {
+      "ip": "151.247.44.9",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "151.247.44.9",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
+      ]
+    },
+    {
       "ip": "151.247.78.24",
       "port": 11371,
       "protocol": "vmess",
@@ -6645,6 +6455,17 @@
       ]
     },
     {
+      "ip": "151.247.88.8",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "151.247.88.8",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "152.228.162.19",
       "port": 80,
       "protocol": "vless",
@@ -6653,17 +6474,6 @@
       "source_count": 1,
       "sources": [
         "tgparse"
-      ]
-    },
-    {
-      "ip": "152.233.16.130",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "152.233.16.130",
-      "source_count": 1,
-      "sources": [
-        "mahdibland"
       ]
     },
     {
@@ -6683,6 +6493,17 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "152.233.17.98",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
+      ]
+    },
+    {
+      "ip": "152.233.3.33",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "152.233.3.33",
       "source_count": 1,
       "sources": [
         "mahdibland"
@@ -6760,6 +6581,17 @@
       "protocol": "vmess",
       "transport": "tcp",
       "server": "152.67.8.205",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "152.69.226.63",
+      "port": 25555,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "152.69.226.63",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -7129,17 +6961,6 @@
       ]
     },
     {
-      "ip": "154.47.19.226",
-      "port": 11371,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "154.47.19.226",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "154.47.19.45",
       "port": 11371,
       "protocol": "vmess",
@@ -7299,17 +7120,6 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "156.146.62.162",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "156.226.168.118",
-      "port": 56045,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "156.226.168.118",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -7481,14 +7291,14 @@
       ]
     },
     {
-      "ip": "158.173.140.209",
-      "port": 19999,
-      "protocol": "ss",
+      "ip": "158.173.140.8",
+      "port": 1270,
+      "protocol": "vmess",
       "transport": "tcp",
-      "server": "158.173.140.209",
+      "server": "158.173.140.8",
       "source_count": 1,
       "sources": [
-        "mahdibland"
+        "tgparse"
       ]
     },
     {
@@ -7514,11 +7324,55 @@
       ]
     },
     {
+      "ip": "158.173.197.15",
+      "port": 11371,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "158.173.197.15",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "158.173.197.16",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "158.173.197.16",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "158.173.197.6",
+      "port": 11371,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "158.173.197.6",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "158.173.197.7",
       "port": 52014,
       "protocol": "vless",
       "transport": "tcp",
       "server": "158.173.197.7",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "158.173.198.16",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "158.173.198.16",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -7541,6 +7395,50 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "158.173.198.7",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "158.173.198.8",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "158.173.198.8",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "158.173.199.15",
+      "port": 11371,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "158.173.199.15",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "158.173.199.16",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "158.173.199.16",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "158.173.199.7",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "158.173.199.7",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -7574,17 +7472,6 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "158.173.20.208",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "158.173.247.66",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "158.173.247.66",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -7635,33 +7522,11 @@
       ]
     },
     {
-      "ip": "159.138.131.122",
-      "port": 443,
+      "ip": "159.112.235.52",
+      "port": 2083,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "159.138.131.122",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "159.138.41.30",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "159.138.41.30",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "159.195.137.29",
-      "port": 8443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "159.195.137.29",
+      "server": "159.112.235.52",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -7745,17 +7610,6 @@
       ]
     },
     {
-      "ip": "159.69.25.32",
-      "port": 2053,
-      "protocol": "trojan",
-      "transport": "tcp",
-      "server": "159.69.25.32",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "159.89.87.21",
       "port": 28190,
       "protocol": "vless",
@@ -7801,8 +7655,8 @@
     },
     {
       "ip": "161.123.241.15",
-      "port": 19999,
-      "protocol": "ss",
+      "port": 1270,
+      "protocol": "vmess",
       "transport": "tcp",
       "server": "161.123.241.15",
       "source_count": 1,
@@ -7816,17 +7670,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "161.97.160.224",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "161.97.66.16",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "ai.smrtai.top",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -7910,7 +7753,18 @@
       ]
     },
     {
-      "ip": "162.249.126.37",
+      "ip": "162.248.75.29",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "162.248.75.29",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "162.249.126.77",
       "port": 8443,
       "protocol": "vless",
       "transport": "tcp",
@@ -7932,14 +7786,47 @@
       ]
     },
     {
-      "ip": "162.251.60.30",
-      "port": 52014,
-      "protocol": "vless",
+      "ip": "162.251.60.16",
+      "port": 19999,
+      "protocol": "ss",
       "transport": "tcp",
-      "server": "162.251.60.30",
+      "server": "162.251.60.16",
       "source_count": 1,
       "sources": [
         "tgparse"
+      ]
+    },
+    {
+      "ip": "162.251.60.26",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "162.251.60.26",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "162.251.60.31",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "162.251.60.31",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "162.251.60.45",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "162.251.60.45",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
       ]
     },
     {
@@ -7954,11 +7841,11 @@
       ]
     },
     {
-      "ip": "162.251.61.46",
-      "port": 1270,
-      "protocol": "vmess",
+      "ip": "162.251.61.47",
+      "port": 52014,
+      "protocol": "vless",
       "transport": "tcp",
-      "server": "162.251.61.46",
+      "server": "162.251.61.47",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -7970,17 +7857,6 @@
       "protocol": "vmess",
       "transport": "tcp",
       "server": "162.251.62.44",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "162.251.62.63",
-      "port": 1270,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "162.251.62.63",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -8108,6 +7984,28 @@
       ]
     },
     {
+      "ip": "163.8.44.8",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "163.8.44.8",
+      "source_count": 1,
+      "sources": [
+        "ripaojiedian"
+      ]
+    },
+    {
+      "ip": "163.8.44.9",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "163.8.44.9",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
+      ]
+    },
+    {
       "ip": "164.37.100.195",
       "port": 443,
       "protocol": "vless",
@@ -8152,17 +8050,6 @@
       ]
     },
     {
-      "ip": "164.37.224.245",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "164.37.224.245",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "164.37.224.246",
       "port": 443,
       "protocol": "vless",
@@ -8190,17 +8077,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "164.38.155.135",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "164.5.225.144",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "164.5.225.144",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -8245,6 +8121,17 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "ntl.vmagnum.win",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "166.0.132.251",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "166.0.132.251",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -8306,17 +8193,6 @@
       ]
     },
     {
-      "ip": "167.148.41.213",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "us.extra-solutions.ru",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "167.17.33.127",
       "port": 49448,
       "protocol": "vless",
@@ -8328,11 +8204,33 @@
       ]
     },
     {
-      "ip": "167.17.64.175",
+      "ip": "167.17.64.188",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "167.17.64.188",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "167.17.64.22",
       "port": 19999,
       "protocol": "ss",
       "transport": "tcp",
-      "server": "167.17.64.175",
+      "server": "167.17.64.22",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
+      ]
+    },
+    {
+      "ip": "167.17.64.39",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "167.17.64.39",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -8471,6 +8369,17 @@
       ]
     },
     {
+      "ip": "167.233.191.171",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "24c-48cf-8-de-d.vitaminp.ir",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "167.233.227.12",
       "port": 35443,
       "protocol": "vless",
@@ -8537,6 +8446,28 @@
       ]
     },
     {
+      "ip": "167.88.62.112",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "167.88.62.112",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "167.88.62.121",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "167.88.62.121",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "167.88.62.125",
       "port": 1270,
       "protocol": "vmess",
@@ -8581,11 +8512,33 @@
       ]
     },
     {
-      "ip": "167.88.63.47",
+      "ip": "167.88.63.15",
       "port": 1270,
       "protocol": "vmess",
       "transport": "tcp",
-      "server": "167.88.63.47",
+      "server": "167.88.63.15",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "167.88.63.55",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "167.88.63.55",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "167.88.63.67",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "167.88.63.67",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -8702,6 +8655,17 @@
       ]
     },
     {
+      "ip": "168.138.43.75",
+      "port": 80,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "168.138.43.75",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "168.222.140.205",
       "port": 2200,
       "protocol": "vless",
@@ -8735,11 +8699,33 @@
       ]
     },
     {
+      "ip": "168.222.66.16",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "168.222.66.16",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "168.222.66.17",
       "port": 1270,
       "protocol": "vmess",
       "transport": "tcp",
       "server": "168.222.66.17",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "168.63.59.158",
+      "port": 443,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "168.63.59.158",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -8812,22 +8798,22 @@
       ]
     },
     {
-      "ip": "169.197.141.52",
-      "port": 19999,
-      "protocol": "ss",
+      "ip": "169.197.141.27",
+      "port": 1270,
+      "protocol": "vmess",
       "transport": "tcp",
-      "server": "169.197.141.52",
+      "server": "169.197.141.27",
       "source_count": 1,
       "sources": [
         "tgparse"
       ]
     },
     {
-      "ip": "169.197.141.53",
+      "ip": "169.197.141.52",
       "port": 19999,
       "protocol": "ss",
       "transport": "tcp",
-      "server": "169.197.141.53",
+      "server": "169.197.141.52",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -8842,17 +8828,6 @@
       "source_count": 1,
       "sources": [
         "mahdibland"
-      ]
-    },
-    {
-      "ip": "169.197.141.81",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "169.197.141.81",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
       ]
     },
     {
@@ -9208,6 +9183,17 @@
       ]
     },
     {
+      "ip": "172.111.36.105",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "172.111.36.105",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
+      ]
+    },
+    {
       "ip": "172.111.36.123",
       "port": 19999,
       "protocol": "ss",
@@ -9216,6 +9202,17 @@
       "source_count": 1,
       "sources": [
         "mahdibland"
+      ]
+    },
+    {
+      "ip": "172.111.36.126",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "172.111.36.126",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
       ]
     },
     {
@@ -9235,6 +9232,17 @@
       "protocol": "vmess",
       "transport": "tcp",
       "server": "172.111.36.156",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "172.111.36.163",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "172.111.36.163",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -9285,6 +9293,17 @@
       ]
     },
     {
+      "ip": "172.111.38.151",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "172.111.38.151",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "172.111.38.246",
       "port": 1270,
       "protocol": "vmess",
@@ -9293,6 +9312,17 @@
       "source_count": 1,
       "sources": [
         "tgparse"
+      ]
+    },
+    {
+      "ip": "172.111.38.69",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "172.111.38.69",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
       ]
     },
     {
@@ -9494,6 +9524,17 @@
       ]
     },
     {
+      "ip": "172.99.189.146",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "172.99.189.146",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "172.99.189.60",
       "port": 1270,
       "protocol": "vmess",
@@ -9538,11 +9579,33 @@
       ]
     },
     {
+      "ip": "173.232.182.117",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "173.232.182.117",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "173.232.182.123",
       "port": 11371,
       "protocol": "vmess",
       "transport": "tcp",
       "server": "173.232.182.123",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "173.232.182.161",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "173.232.182.161",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -9571,6 +9634,17 @@
       ]
     },
     {
+      "ip": "173.249.164.27",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "173.249.164.27",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "173.249.207.201",
       "port": 443,
       "protocol": "vless",
@@ -9587,6 +9661,17 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "176.108.243.192",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "176.108.244.112",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "tarakan.belka.tv",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -9637,8 +9722,30 @@
       ]
     },
     {
+      "ip": "176.116.34.18",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "176.116.34.18",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
+      ]
+    },
+    {
+      "ip": "176.116.34.7",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "176.116.34.7",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "176.117.107.126",
-      "port": 443,
+      "port": 80,
       "protocol": "vless",
       "transport": "tcp",
       "server": "isiai-1-1-----1------1----1-1--2-3-2------2------2.kafsh-topakin.ir",
@@ -9659,6 +9766,17 @@
       ]
     },
     {
+      "ip": "176.117.107.138",
+      "port": 8080,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "nokia.samesung.tr",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "176.117.107.175",
       "port": 8571,
       "protocol": "vless",
@@ -9670,22 +9788,22 @@
       ]
     },
     {
-      "ip": "176.117.107.190",
+      "ip": "176.117.107.205",
       "port": 8080,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "nokia.samesung.tr",
+      "server": "176.117.107.205",
       "source_count": 1,
       "sources": [
         "tgparse"
       ]
     },
     {
-      "ip": "176.117.107.205",
-      "port": 8080,
+      "ip": "176.117.107.240",
+      "port": 55749,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "176.117.107.205",
+      "server": "176.117.107.240",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -9835,17 +9953,6 @@
       ]
     },
     {
-      "ip": "176.126.194.7",
-      "port": 52014,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "176.126.194.7",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "176.223.66.231",
       "port": 18139,
       "protocol": "vless",
@@ -9912,11 +10019,11 @@
       ]
     },
     {
-      "ip": "177.202.66.231",
-      "port": 443,
-      "protocol": "vless",
+      "ip": "177.2.20.212",
+      "port": 11000,
+      "protocol": "trojan",
       "transport": "tcp",
-      "server": "177.202.66.231",
+      "server": "op.bcv1.com",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -9960,7 +10067,7 @@
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "177.3.216.57",
+      "server": "cloud-de01.dynv6.net",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -10022,6 +10129,17 @@
       ]
     },
     {
+      "ip": "178.105.13.189",
+      "port": 5531,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "f96eb7fd66d4.salzivo.ir",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "178.105.180.142",
       "port": 4443,
       "protocol": "vmess",
@@ -10060,6 +10178,17 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "178.128.112.70",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "178.130.46.77",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "178.130.46.77",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -10121,6 +10250,17 @@
       ]
     },
     {
+      "ip": "178.208.178.7",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "178.208.178.7",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "178.208.186.6",
       "port": 11371,
       "protocol": "vmess",
@@ -10132,11 +10272,11 @@
       ]
     },
     {
-      "ip": "178.214.108.52",
-      "port": 443,
+      "ip": "178.208.186.7",
+      "port": 52014,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "4c9b2.marovellia.xyz",
+      "server": "178.208.186.7",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -10170,6 +10310,17 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "178.215.236.95",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "178.239.146.15",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "cat-i.armtech.ir",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -10231,44 +10382,11 @@
       ]
     },
     {
-      "ip": "178.83.114.60",
-      "port": 11371,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "178.83.114.60",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "178.83.114.62",
-      "port": 1270,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "178.83.114.62",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "178.83.114.80",
       "port": 1270,
       "protocol": "vmess",
       "transport": "tcp",
       "server": "178.83.114.80",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "178.83.114.96",
-      "port": 11371,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "178.83.114.96",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -10319,22 +10437,22 @@
       ]
     },
     {
-      "ip": "178.83.185.156",
-      "port": 8080,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "178.83.185.156",
-      "source_count": 1,
-      "sources": [
-        "mahdibland"
-      ]
-    },
-    {
       "ip": "178.83.209.106",
       "port": 52014,
       "protocol": "vless",
       "transport": "tcp",
       "server": "178.83.209.106",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "178.83.209.51",
+      "port": 11371,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "178.83.209.51",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -10352,44 +10470,22 @@
       ]
     },
     {
-      "ip": "178.93.212.114",
+      "ip": "178.83.96.6",
       "port": 11371,
       "protocol": "vmess",
       "transport": "tcp",
-      "server": "178.93.212.114",
+      "server": "178.83.96.6",
       "source_count": 1,
       "sources": [
         "tgparse"
       ]
     },
     {
-      "ip": "178.93.212.134",
+      "ip": "178.93.212.152",
       "port": 1270,
       "protocol": "vmess",
       "transport": "tcp",
-      "server": "178.93.212.134",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "178.93.212.150",
-      "port": 11371,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "178.93.212.150",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "178.93.212.161",
-      "port": 1270,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "178.93.212.161",
+      "server": "178.93.212.152",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -10407,22 +10503,44 @@
       ]
     },
     {
-      "ip": "178.93.212.188",
-      "port": 1270,
+      "ip": "178.93.212.195",
+      "port": 11371,
       "protocol": "vmess",
       "transport": "tcp",
-      "server": "178.93.212.188",
+      "server": "178.93.212.195",
       "source_count": 1,
       "sources": [
         "tgparse"
       ]
     },
     {
-      "ip": "178.93.212.195",
+      "ip": "178.93.212.216",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "178.93.212.216",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "178.93.212.222",
       "port": 11371,
       "protocol": "vmess",
       "transport": "tcp",
-      "server": "178.93.212.195",
+      "server": "178.93.212.222",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "178.93.212.224",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "178.93.212.224",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -10451,11 +10569,11 @@
       ]
     },
     {
-      "ip": "178.93.212.71",
-      "port": 1270,
-      "protocol": "vmess",
+      "ip": "178.93.212.52",
+      "port": 52014,
+      "protocol": "vless",
       "transport": "tcp",
-      "server": "178.93.212.71",
+      "server": "178.93.212.52",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -10481,6 +10599,17 @@
       "source_count": 1,
       "sources": [
         "tgparse"
+      ]
+    },
+    {
+      "ip": "178.94.237.9",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "178.94.237.9",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
       ]
     },
     {
@@ -10550,22 +10679,22 @@
       ]
     },
     {
-      "ip": "179.253.110.144",
+      "ip": "179.253.154.154",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "no.extra-solutions.ru",
+      "server": "179.253.154.154",
       "source_count": 1,
       "sources": [
         "tgparse"
       ]
     },
     {
-      "ip": "179.253.154.154",
-      "port": 443,
+      "ip": "179.253.160.51",
+      "port": 8443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "179.253.154.154",
+      "server": "179.253.160.51",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -10705,8 +10834,8 @@
     },
     {
       "ip": "179.254.94.184",
-      "port": 8444,
-      "protocol": "tuic",
+      "port": 8443,
+      "protocol": "hysteria2",
       "transport": "udp",
       "server": "179.254.94.184",
       "source_count": 1,
@@ -11067,17 +11196,6 @@
       ]
     },
     {
-      "ip": "18.185.88.19",
-      "port": 443,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "18.185.88.19",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "18.192.50.101",
       "port": 443,
       "protocol": "vless",
@@ -11281,17 +11399,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "185.134.203.106",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "185.135.86.175",
-      "port": 9094,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "185.135.86.175",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -11672,17 +11779,6 @@
       ]
     },
     {
-      "ip": "185.179.153.14",
-      "port": 433,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "185.179.153.14",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "185.18.250.127",
       "port": 2096,
       "protocol": "vless",
@@ -11749,22 +11845,22 @@
       ]
     },
     {
-      "ip": "185.19.33.237",
-      "port": 40708,
+      "ip": "185.19.33.54",
+      "port": 54000,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "185.19.33.237",
+      "server": "185.19.33.54",
       "source_count": 1,
       "sources": [
         "tgparse"
       ]
     },
     {
-      "ip": "185.19.33.54",
-      "port": 54000,
+      "ip": "185.190.53.248",
+      "port": 39224,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "185.19.33.54",
+      "server": "185.190.53.248",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -11793,11 +11889,11 @@
       ]
     },
     {
-      "ip": "185.194.36.202",
-      "port": 57457,
+      "ip": "185.193.30.94",
+      "port": 2083,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "185.194.36.202",
+      "server": "185.193.30.94",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -11919,6 +12015,17 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "185.212.49.141",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "185.213.240.47",
+      "port": 46271,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "pt2.pasargadshops.ir",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -12068,11 +12175,11 @@
       ]
     },
     {
-      "ip": "185.230.137.150",
-      "port": 44132,
+      "ip": "185.230.230.16",
+      "port": 52014,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "185.230.137.150",
+      "server": "185.230.230.16",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -12106,6 +12213,17 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "185.238.191.171",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "185.242.5.122",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "185.242.5.122",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -12398,11 +12516,55 @@
       ]
     },
     {
-      "ip": "186.190.215.124",
+      "ip": "186.190.215.177",
       "port": 19999,
       "protocol": "ss",
       "transport": "tcp",
-      "server": "186.190.215.124",
+      "server": "186.190.215.177",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "186.190.215.237",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "186.190.215.237",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "186.190.215.60",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "186.190.215.60",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "186.241.190.15",
+      "port": 11371,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "186.241.190.15",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "186.241.190.16",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "186.241.190.16",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -12469,17 +12631,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "187.52.45.236",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "187.55.160.179",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "187.55.160.179",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -12618,6 +12769,28 @@
       ]
     },
     {
+      "ip": "188.191.111.18",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "188.191.111.18",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "188.208.51.18",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "188.208.51.18",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
+      ]
+    },
+    {
       "ip": "188.214.135.162",
       "port": 443,
       "protocol": "vless",
@@ -12695,17 +12868,6 @@
       ]
     },
     {
-      "ip": "188.245.3.125",
-      "port": 4680,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "de-smart.rehan-iogsar.ir",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "188.245.8.200",
       "port": 34664,
       "protocol": "vless",
@@ -12744,17 +12906,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "188.68.217.140",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "188.68.220.238",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "188.68.220.238",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -12838,22 +12989,11 @@
       ]
     },
     {
-      "ip": "192.0.63.15",
+      "ip": "192.0.63.18",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
       "server": "ip1.avngshop.ir",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "192.144.78.193",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "192.144.78.193",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -12865,17 +13005,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "192.145.31.5",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "192.204.51.69",
-      "port": 38623,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "192.204.51.69",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -13047,11 +13176,11 @@
       ]
     },
     {
-      "ip": "193.151.161.18",
-      "port": 19999,
-      "protocol": "ss",
+      "ip": "193.151.161.16",
+      "port": 52014,
+      "protocol": "vless",
       "transport": "tcp",
-      "server": "193.151.161.18",
+      "server": "193.151.161.16",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -13388,17 +13517,6 @@
       ]
     },
     {
-      "ip": "194.110.87.8",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "sof.edgeptr.org",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "194.113.74.166",
       "port": 443,
       "protocol": "vless",
@@ -13586,17 +13704,6 @@
       ]
     },
     {
-      "ip": "194.32.214.5",
-      "port": 2053,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "washn.freezen.shop",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "194.32.214.6",
       "port": 2053,
       "protocol": "vless",
@@ -13613,6 +13720,17 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "194.41.112.152",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "194.45.47.7",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "194.45.47.7",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -13752,7 +13870,7 @@
     },
     {
       "ip": "194.59.40.85",
-      "port": 13443,
+      "port": 10443,
       "protocol": "vless",
       "transport": "tcp",
       "server": "194.59.40.85",
@@ -13800,6 +13918,17 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "194.77.69.109",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "194.77.69.132",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "194.77.69.132",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -14020,17 +14149,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "195.201.120.42",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "195.201.133.64",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "wit-2ip.xorqelo.ir",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -14268,17 +14386,6 @@
       ]
     },
     {
-      "ip": "196.196.203.58",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "196.196.203.58",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "196.198.111.190",
       "port": 8443,
       "protocol": "vless",
@@ -14361,17 +14468,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "one.alpheratzz.org",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "196.198.111.229",
-      "port": 8443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "196.198.111.229",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -14994,7 +15090,7 @@
       ]
     },
     {
-      "ip": "2.56.125.4",
+      "ip": "2.56.125.49",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
@@ -15032,17 +15128,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "2.59.253.251",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "2.59.41.70",
-      "port": 8443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "2.59.41.70",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -15445,6 +15530,28 @@
       ]
     },
     {
+      "ip": "202.50.253.106",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "202.50.253.106",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "202.50.253.119",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "202.50.253.119",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
+      ]
+    },
+    {
       "ip": "202.50.253.133",
       "port": 52014,
       "protocol": "vless",
@@ -15687,17 +15794,6 @@
       ]
     },
     {
-      "ip": "206.1.103.35",
-      "port": 8080,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "206.1.103.35",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "206.1.96.242",
       "port": 4545,
       "protocol": "vless",
@@ -15731,11 +15827,11 @@
       ]
     },
     {
-      "ip": "206.238.237.246",
+      "ip": "206.53.48.208",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "cnam2.avngshop.ir",
+      "server": "dd44c3x.ge2.silvermoss.top",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -15747,17 +15843,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "206.71.158.124",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "207.210.125.16",
-      "port": 52014,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "207.210.125.16",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -15786,14 +15871,14 @@
       ]
     },
     {
-      "ip": "207.210.125.33",
-      "port": 11371,
-      "protocol": "vmess",
+      "ip": "207.210.125.36",
+      "port": 19999,
+      "protocol": "ss",
       "transport": "tcp",
-      "server": "207.210.125.33",
+      "server": "207.210.125.36",
       "source_count": 1,
       "sources": [
-        "tgparse"
+        "mahdibland"
       ]
     },
     {
@@ -15918,17 +16003,6 @@
       ]
     },
     {
-      "ip": "210.0.244.253",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "210.0.244.253",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "211.233.33.228",
       "port": 8388,
       "protocol": "ss",
@@ -15962,6 +16036,17 @@
       ]
     },
     {
+      "ip": "212.189.119.221",
+      "port": 5531,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "f96eb7fd66d4.salzivo.ir",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "212.189.23.6",
       "port": 50175,
       "protocol": "vless",
@@ -15978,28 +16063,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "212.192.3.113",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "212.192.3.237",
-      "port": 9543,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "212.192.3.237",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "212.2.33.72",
-      "port": 25565,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "w.manqexa.ir",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -16083,28 +16146,6 @@
       ]
     },
     {
-      "ip": "212.60.154.15",
-      "port": 11371,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "212.60.154.15",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "212.60.154.17",
-      "port": 1270,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "212.60.154.17",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "212.67.9.113",
       "port": 2200,
       "protocol": "vless",
@@ -16165,28 +16206,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "s2.zynetraq.ir",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "212.80.9.146",
-      "port": 2087,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "a2.celvixo.ir",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "212.80.9.147",
-      "port": 2087,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "a3.cexora.ir",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -16369,22 +16388,22 @@
       ]
     },
     {
-      "ip": "213.202.208.199",
-      "port": 7001,
+      "ip": "216.105.168.18",
+      "port": 443,
       "protocol": "ss",
       "transport": "tcp",
-      "server": "213.202.208.199",
+      "server": "216.105.168.18",
       "source_count": 1,
       "sources": [
         "tgparse"
       ]
     },
     {
-      "ip": "216.105.168.18",
-      "port": 443,
+      "ip": "216.106.176.109",
+      "port": 19999,
       "protocol": "ss",
       "transport": "tcp",
-      "server": "216.105.168.18",
+      "server": "216.106.176.109",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -16402,11 +16421,33 @@
       ]
     },
     {
+      "ip": "216.106.178.221",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "216.106.178.221",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "216.106.178.224",
       "port": 19999,
       "protocol": "ss",
       "transport": "tcp",
       "server": "216.106.178.224",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "216.106.178.230",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "216.106.178.230",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -16490,17 +16531,6 @@
       ]
     },
     {
-      "ip": "216.106.187.170",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "216.106.187.170",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "216.122.186.24",
       "port": 11371,
       "protocol": "vmess",
@@ -16517,6 +16547,17 @@
       "protocol": "vmess",
       "transport": "tcp",
       "server": "216.122.186.26",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "216.122.186.34",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "216.122.186.34",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -16579,8 +16620,8 @@
     },
     {
       "ip": "216.152.149.160",
-      "port": 11371,
-      "protocol": "vmess",
+      "port": 19999,
+      "protocol": "ss",
       "transport": "tcp",
       "server": "216.152.149.160",
       "source_count": 1,
@@ -16605,6 +16646,17 @@
       "protocol": "trojan",
       "transport": "tcp",
       "server": "216.152.155.158",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "216.152.155.204",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "216.152.155.204",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -16732,6 +16784,17 @@
       ]
     },
     {
+      "ip": "217.119.143.10",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "217.119.143.10",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "217.142.138.61",
       "port": 80,
       "protocol": "vmess",
@@ -16787,11 +16850,11 @@
       ]
     },
     {
-      "ip": "217.216.217.127",
-      "port": 443,
-      "protocol": "vless",
+      "ip": "217.216.242.6",
+      "port": 11371,
+      "protocol": "vmess",
       "transport": "tcp",
-      "server": "blackshdow.com",
+      "server": "217.216.242.6",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -16809,6 +16872,39 @@
       ]
     },
     {
+      "ip": "217.216.242.9",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "217.216.242.9",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "217.216.243.8",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "217.216.243.8",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "217.216.246.7",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "217.216.246.7",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "217.216.246.8",
       "port": 1270,
       "protocol": "vmess",
@@ -16820,11 +16916,33 @@
       ]
     },
     {
+      "ip": "217.217.207.8",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "217.217.207.8",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "217.217.212.17",
       "port": 1270,
       "protocol": "vmess",
       "transport": "tcp",
       "server": "217.217.212.17",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "217.217.212.43",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "217.217.212.43",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -16843,10 +16961,10 @@
     },
     {
       "ip": "217.217.222.230",
-      "port": 20003,
+      "port": 20051,
       "protocol": "trojan",
       "transport": "tcp",
-      "server": "217.217.222.230",
+      "server": "sclass-b1.catcat321.com",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -16890,18 +17008,7 @@
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "gm.omgcloud.ru",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "217.60.243.161",
-      "port": 20002,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "nl-lin.xavqel.ir",
+      "server": "217.60.190.146",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -16920,6 +17027,17 @@
     },
     {
       "ip": "217.60.30.248",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "217.60.30.248",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "217.60.30.69",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
@@ -16946,6 +17064,17 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "217.69.167.135",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "217.79.117.20",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "217.79.117.20",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -16985,14 +17114,25 @@
       ]
     },
     {
-      "ip": "23.150.152.65",
-      "port": 1270,
-      "protocol": "vmess",
+      "ip": "23.150.248.187",
+      "port": 19999,
+      "protocol": "ss",
       "transport": "tcp",
-      "server": "23.150.152.65",
+      "server": "23.150.248.187",
       "source_count": 1,
       "sources": [
         "tgparse"
+      ]
+    },
+    {
+      "ip": "23.154.136.86",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "23.154.136.86",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
       ]
     },
     {
@@ -17001,6 +17141,17 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "23.157.40.120",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "23.157.40.85",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "23.157.40.85",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -17062,6 +17213,17 @@
       ]
     },
     {
+      "ip": "23.166.88.3",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "23.166.88.3",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "23.166.88.92",
       "port": 1270,
       "protocol": "vmess",
@@ -17100,17 +17262,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "xray2-direct-mci1-fs-ce.freesocks.work",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "23.230.52.119",
-      "port": 42878,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "23.230.52.119",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -17199,6 +17350,17 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "xray-fqer2v7f-workspace-v5kuc1.cloady.io",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "27.42.148.3",
+      "port": 22222,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "guangzhou.ednovas.life",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -17298,17 +17460,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "netherrap.extraservices.ir",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "3.11.30.94",
-      "port": 22223,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "3.11.30.94",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -17458,6 +17609,17 @@
       ]
     },
     {
+      "ip": "3.75.170.0",
+      "port": 443,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "3.75.170.0",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "3.75.179.86",
       "port": 443,
       "protocol": "ss",
@@ -17590,6 +17752,17 @@
       ]
     },
     {
+      "ip": "31.184.244.254",
+      "port": 42538,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "sv8.nonpath.ir",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "31.184.244.82",
       "port": 42538,
       "protocol": "vless",
@@ -17628,6 +17801,17 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "31.43.191.99",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "31.56.117.222",
+      "port": 26225,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "center.therealcs.shop",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -17744,17 +17928,6 @@
       ]
     },
     {
-      "ip": "31.58.182.10",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "31.58.182.10",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "31.59.159.25",
       "port": 443,
       "protocol": "vless",
@@ -17793,17 +17966,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "31.59.159.32",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "31.59.169.173",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "31.59.169.173",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -17979,7 +18141,7 @@
       "port": 8010,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "31.76.30.224",
+      "server": "fi1.detectivegame.world",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -18140,11 +18302,11 @@
       ]
     },
     {
-      "ip": "31.77.117.17",
-      "port": 1270,
-      "protocol": "vmess",
+      "ip": "31.77.104.156",
+      "port": 16382,
+      "protocol": "vless",
       "transport": "tcp",
-      "server": "31.77.117.17",
+      "server": "31.77.104.156",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -18294,22 +18456,22 @@
       ]
     },
     {
-      "ip": "31.77.6.32",
-      "port": 443,
-      "protocol": "trojan",
+      "ip": "31.77.75.78",
+      "port": 2096,
+      "protocol": "vmess",
       "transport": "tcp",
-      "server": "fi.zhabulik.ru",
+      "server": "31.77.75.78",
       "source_count": 1,
       "sources": [
         "tgparse"
       ]
     },
     {
-      "ip": "31.77.75.78",
-      "port": 2096,
-      "protocol": "vmess",
+      "ip": "34.216.79.136",
+      "port": 443,
+      "protocol": "trojan",
       "transport": "tcp",
-      "server": "31.77.75.78",
+      "server": "8081-agrh6hofpul7azynfsl63cbbvi.instabox.tech",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -18387,17 +18549,6 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "34.247.81.221",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "34.249.141.121",
-      "port": 443,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "34.249.141.121",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -18504,7 +18655,7 @@
     },
     {
       "ip": "35.185.183.217",
-      "port": 27120,
+      "port": 27190,
       "protocol": "trojan",
       "transport": "tcp",
       "server": "f01.fzvip1.com",
@@ -18519,17 +18670,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "37.114.37.192",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "37.143.131.86",
-      "port": 2376,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "37.143.131.86",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -18613,6 +18753,17 @@
       ]
     },
     {
+      "ip": "38.107.226.124",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "38.107.226.124",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "38.107.226.140",
       "port": 19999,
       "protocol": "ss",
@@ -18658,8 +18809,8 @@
     },
     {
       "ip": "38.107.234.57",
-      "port": 80,
-      "protocol": "vmess",
+      "port": 8443,
+      "protocol": "vless",
       "transport": "tcp",
       "server": "3h-kazakhstan1.09vpn.com",
       "source_count": 1,
@@ -18668,14 +18819,14 @@
       ]
     },
     {
-      "ip": "38.109.228.111",
-      "port": 52014,
-      "protocol": "vless",
+      "ip": "38.109.228.110",
+      "port": 19999,
+      "protocol": "ss",
       "transport": "tcp",
-      "server": "38.109.228.111",
+      "server": "38.109.228.110",
       "source_count": 1,
       "sources": [
-        "tgparse"
+        "mahdibland"
       ]
     },
     {
@@ -18701,11 +18852,33 @@
       ]
     },
     {
+      "ip": "38.109.228.21",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "38.109.228.21",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "38.109.228.210",
       "port": 19999,
       "protocol": "ss",
       "transport": "tcp",
       "server": "38.109.228.210",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "38.109.228.43",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "38.109.228.43",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -18734,6 +18907,17 @@
       ]
     },
     {
+      "ip": "38.114.120.110",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "38.114.120.110",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "38.114.120.181",
       "port": 52014,
       "protocol": "vless",
@@ -18756,17 +18940,6 @@
       ]
     },
     {
-      "ip": "38.114.120.221",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "38.114.120.221",
-      "source_count": 1,
-      "sources": [
-        "mahdibland"
-      ]
-    },
-    {
       "ip": "38.114.120.35",
       "port": 52014,
       "protocol": "vless",
@@ -18783,17 +18956,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "38.114.120.48",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "38.114.121.53",
-      "port": 52014,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "38.114.121.53",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -18855,11 +19017,44 @@
       ]
     },
     {
+      "ip": "38.121.43.252",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "38.121.43.252",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "38.121.43.39",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "38.121.43.39",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "38.121.43.47",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "38.121.43.47",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "38.121.43.83",
       "port": 1270,
       "protocol": "vmess",
       "transport": "tcp",
-      "server": "38.121.43.39",
+      "server": "38.121.43.83",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -18976,6 +19171,17 @@
       ]
     },
     {
+      "ip": "38.207.142.92",
+      "port": 3443,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "38.207.142.92",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "38.207.178.28",
       "port": 20086,
       "protocol": "vless",
@@ -19020,6 +19226,17 @@
       ]
     },
     {
+      "ip": "38.22.17.144",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "38.22.17.144",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "38.22.17.16",
       "port": 1270,
       "protocol": "vmess",
@@ -19053,11 +19270,44 @@
       ]
     },
     {
+      "ip": "38.22.17.52",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "38.22.17.52",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "38.22.17.94",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "38.22.17.94",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "38.55.146.72",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
       "server": "clash.zehh.de5.net",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "38.64.138.187",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "38.64.138.187",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -19141,11 +19391,11 @@
       ]
     },
     {
-      "ip": "38.83.113.73",
-      "port": 52014,
-      "protocol": "vless",
+      "ip": "38.83.114.39",
+      "port": 19999,
+      "protocol": "ss",
       "transport": "tcp",
-      "server": "38.83.113.73",
+      "server": "38.83.114.39",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -19157,6 +19407,17 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "38.83.114.83",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "38.86.135.127",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "38.86.135.127",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -19185,6 +19446,17 @@
       ]
     },
     {
+      "ip": "38.91.100.216",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "38.91.100.216",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
+      ]
+    },
+    {
       "ip": "38.91.100.39",
       "port": 19999,
       "protocol": "ss",
@@ -19193,17 +19465,6 @@
       "source_count": 1,
       "sources": [
         "mahdibland"
-      ]
-    },
-    {
-      "ip": "38.91.100.69",
-      "port": 1270,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "38.91.100.69",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
       ]
     },
     {
@@ -19251,11 +19512,33 @@
       ]
     },
     {
+      "ip": "38.91.107.244",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "38.91.107.244",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
+      ]
+    },
+    {
       "ip": "38.91.107.49",
       "port": 18000,
       "protocol": "vmess",
       "transport": "tcp",
       "server": "38.91.107.49",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "38.91.107.9",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "38.91.107.9",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -19278,6 +19561,17 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "4.1.2.0",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "4.1.8.3",
+      "port": 9,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "4.1.8.3",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -19394,6 +19688,17 @@
       ]
     },
     {
+      "ip": "40.27.216.17",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "40.27.216.17",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "40.80.94.58",
       "port": 443,
       "protocol": "vless",
@@ -19413,17 +19718,6 @@
       "source_count": 1,
       "sources": [
         "tgparse"
-      ]
-    },
-    {
-      "ip": "42.3.194.165",
-      "port": 443,
-      "protocol": "anytls",
-      "transport": "tcp",
-      "server": "56481.df6h451rh.xin",
-      "source_count": 1,
-      "sources": [
-        "ripaojiedian"
       ]
     },
     {
@@ -19553,17 +19847,6 @@
       "protocol": "vmess",
       "transport": "tcp",
       "server": "43.228.126.187",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "44.226.169.236",
-      "port": 443,
-      "protocol": "trojan",
-      "transport": "tcp",
-      "server": "8081-agrh6hofpul7azynfsl63cbbvi.instabox.tech",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -19779,14 +20062,14 @@
       ]
     },
     {
-      "ip": "45.133.210.40",
-      "port": 443,
-      "protocol": "hysteria2",
-      "transport": "udp",
-      "server": "45.133.210.40",
+      "ip": "45.133.192.254",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "45.133.192.254",
       "source_count": 1,
       "sources": [
-        "tgparse"
+        "mahdibland"
       ]
     },
     {
@@ -19955,6 +20238,17 @@
       ]
     },
     {
+      "ip": "45.15.167.83",
+      "port": 880,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "45.15.167.83",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "45.15.179.54",
       "port": 443,
       "protocol": "vless",
@@ -20026,6 +20320,17 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "rub.strauspro.com",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "45.159.13.18",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "45.159.13.18",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -20263,6 +20568,17 @@
       ]
     },
     {
+      "ip": "45.67.215.46",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "ip.wit.cluod.avngshop.ir",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "45.74.178.128",
       "port": 443,
       "protocol": "vless",
@@ -20293,6 +20609,17 @@
       "source_count": 1,
       "sources": [
         "ripaojiedian"
+      ]
+    },
+    {
+      "ip": "45.8.146.172",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "45.8.146.172",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
       ]
     },
     {
@@ -20356,17 +20683,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "c-1.mrcloudi.ir",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "45.86.155.180",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "45.86.155.180",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -20444,17 +20760,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "45.88.176.223",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "45.89.173.210",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "45.89.173.210",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -20543,6 +20848,28 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "45.91.138.179",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "45.91.248.170",
+      "port": 1080,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "unite.zqpm.ir",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "45.92.143.216",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "45.92.143.216",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -20758,17 +21085,6 @@
       ]
     },
     {
-      "ip": "46.226.163.15",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "lnd.onlysima.com",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "46.243.234.101",
       "port": 445,
       "protocol": "vless",
@@ -20890,6 +21206,17 @@
       ]
     },
     {
+      "ip": "47.242.116.137",
+      "port": 10612,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "47.242.116.137",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "47.244.120.197",
       "port": 23026,
       "protocol": "vmess",
@@ -20994,28 +21321,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "47.250.139.22",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "47.250.84.25",
-      "port": 443,
-      "protocol": "trojan",
-      "transport": "tcp",
-      "server": "47.250.84.25",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "47.251.108.158",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "47.251.108.158",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -21198,17 +21503,6 @@
       ]
     },
     {
-      "ip": "47.77.239.41",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "47.77.239.41",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "47.81.145.184",
       "port": 443,
       "protocol": "ss",
@@ -21299,8 +21593,8 @@
     {
       "ip": "48.102.141.39",
       "port": 443,
-      "protocol": "hysteria2",
-      "transport": "udp",
+      "protocol": "vless",
+      "transport": "tcp",
       "server": "hhhhh.apruxdomain.lol",
       "source_count": 1,
       "sources": [
@@ -21429,6 +21723,17 @@
       ]
     },
     {
+      "ip": "48.102.246.81",
+      "port": 2053,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "48.102.246.81",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "48.102.246.85",
       "port": 443,
       "protocol": "vless",
@@ -21456,17 +21761,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "cloud-de04.dynv6.net",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "48.103.218.241",
-      "port": 18443,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "48.103.218.241",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -21577,17 +21871,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "49.13.74.174",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "49.254.204.134",
-      "port": 1774,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "49.254.204.134",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -21770,17 +22053,6 @@
       ]
     },
     {
-      "ip": "5.161.18.186",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "5.161.18.186",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "5.161.29.23",
       "port": 443,
       "protocol": "vless",
@@ -21880,17 +22152,6 @@
       ]
     },
     {
-      "ip": "5.188.181.201",
-      "port": 9031,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "5.188.181.201",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "5.188.190.252",
       "port": 22324,
       "protocol": "vmess",
@@ -21924,44 +22185,11 @@
       ]
     },
     {
-      "ip": "5.199.171.94",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "lt.google-service765.com",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "5.202.11.149",
-      "port": 555,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "pishshot.fusetea.ir",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "5.202.4.8",
       "port": 5066,
       "protocol": "vless",
       "transport": "tcp",
       "server": "5.202.4.8",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "5.202.74.30",
-      "port": 470,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "tr1.preghost.ir",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -22006,17 +22234,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "467753211adhhd26433.panlora.ir",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "5.222.14.57",
-      "port": 80,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "fd1.netbazshop.ir",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -22661,17 +22878,6 @@
       ]
     },
     {
-      "ip": "51.20.142.65",
-      "port": 42761,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "51.20.142.65",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "51.21.127.61",
       "port": 443,
       "protocol": "vless",
@@ -22716,11 +22922,11 @@
       ]
     },
     {
-      "ip": "51.222.136.236",
-      "port": 8882,
+      "ip": "51.222.12.127",
+      "port": 445,
       "protocol": "ss",
       "transport": "tcp",
-      "server": "51.222.136.236",
+      "server": "51.222.12.127",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -22805,10 +23011,10 @@
     },
     {
       "ip": "51.38.71.147",
-      "port": 8443,
-      "protocol": "vless",
+      "port": 2053,
+      "protocol": "vmess",
       "transport": "tcp",
-      "server": "node-uk.connectsuite.org",
+      "server": "51.38.71.147",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -22958,6 +23164,17 @@
       ]
     },
     {
+      "ip": "52.215.37.96",
+      "port": 443,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "52.215.37.96",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "52.215.77.131",
       "port": 443,
       "protocol": "ss",
@@ -22991,6 +23208,17 @@
       ]
     },
     {
+      "ip": "54.155.125.202",
+      "port": 443,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "54.155.125.202",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "54.179.28.97",
       "port": 8443,
       "protocol": "ss",
@@ -23007,6 +23235,17 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "54.194.37.36",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "54.194.98.102",
+      "port": 443,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "54.194.98.102",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -23128,6 +23367,17 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "54.39.96.233",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "54.75.68.43",
+      "port": 443,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "54.75.68.43",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -23299,17 +23549,6 @@
       ]
     },
     {
-      "ip": "61.224.127.80",
-      "port": 443,
-      "protocol": "anytls",
-      "transport": "tcp",
-      "server": "er8u54dh.df6h451rh.xin",
-      "source_count": 1,
-      "sources": [
-        "ripaojiedian"
-      ]
-    },
-    {
       "ip": "62.109.17.78",
       "port": 2058,
       "protocol": "vless",
@@ -23414,17 +23653,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "62.238.60.118",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "62.238.77.47",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "static.47.77.238.62.clients.your-server.de",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -23557,6 +23785,17 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "62.93.166.168",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "62.93.166.180",
+      "port": 11371,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "62.93.166.180",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -23706,6 +23945,17 @@
       ]
     },
     {
+      "ip": "64.204.147.117",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "64.204.147.117",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "64.204.147.123",
       "port": 11371,
       "protocol": "vmess",
@@ -23728,11 +23978,66 @@
       ]
     },
     {
-      "ip": "64.204.147.150",
+      "ip": "64.204.147.177",
       "port": 11371,
       "protocol": "vmess",
       "transport": "tcp",
-      "server": "64.204.147.150",
+      "server": "64.204.147.177",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "64.204.147.188",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "64.204.147.188",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "64.204.147.215",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "64.204.147.215",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "64.204.147.51",
+      "port": 11371,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "64.204.147.51",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "64.204.147.60",
+      "port": 11371,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "64.204.147.60",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "64.204.147.70",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "64.204.147.70",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -23799,17 +24104,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "64.49.38.6",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "64.50.179.16",
-      "port": 52014,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "leviko-us6876.shopingggg.ir",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -24058,17 +24352,6 @@
       ]
     },
     {
-      "ip": "66.163.123.20",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "66.163.123.20",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "66.163.125.120",
       "port": 19999,
       "protocol": "ss",
@@ -24085,6 +24368,17 @@
       "protocol": "vmess",
       "transport": "tcp",
       "server": "66.163.125.51",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "66.163.125.62",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "66.163.125.62",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -24168,17 +24462,6 @@
       ]
     },
     {
-      "ip": "66.70.179.198",
-      "port": 2053,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "66.70.179.198",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "66.78.40.202",
       "port": 443,
       "protocol": "vless",
@@ -24223,22 +24506,22 @@
       ]
     },
     {
-      "ip": "67.159.44.198",
-      "port": 443,
-      "protocol": "vless",
+      "ip": "67.159.56.5",
+      "port": 8388,
+      "protocol": "ss",
       "transport": "tcp",
-      "server": "routeatlas-net.top",
+      "server": "67.159.56.5",
       "source_count": 1,
       "sources": [
         "tgparse"
       ]
     },
     {
-      "ip": "67.159.56.5",
-      "port": 8388,
-      "protocol": "ss",
+      "ip": "67.220.73.204",
+      "port": 16016,
+      "protocol": "vless",
       "transport": "tcp",
-      "server": "67.159.56.5",
+      "server": "67.220.73.204",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -24278,6 +24561,28 @@
       ]
     },
     {
+      "ip": "67.220.74.86",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "67.220.74.86",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
+      ]
+    },
+    {
+      "ip": "67.220.85.175",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "67.220.85.175",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
+      ]
+    },
+    {
       "ip": "67.220.85.46",
       "port": 18000,
       "protocol": "vmess",
@@ -24311,17 +24616,6 @@
       ]
     },
     {
-      "ip": "67.220.95.49",
-      "port": 1270,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "67.220.95.49",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "68.67.199.108",
       "port": 19999,
       "protocol": "ss",
@@ -24349,6 +24643,17 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "68.67.199.216",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "68.67.199.234",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "68.67.199.234",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -24410,6 +24715,28 @@
       ]
     },
     {
+      "ip": "69.16.157.244",
+      "port": 1080,
+      "protocol": "socks5",
+      "transport": "tcp",
+      "server": "69.16.157.244",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "69.33.238.17",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "69.33.238.17",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "69.46.46.100",
       "port": 443,
       "protocol": "vless",
@@ -24432,66 +24759,22 @@
       ]
     },
     {
-      "ip": "69.46.46.141",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "69.46.46.141",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "69.46.46.142",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "69.46.46.142",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "69.46.46.143",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "69.46.46.143",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "69.46.46.144",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "69.46.46.144",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "69.46.46.146",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "69.46.46.146",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "69.46.46.71",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
       "server": "69.46.46.71",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "7.7.2.2",
+      "port": 4,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "7.7.2.2",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -24630,6 +24913,17 @@
       ]
     },
     {
+      "ip": "72.57.228.30",
+      "port": 62000,
+      "protocol": "socks5",
+      "transport": "tcp",
+      "server": "72.57.228.30",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "72.57.228.87",
       "port": 62000,
       "protocol": "socks5",
@@ -24679,6 +24973,17 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "76.9.109.54",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "76.9.109.79",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "76.9.109.79",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -24752,10 +25057,21 @@
     },
     {
       "ip": "77.42.11.201",
-      "port": 4752,
+      "port": 3324,
       "protocol": "vless",
       "transport": "tcp",
       "server": "img.tworiverssoftware.com",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "77.72.85.20",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "ee22.tcpdoor.net",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -25052,7 +25368,7 @@
       "port": 1001,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "uk.fusetea.ir",
+      "server": "78.18.9.17",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -25092,33 +25408,22 @@
       ]
     },
     {
-      "ip": "78.47.218.180",
-      "port": 5531,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "f96eb7fd66d4.salzivo.ir",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "78.47.251.163",
-      "port": 5531,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "f96eb7fd66d4.salzivo.ir",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "78.47.57.251",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
       "server": "78.47.57.251",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "79.127.141.110",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "79.127.141.110",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -25152,6 +25457,17 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "79.127.184.104",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "79.127.184.90",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "79.127.184.90",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -25224,17 +25540,6 @@
       ]
     },
     {
-      "ip": "79.176.255.9",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "79.176.255.9",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "79.182.39.135",
       "port": 443,
       "protocol": "vless",
@@ -25257,11 +25562,22 @@
       ]
     },
     {
-      "ip": "79.182.72.87",
-      "port": 25945,
+      "ip": "79.182.72.146",
+      "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "pl9.h1cloud.net",
+      "server": "79.182.72.146",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "79.182.72.77",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "79.182.72.77",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -25284,17 +25600,6 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "8.209.118.36",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "8.209.119.127",
-      "port": 443,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "8.209.119.127",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -25328,6 +25633,17 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "8.209.221.183",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "8.209.221.90",
+      "port": 5555,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "8.209.221.90",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -25372,6 +25688,17 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "8.209.245.25",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "8.209.249.190",
+      "port": 5555,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "8.209.249.190",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -25631,11 +25958,33 @@
       ]
     },
     {
+      "ip": "8.216.14.14",
+      "port": 5555,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "8.216.14.14",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "8.216.14.94",
       "port": 5555,
       "protocol": "ss",
       "transport": "tcp",
       "server": "8.216.14.94",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "8.216.15.30",
+      "port": 5555,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "8.216.15.30",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -25686,6 +26035,17 @@
       ]
     },
     {
+      "ip": "8.216.17.52",
+      "port": 5555,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "8.216.17.52",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "8.216.17.86",
       "port": 6666,
       "protocol": "ss",
@@ -25702,6 +26062,17 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "8.216.18.139",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "8.216.18.167",
+      "port": 5555,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "8.216.18.167",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -25900,6 +26271,17 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "8.216.9.151",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "8.216.9.154",
+      "port": 5555,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "8.216.9.154",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -26170,6 +26552,17 @@
       ]
     },
     {
+      "ip": "81.12.33.94",
+      "port": 19444,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "de.cactushub.cdnless.com",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "81.12.34.139",
       "port": 220,
       "protocol": "vless",
@@ -26346,22 +26739,22 @@
       ]
     },
     {
-      "ip": "82.118.19.153",
+      "ip": "82.118.16.187",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "82.118.19.153",
+      "server": "82.118.16.187",
       "source_count": 1,
       "sources": [
         "tgparse"
       ]
     },
     {
-      "ip": "82.148.230.249",
+      "ip": "82.118.19.153",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "82.148.230.249",
+      "server": "82.118.19.153",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -26434,6 +26827,17 @@
       ]
     },
     {
+      "ip": "82.152.192.242",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "82.152.192.242",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "82.152.192.250",
       "port": 19999,
       "protocol": "ss",
@@ -26442,6 +26846,17 @@
       "source_count": 1,
       "sources": [
         "mahdibland"
+      ]
+    },
+    {
+      "ip": "82.152.192.30",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "82.152.192.30",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
       ]
     },
     {
@@ -26500,11 +26915,44 @@
       ]
     },
     {
+      "ip": "82.152.192.95",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "82.152.192.95",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "82.153.233.25",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "82.153.233.25",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "82.153.62.115",
       "port": 52014,
       "protocol": "vless",
       "transport": "tcp",
       "server": "82.153.62.115",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "82.153.62.154",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "82.153.62.154",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -26588,6 +27036,17 @@
       ]
     },
     {
+      "ip": "82.153.62.96",
+      "port": 11371,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "82.153.62.96",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "82.198.246.250",
       "port": 180,
       "protocol": "vmess",
@@ -26665,6 +27124,50 @@
       ]
     },
     {
+      "ip": "82.22.99.6",
+      "port": 11371,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "82.22.99.6",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "82.23.165.43",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "82.23.165.43",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "82.23.165.52",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "82.23.165.52",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "82.23.165.53",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "82.23.165.53",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "82.24.145.123",
       "port": 443,
       "protocol": "vless",
@@ -26687,11 +27190,77 @@
       ]
     },
     {
+      "ip": "82.24.154.134",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "8d3887t.nl25.h1clayd.shop",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "82.24.154.136",
+      "port": 25945,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "pl9.h1cloud.net",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "82.24.154.143",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "4a5b77g.lt2.hopnode.icu",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "82.24.154.31",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
       "server": "bdc5a0t.lt4.h1clayd.click",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "82.24.154.46",
+      "port": 25346,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "fi12.h1cloud.net",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "82.24.154.81",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "0dbe20t.pl9.pellwick.top",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "82.24.154.84",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "55661dt.nl15.fenwould.pics",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -26819,6 +27388,17 @@
       ]
     },
     {
+      "ip": "82.38.31.191",
+      "port": 8080,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "82.38.31.191",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
+      ]
+    },
+    {
       "ip": "82.38.31.195",
       "port": 8080,
       "protocol": "ss",
@@ -26904,6 +27484,17 @@
       "source_count": 1,
       "sources": [
         "tgparse"
+      ]
+    },
+    {
+      "ip": "82.38.31.216",
+      "port": 8080,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "82.38.31.216",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
       ]
     },
     {
@@ -27006,28 +27597,6 @@
       ]
     },
     {
-      "ip": "82.41.162.10",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "0dbe20t.pl9.pellwick.top",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "82.41.162.36",
-      "port": 25346,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "fi12.h1cloud.net",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "82.41.162.44",
       "port": 25355,
       "protocol": "vless",
@@ -27050,6 +27619,17 @@
       ]
     },
     {
+      "ip": "82.47.142.16",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "82.47.142.16",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "82.47.142.7",
       "port": 52014,
       "protocol": "vless",
@@ -27058,6 +27638,17 @@
       "source_count": 1,
       "sources": [
         "tgparse"
+      ]
+    },
+    {
+      "ip": "82.47.142.9",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "82.47.142.9",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
       ]
     },
     {
@@ -27072,22 +27663,22 @@
       ]
     },
     {
-      "ip": "82.47.179.24",
-      "port": 11371,
-      "protocol": "vmess",
+      "ip": "82.47.179.16",
+      "port": 52014,
+      "protocol": "vless",
       "transport": "tcp",
-      "server": "82.47.179.24",
+      "server": "82.47.179.16",
       "source_count": 1,
       "sources": [
         "tgparse"
       ]
     },
     {
-      "ip": "82.47.179.25",
-      "port": 52014,
-      "protocol": "vless",
+      "ip": "82.47.179.24",
+      "port": 11371,
+      "protocol": "vmess",
       "transport": "tcp",
-      "server": "82.47.179.25",
+      "server": "82.47.179.24",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -27241,7 +27832,7 @@
       "port": 8443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "leviko-fr9556.shopingggg.ir",
+      "server": "83.243.86.209",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -27281,7 +27872,7 @@
       ]
     },
     {
-      "ip": "83.254.147.253",
+      "ip": "83.254.146.71",
       "port": 504,
       "protocol": "vless",
       "transport": "tcp",
@@ -27341,17 +27932,6 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "84.247.155.196",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "84.32.102.152",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "84.32.102.152",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -27457,6 +28037,17 @@
       ]
     },
     {
+      "ip": "84.32.214.173",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "lt.google-service765.com",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "84.32.215.106",
       "port": 443,
       "protocol": "vless",
@@ -27484,17 +28075,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "asau-nl.happy-cozy.com",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "84.32.96.251",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "book.jarbook.net",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -27594,17 +28174,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "cdn-usa.peregrine-sub.net",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "84.75.64.239",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "84.75.64.239",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -28073,17 +28642,6 @@
       ]
     },
     {
-      "ip": "87.229.48.6",
-      "port": 11371,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "87.229.48.6",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "87.236.166.166",
       "port": 56137,
       "protocol": "ss",
@@ -28155,6 +28713,17 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "87.242.95.122",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "87.249.134.166",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "87.249.134.166",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -28271,6 +28840,17 @@
       ]
     },
     {
+      "ip": "87.82.206.15",
+      "port": 11371,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "87.82.206.15",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "87.82.61.106",
       "port": 52014,
       "protocol": "vless",
@@ -28315,6 +28895,17 @@
       ]
     },
     {
+      "ip": "87.83.171.8",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "87.83.171.8",
+      "source_count": 1,
+      "sources": [
+        "ripaojiedian"
+      ]
+    },
+    {
       "ip": "87.83.235.6",
       "port": 11371,
       "protocol": "vmess",
@@ -28337,6 +28928,17 @@
       ]
     },
     {
+      "ip": "87.83.235.9",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "87.83.235.9",
+      "source_count": 1,
+      "sources": [
+        "mahdibland"
+      ]
+    },
+    {
       "ip": "87.86.208.15",
       "port": 11371,
       "protocol": "vmess",
@@ -28353,6 +28955,28 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "87.86.208.16",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "87.86.208.8",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "87.86.208.8",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "87.86.210.15",
+      "port": 11371,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "87.86.210.15",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -28393,10 +29017,10 @@
     },
     {
       "ip": "88.211.218.115",
-      "port": 29857,
+      "port": 25149,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "88.211.218.115",
+      "server": "nl.velqarion.ir",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -28975,6 +29599,17 @@
       ]
     },
     {
+      "ip": "90.98.1.104",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "90.98.1.104",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "90.98.22.13",
       "port": 443,
       "protocol": "vless",
@@ -29096,7 +29731,7 @@
       ]
     },
     {
-      "ip": "90.98.45.55",
+      "ip": "90.98.45.59",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
@@ -29118,7 +29753,7 @@
       ]
     },
     {
-      "ip": "90.98.49.84",
+      "ip": "90.98.49.87",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
@@ -29184,17 +29819,6 @@
       ]
     },
     {
-      "ip": "91.107.165.46",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "www.tgju.org",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "91.107.166.1",
       "port": 443,
       "protocol": "vless",
@@ -29233,6 +29857,17 @@
       "protocol": "vmess",
       "transport": "tcp",
       "server": "91.107.169.224",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "91.107.172.17",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "www.tgju.org",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -29398,6 +30033,17 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "91.107.255.167",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "91.107.255.199",
+      "port": 330,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "afshin.daltoonserver.ir",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -29646,6 +30292,17 @@
       ]
     },
     {
+      "ip": "91.98.100.54",
+      "port": 5531,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "f96eb7fd66d4.salzivo.ir",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "91.98.100.94",
       "port": 1152,
       "protocol": "vless",
@@ -29673,6 +30330,28 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "static.65.102.98.91.clients.your-server.de",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "91.98.102.82",
+      "port": 4680,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "de-smart.rehan-iogsar.ir",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "91.98.102.84",
+      "port": 4680,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "de-smart.rehan-iogsar.ir",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -29723,55 +30402,11 @@
       ]
     },
     {
-      "ip": "91.98.106.81",
-      "port": 5531,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "f96eb7fd66d4.salzivo.ir",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "91.98.108.47",
       "port": 5531,
       "protocol": "vless",
       "transport": "tcp",
       "server": "91.98.108.47",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "91.98.109.225",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "24c-48cf-8-de-d.vitaminp.ir",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "91.98.109.83",
-      "port": 5531,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "f96eb7fd66d4.salzivo.ir",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "91.98.110.254",
-      "port": 5531,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "f96eb7fd66d4.salzivo.ir",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -29811,17 +30446,6 @@
       ]
     },
     {
-      "ip": "91.98.167.186",
-      "port": 4680,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "de-smart.rehan-iogsar.ir",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "91.98.221.107",
       "port": 36976,
       "protocol": "vless",
@@ -29849,17 +30473,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "91.98.96.161",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "91.98.96.180",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "static.180.96.98.91.clients.your-server.de",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -29899,11 +30512,11 @@
       ]
     },
     {
-      "ip": "91.99.205.121",
+      "ip": "91.99.198.174",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "91.99.205.121",
+      "server": "91.99.198.174",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -29954,22 +30567,22 @@
       ]
     },
     {
-      "ip": "92.113.194.7",
-      "port": 52014,
-      "protocol": "vless",
+      "ip": "92.113.194.18",
+      "port": 19999,
+      "protocol": "ss",
       "transport": "tcp",
-      "server": "92.113.194.7",
+      "server": "92.113.194.18",
       "source_count": 1,
       "sources": [
         "tgparse"
       ]
     },
     {
-      "ip": "92.113.194.8",
-      "port": 1270,
-      "protocol": "vmess",
+      "ip": "92.113.194.7",
+      "port": 52014,
+      "protocol": "vless",
       "transport": "tcp",
-      "server": "92.113.194.8",
+      "server": "92.113.194.7",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -30020,17 +30633,6 @@
       ]
     },
     {
-      "ip": "92.42.203.249",
-      "port": 11123,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "irsil111.wannexo.ir",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "92.42.203.250",
       "port": 2083,
       "protocol": "vless",
@@ -30043,10 +30645,10 @@
     },
     {
       "ip": "92.42.203.251",
-      "port": 2087,
+      "port": 2096,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "mo.xorfuno.ir",
+      "server": "ko.xorfuno.ir",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -30069,17 +30671,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "92.53.190.14",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "92.53.90.75",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "tarakan.belka.tv",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -30152,6 +30743,28 @@
       ]
     },
     {
+      "ip": "93.177.115.43",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "93.177.115.43",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "93.177.115.7",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "93.177.115.7",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "93.177.115.81",
       "port": 19999,
       "protocol": "ss",
@@ -30218,6 +30831,39 @@
       ]
     },
     {
+      "ip": "94.139.183.66",
+      "port": 1130,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "s1.connect.bloroxy.net",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "94.139.183.67",
+      "port": 1130,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "s1.connect.bloroxy.net",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "94.139.183.68",
+      "port": 1130,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "s1.connect.bloroxy.net",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "94.140.0.74",
       "port": 2087,
       "protocol": "vless",
@@ -30267,17 +30913,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "94.158.245.25",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "94.159.98.82",
-      "port": 2053,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "94.159.98.82",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -30339,17 +30974,6 @@
       ]
     },
     {
-      "ip": "94.183.194.5",
-      "port": 8443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "tk.shopgardy.ir",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "94.183.209.43",
       "port": 443,
       "protocol": "vless",
@@ -30399,6 +31023,17 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "94.185.83.38",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "94.194.166.52",
+      "port": 42000,
+      "protocol": "socks5",
+      "transport": "tcp",
+      "server": "94.194.166.52",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -30504,11 +31139,11 @@
       ]
     },
     {
-      "ip": "94.26.35.97",
+      "ip": "94.74.111.192",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "vpn-770e.ch1.wcloud.pw",
+      "server": "94.74.111.192",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -30581,11 +31216,44 @@
       ]
     },
     {
+      "ip": "95.155.131.52",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "95.155.131.52",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "95.155.131.72",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "95.155.131.72",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
       "ip": "95.173.217.122",
       "port": 1270,
       "protocol": "vmess",
       "transport": "tcp",
       "server": "95.173.217.122",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "95.174.68.188",
+      "port": 14430,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "95.174.68.188",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -30603,22 +31271,55 @@
       ]
     },
     {
-      "ip": "95.177.87.46",
-      "port": 1270,
-      "protocol": "vmess",
+      "ip": "95.177.109.34",
+      "port": 52014,
+      "protocol": "vless",
       "transport": "tcp",
-      "server": "95.177.87.46",
+      "server": "95.177.109.34",
       "source_count": 1,
       "sources": [
         "tgparse"
       ]
     },
     {
-      "ip": "95.177.87.56",
-      "port": 11371,
+      "ip": "95.177.109.35",
+      "port": 1270,
       "protocol": "vmess",
       "transport": "tcp",
-      "server": "95.177.87.56",
+      "server": "95.177.109.35",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "95.177.109.36",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "95.177.109.36",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "95.177.109.37",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "95.177.109.37",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "95.177.87.46",
+      "port": 1270,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "95.177.87.46",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -30663,28 +31364,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "95.182.80.144",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "95.182.84.178",
-      "port": 433,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "95.182.84.178",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
-      "ip": "95.182.87.180",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "se.shahankhan.ir",
       "source_count": 1,
       "sources": [
         "tgparse"
@@ -30757,17 +31436,6 @@
       ]
     },
     {
-      "ip": "95.216.27.15",
-      "port": 2054,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "95.216.27.15",
-      "source_count": 1,
-      "sources": [
-        "tgparse"
-      ]
-    },
-    {
       "ip": "95.217.24.119",
       "port": 2087,
       "protocol": "vless",
@@ -30784,6 +31452,17 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "95.217.24.236",
+      "source_count": 1,
+      "sources": [
+        "tgparse"
+      ]
+    },
+    {
+      "ip": "95.38.198.102",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "ir10.mobileemdad.top",
       "source_count": 1,
       "sources": [
         "tgparse"
