@@ -1,6 +1,6 @@
 {
   "source": "mahdibland",
-  "updated_at": "2026-12-17T13:40:49+00:00",
+  "updated_at": "2026-12-17T19:55:01+00:00",
   "stats": {
     "raw_lines": 200,
     "parsed_uris": 200,
@@ -12,9 +12,23 @@
     "filtered_dead_tcp": 0,
     "deduped_same_ip": 2,
     "rejected": 0,
-    "total_nodes": 198
+    "total_nodes": 197
   },
   "nodes": [
+    {
+      "ip": "102.133.165.160",
+      "port": 16233,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "102.133.165.160"
+    },
+    {
+      "ip": "102.37.156.224",
+      "port": 443,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "102.37.156.224"
+    },
     {
       "ip": "107.149.35.18",
       "port": 19999,
@@ -37,18 +51,18 @@
       "server": "108.181.122.170"
     },
     {
-      "ip": "108.181.124.226",
-      "port": 443,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "108.181.124.226"
-    },
-    {
       "ip": "109.201.152.181",
       "port": 443,
       "protocol": "ss",
       "transport": "tcp",
       "server": "109.201.152.181"
+    },
+    {
+      "ip": "123.31.38.177",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "123.31.38.177"
     },
     {
       "ip": "136.176.200.9",
@@ -98,6 +112,20 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "142.214.215.218"
+    },
+    {
+      "ip": "146.70.61.37",
+      "port": 8080,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "146.70.61.37"
+    },
+    {
+      "ip": "149.22.83.129",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "149.22.83.129"
     },
     {
       "ip": "149.40.57.133",
@@ -240,6 +268,13 @@
       "server": "154.9.249.77"
     },
     {
+      "ip": "157.254.38.210",
+      "port": 20003,
+      "protocol": "trojan",
+      "transport": "tcp",
+      "server": "sclass-c2.catcat321.com"
+    },
+    {
       "ip": "158.173.140.209",
       "port": 19999,
       "protocol": "ss",
@@ -308,6 +343,13 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "163.8.44.9"
+    },
+    {
+      "ip": "167.17.64.128",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "167.17.64.128"
     },
     {
       "ip": "167.17.64.22",
@@ -422,25 +464,11 @@
       "server": "172.111.38.72"
     },
     {
-      "ip": "172.237.104.241",
-      "port": 443,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "uk01a.anyco.vip"
-    },
-    {
       "ip": "172.99.189.142",
       "port": 19999,
       "protocol": "ss",
       "transport": "tcp",
       "server": "172.99.189.142"
-    },
-    {
-      "ip": "172.99.190.64",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "172.99.190.64"
     },
     {
       "ip": "173.244.56.6",
@@ -539,13 +567,6 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "185.231.233.146"
-    },
-    {
-      "ip": "186.190.215.207",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "186.190.215.207"
     },
     {
       "ip": "188.191.111.29",
@@ -793,32 +814,11 @@
       "server": "38.107.226.88"
     },
     {
-      "ip": "38.109.228.110",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "38.109.228.110"
-    },
-    {
       "ip": "38.110.1.135",
       "port": 19999,
       "protocol": "ss",
       "transport": "tcp",
       "server": "38.110.1.135"
-    },
-    {
-      "ip": "38.114.120.191",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "38.114.120.191"
-    },
-    {
-      "ip": "38.114.120.221",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "38.114.120.221"
     },
     {
       "ip": "38.121.43.119",
@@ -947,13 +947,6 @@
       "server": "38.91.100.216"
     },
     {
-      "ip": "38.91.100.39",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "38.91.100.39"
-    },
-    {
       "ip": "38.91.107.188",
       "port": 19999,
       "protocol": "ss",
@@ -987,13 +980,6 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "45.86.51.18"
-    },
-    {
-      "ip": "57.129.113.16",
-      "port": 8388,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "57.129.113.16"
     },
     {
       "ip": "57.131.27.21",
@@ -1073,13 +1059,6 @@
       "server": "79.127.184.118"
     },
     {
-      "ip": "79.127.184.75",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "79.127.184.75"
-    },
-    {
       "ip": "82.110.60.9",
       "port": 19999,
       "protocol": "ss",
@@ -1106,6 +1085,13 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "82.38.31.162"
+    },
+    {
+      "ip": "82.38.31.176",
+      "port": 8080,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "82.38.31.176"
     },
     {
       "ip": "82.38.31.179",
@@ -1171,13 +1157,6 @@
       "server": "82.38.31.191"
     },
     {
-      "ip": "82.38.31.192",
-      "port": 8080,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "82.38.31.192"
-    },
-    {
       "ip": "82.38.31.193",
       "port": 8080,
       "protocol": "ss",
@@ -1190,6 +1169,13 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "82.38.31.194"
+    },
+    {
+      "ip": "82.38.31.199",
+      "port": 8080,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "82.38.31.199"
     },
     {
       "ip": "82.38.31.201",
@@ -1241,6 +1227,13 @@
       "server": "82.38.31.208"
     },
     {
+      "ip": "82.38.31.210",
+      "port": 8080,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "82.38.31.210"
+    },
+    {
       "ip": "82.38.31.212",
       "port": 8080,
       "protocol": "ss",
@@ -1267,13 +1260,6 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "82.38.31.216"
-    },
-    {
-      "ip": "82.38.31.217",
-      "port": 8080,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "82.38.31.217"
     },
     {
       "ip": "82.38.31.35",
@@ -1372,6 +1358,13 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "92.113.194.9"
+    },
+    {
+      "ip": "93.177.115.81",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "93.177.115.81"
     },
     {
       "ip": "93.177.115.9",
