@@ -1,6 +1,6 @@
 {
   "source": "tgparse",
-  "updated_at": "2026-12-18T22:21:56+00:00",
+  "updated_at": "2026-12-19T05:39:48+00:00",
   "stats": {
     "raw_lines": 8250,
     "parsed_uris": 8206,
@@ -10,7 +10,7 @@
     "filtered_cdn": 1285,
     "filtered_web_port": 0,
     "filtered_dead_tcp": 0,
-    "deduped_same_ip": 168,
+    "deduped_same_ip": 169,
     "rejected": 44,
     "total_nodes": 2861
   },
@@ -623,6 +623,13 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "109.94.164.216"
+    },
+    {
+      "ip": "109.94.96.223",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "node.glad-tree.boxd.sh"
     },
     {
       "ip": "111.235.151.68",
@@ -3950,13 +3957,6 @@
       "server": "demsn.welnax.ir"
     },
     {
-      "ip": "162.249.126.41",
-      "port": 8443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "cdn7-39.vk-cdnvideo.com"
-    },
-    {
       "ip": "162.251.60.117",
       "port": 19999,
       "protocol": "ss",
@@ -6547,6 +6547,13 @@
       "server": "18.192.50.101"
     },
     {
+      "ip": "18.194.10.239",
+      "port": 30001,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "vh-pan-1.kingmna.com"
+    },
+    {
       "ip": "18.196.125.99",
       "port": 443,
       "protocol": "ss",
@@ -7730,7 +7737,7 @@
       "server": "iipcld5.kingmna.com"
     },
     {
-      "ip": "192.0.63.19",
+      "ip": "192.0.63.22",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
@@ -8843,6 +8850,13 @@
       "server": "198.98.53.130"
     },
     {
+      "ip": "199.107.164.221",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "cnam2.avngshop.ir"
+    },
+    {
       "ip": "199.181.197.1",
       "port": 8443,
       "protocol": "vmess",
@@ -9058,6 +9072,13 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "2.7.9.2"
+    },
+    {
+      "ip": "20.101.136.137",
+      "port": 443,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "c3.nastuh.link"
     },
     {
       "ip": "20.123.34.66",
@@ -10698,7 +10719,7 @@
       "server": "3.126.31.60"
     },
     {
-      "ip": "3.129.67.251",
+      "ip": "3.129.238.232",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
@@ -10712,28 +10733,28 @@
       "server": "us2.devmixa.ir"
     },
     {
-      "ip": "3.167.64.162",
+      "ip": "3.163.19.229",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
       "server": "inch.crossnet.ir"
     },
     {
-      "ip": "3.167.64.165",
+      "ip": "3.163.19.37",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
       "server": "inch.crossnet.ir"
     },
     {
-      "ip": "3.167.64.209",
+      "ip": "3.163.19.57",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
       "server": "inch.crossnet.ir"
     },
     {
-      "ip": "3.167.64.47",
+      "ip": "3.163.19.77",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
@@ -10829,13 +10850,6 @@
       "protocol": "ss",
       "transport": "tcp",
       "server": "3.65.219.84"
-    },
-    {
-      "ip": "3.65.3.197",
-      "port": 30001,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "vh-pan-1.kingmna.com"
     },
     {
       "ip": "3.67.180.132",
@@ -12553,13 +12567,6 @@
       "server": "cnam.avngshop.ir"
     },
     {
-      "ip": "45.150.115.114",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "cnam2.avngshop.ir"
-    },
-    {
       "ip": "45.151.101.103",
       "port": 443,
       "protocol": "vless",
@@ -12777,18 +12784,18 @@
       "server": "bank.mobile-signal.sbs"
     },
     {
-      "ip": "45.67.215.1",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "ip.wit.cluod.avngshop.ir"
-    },
-    {
       "ip": "45.67.215.159",
       "port": 2087,
       "protocol": "vless",
       "transport": "tcp",
       "server": "45.67.215.159"
+    },
+    {
+      "ip": "45.67.215.3",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "ip.wit.cluod.avngshop.ir"
     },
     {
       "ip": "45.74.178.128",
@@ -13484,13 +13491,6 @@
       "server": "static.29.149.13.49.clients.your-server.de"
     },
     {
-      "ip": "49.13.186.94",
-      "port": 2443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "de-smart.rehan-iogsar.ir"
-    },
-    {
       "ip": "49.13.19.156",
       "port": 28117,
       "protocol": "vless",
@@ -13638,7 +13638,7 @@
       "server": "5.161.16.83"
     },
     {
-      "ip": "5.161.25.107",
+      "ip": "5.161.25.95",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
@@ -14119,13 +14119,6 @@
       "protocol": "hysteria2",
       "transport": "udp",
       "server": "promo.betust.net"
-    },
-    {
-      "ip": "51.124.231.24",
-      "port": 443,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "c3.nastuh.link"
     },
     {
       "ip": "51.158.206.25",
@@ -17516,7 +17509,7 @@
       "server": "0dbe20t.pl9.pellwick.top"
     },
     {
-      "ip": "82.41.162.97",
+      "ip": "82.41.162.98",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
@@ -17558,7 +17551,14 @@
       "server": "fr.abbaas.net"
     },
     {
-      "ip": "83.136.253.55",
+      "ip": "83.136.250.251",
+      "port": 8880,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "uk-lb.rehan-iogsar.ir"
+    },
+    {
+      "ip": "83.136.254.137",
       "port": 8880,
       "protocol": "vless",
       "transport": "tcp",
@@ -17649,7 +17649,7 @@
       "server": "83.245.45.8"
     },
     {
-      "ip": "83.254.150.198",
+      "ip": "83.254.145.99",
       "port": 504,
       "protocol": "vless",
       "transport": "tcp",
@@ -18790,7 +18790,7 @@
       "server": "jjmamad.qevmar.ir"
     },
     {
-      "ip": "90.98.28.60",
+      "ip": "90.98.28.68",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
@@ -18818,14 +18818,14 @@
       "server": "ipfaast1.kingmna.com"
     },
     {
-      "ip": "90.98.45.75",
+      "ip": "90.98.45.79",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
       "server": "ipfaast3.kingmna.com"
     },
     {
-      "ip": "90.98.49.7",
+      "ip": "90.98.49.11",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
@@ -18902,13 +18902,6 @@
       "server": "ci.cloudof1.ir"
     },
     {
-      "ip": "91.107.171.10",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "www.tgju.org"
-    },
-    {
       "ip": "91.107.174.133",
       "port": 14639,
       "protocol": "trojan",
@@ -18963,6 +18956,13 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "london1.herfeishoo20.com"
+    },
+    {
+      "ip": "91.107.247.169",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "www.tgju.org"
     },
     {
       "ip": "91.107.247.173",
@@ -19189,11 +19189,11 @@
       "server": "f96eb7fd66d4.salzivo.ir"
     },
     {
-      "ip": "91.98.102.21",
-      "port": 5531,
+      "ip": "91.98.102.82",
+      "port": 2443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "f96eb7fd66d4.salzivo.ir"
+      "server": "de-smart.rehan-iogsar.ir"
     },
     {
       "ip": "91.98.104.223",
@@ -19637,14 +19637,7 @@
       "server": "h1.abol.ahbpanel.ir"
     },
     {
-      "ip": "94.237.61.4",
-      "port": 8880,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "uk-lb.rehan-iogsar.ir"
-    },
-    {
-      "ip": "94.237.63.17",
+      "ip": "94.237.50.137",
       "port": 8880,
       "protocol": "vless",
       "transport": "tcp",
@@ -19712,6 +19705,13 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "95.129.236.252"
+    },
+    {
+      "ip": "95.133.245.166",
+      "port": 8443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "cdn7-39.vk-cdnvideo.com"
     },
     {
       "ip": "95.155.131.114",
