@@ -85,10 +85,16 @@ _DOMAIN_RE = re.compile(
 )
 _DISALLOWED_TLDS = frozenset({"local", "localhost", "internal", "onion", "test", "example", "invalid", "arpa"})
 _PLACEHOLDER_SERVERS = frozenset({
-    "1.1.1.1", "1.0.0.1", "8.8.8.8", "8.8.4.4", "9.9.9.9",
-    "114.114.114.114", "223.5.5.5", "223.6.6.6", "119.29.29.29",
-    "180.76.76.76", "208.67.222.222", "208.67.220.220",
-    "127.0.0.1", "0.0.0.0", "localhost",
+    "1.1.1.1", "1.0.0.1", "8.8.8.8", "8.8.4.4", "9.9.9.9", "149.112.112.112",
+    "114.114.114.114", "114.114.115.115", "223.5.5.5", "223.6.6.6",
+    "119.29.29.29", "119.28.28.28", "180.76.76.76",
+    "208.67.222.222", "208.67.220.220", "1.2.4.8", "210.2.4.8", "101.226.4.6",
+    "1.2.3.4", "1.2.3.5", "4.3.2.1",
+    "0.0.0.0", "255.255.255.255", "127.0.0.1",
+    "2606:4700:4700::1111", "2606:4700:4700::1001",
+    "2001:4860:4860::8888", "2001:4860:4860::8844",
+    "2620:fe::fe", "2620:fe::9", "2400:3200::1", "2400:3200:baba::1",
+    "::", "::1", "localhost",
     "baidu.com", "www.baidu.com", "google.com", "www.google.com",
     "cloudflare.com", "www.cloudflare.com", "qq.com", "www.qq.com",
 })
@@ -100,6 +106,12 @@ _RESTRICTED_DOMAIN_SUFFIXES = (
     "gov",
     "edu",
     "mil",
+    "gov.hk",
+    "edu.hk",
+    "gov.tw",
+    "edu.tw",
+    "gov.mo",
+    "edu.mo",
 )
 _SPOOFED_WHITE_DOMAINS = frozenset({
     "baidu.com",
@@ -111,6 +123,7 @@ _SPOOFED_WHITE_DOMAINS = frozenset({
     "alipay.com",
     "aliyun.com",
     "163.com",
+    "126.com",
     "sina.com.cn",
     "weibo.com",
     "douyin.com",
@@ -122,7 +135,32 @@ _SPOOFED_WHITE_DOMAINS = frozenset({
     "windowsupdate.com",
     "google.com",
     "cloudflare.com",
+    "facebook.com",
+    "fbcdn.net",
+    "twitter.com",
+    "x.com",
+    "twimg.com",
 })
+_GFW_POISONED_SINKHOLE_NETWORKS = tuple(
+    ipaddress.ip_network(cidr)
+    for cidr in (
+        # Meta / Facebook
+        "31.13.64.0/18",
+        "31.13.24.0/21",
+        "66.220.144.0/20",
+        "69.63.176.0/20",
+        "69.171.224.0/19",
+        "157.240.0.0/16",
+        "173.252.64.0/18",
+        "179.60.192.0/22",
+        "185.60.216.0/22",
+        # Twitter / X
+        "199.16.156.0/22",
+        "199.59.148.0/22",
+        "104.244.42.0/24",
+        "192.133.77.0/24",
+    )
+)
 _SHARED_CDN_NETWORKS = tuple(
     ipaddress.ip_network(cidr)
     for cidr in (
@@ -248,8 +286,29 @@ PROXY_AGGREGATOR_SOURCES = (
     "epodonios",
     "ripaojiedian",
     "aiboboxx",
+    "clashgithub",
 )
+# Human-facing origin annotations for sources whose clean fetch URL differs from the site given by frontline.
+SOURCE_METADATA: dict[str, dict[str, str]] = {
+    "clashgithub": {
+        "display_name": "clashgithub.com (free-nodes/v2rayfree)",
+        "origin_url": "https://clashgithub.com/",
+        "upstream_url": "https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub",
+        "note": "站内 .txt/.yml 当前失效或占位且正文 vless 受 Cloudflare 邮箱混淆影响，实际采集同源上游 free-nodes/v2rayfree/sub；建议以 pending（待审核）消费",
+    },
+}
 AGGREGATED_PROXY_FILENAME = "tg_aggregated.json"
+
+
+def _source_origins_meta(source_keys: Iterable[str]) -> dict[str, dict[str, str]]:
+    origins: dict[str, dict[str, str]] = {}
+    for key in sorted(set(source_keys)):
+        meta = SOURCE_METADATA.get(key)
+        if meta:
+            origins[key] = {
+                k: meta[k] for k in ("display_name", "origin_url", "upstream_url") if k in meta
+            }
+    return origins
 
 
 def _utcnow_iso() -> str:
@@ -287,6 +346,24 @@ def _public_ip(raw: str) -> str | None:
     ):
         return None
     return str(addr)
+
+
+def _is_forbidden_node_ip(ip_str: str) -> bool:
+    if not ip_str:
+        return False
+    if ip_str in _PLACEHOLDER_SERVERS:
+        return True
+    try:
+        addr = ipaddress.ip_address(ip_str)
+    except ValueError:
+        return False
+    if isinstance(addr, ipaddress.IPv6Address) and addr.ipv4_mapped:
+        addr = addr.ipv4_mapped
+    if str(addr) in _PLACEHOLDER_SERVERS:
+        return True
+    if addr.version == 4 and any(addr in net for net in _GFW_POISONED_SINKHOLE_NETWORKS):
+        return True
+    return False
 
 
 def _is_shared_cdn_ip(ip_str: str) -> bool:
@@ -374,7 +451,7 @@ def _extract_plain_ips(body: bytes) -> list[str]:
                 line = host_part
                 port_num = int(port_part)
         ip = _public_ip(line)
-        if not ip or ip in _PLACEHOLDER_SERVERS or _is_shared_cdn_ip(ip):
+        if not ip or _is_forbidden_node_ip(ip) or _is_shared_cdn_ip(ip):
             continue
         if port_num is not None:
             entry = f"[{ip}]:{port_num}" if ":" in ip else f"{ip}:{port_num}"
@@ -453,7 +530,7 @@ def sync_vpngate(body: bytes) -> dict[str, tuple[bytes, int]]:
     nodes = []
     for rec in rows:
         ip = _public_ip(rec.get("IP", ""))
-        if not ip or ip in seen_ips or ip in _PLACEHOLDER_SERVERS or _is_shared_cdn_ip(ip):
+        if not ip or ip in seen_ips or _is_forbidden_node_ip(ip) or _is_shared_cdn_ip(ip):
             continue
         ep = _openvpn_endpoint(rec.get("OpenVPN_ConfigData_Base64", ""), ip)
         if not ep:
@@ -533,7 +610,7 @@ def sync_protonvpn(body: bytes) -> dict[str, tuple[bytes, int]]:
             candidates.extend(srv.get(k) for k in ("ExitIP", "EntryIP"))
         for raw_ip in candidates:
             ip = _public_ip(str(raw_ip or ""))
-            if not ip or ip in seen or ip in _PLACEHOLDER_SERVERS or _is_shared_cdn_ip(ip):
+            if not ip or ip in seen or _is_forbidden_node_ip(ip) or _is_shared_cdn_ip(ip):
                 continue
             seen.add(ip)
             nodes.append({"ip": ip, "country": country, "name": name[:80]})
@@ -729,7 +806,7 @@ def _normalize_server_endpoint(
         return domain, False, port, protocol, transport
 
     ip_str = _public_ip(host_clean)
-    if not ip_str or ip_str in _PLACEHOLDER_SERVERS:
+    if not ip_str or _is_forbidden_node_ip(ip_str):
         return None
     return ip_str, True, port, protocol, transport
 
@@ -1311,7 +1388,7 @@ def _normalize_parsed_proxy_entries(
 
     for server, is_literal, port, protocol, transport in parsed_entries:
         if is_literal:
-            if server in _PLACEHOLDER_SERVERS:
+            if _is_forbidden_node_ip(server):
                 rejected += 1
                 continue
             if _is_shared_cdn_ip(server):
@@ -1347,7 +1424,7 @@ def _normalize_parsed_proxy_entries(
     for server, is_literal, port, protocol, transport in surviving_entries:
         ips = [server] if is_literal else resolved_map.get(server, [])
         for ip_str in ips:
-            if ip_str in _PLACEHOLDER_SERVERS:
+            if _is_forbidden_node_ip(ip_str):
                 rejected += 1
                 continue
             if _is_shared_cdn_ip(ip_str):
@@ -1498,15 +1575,17 @@ def _serialize_proxy_json(
     *,
     max_bytes: int = MAX_FETCH_BYTES,
     compact: bool = False,
+    extra_meta: dict[str, object] | None = None,
 ) -> tuple[bytes, int]:
     """Serialize proxy feed payload to UTF-8 JSON while staying strictly below max_bytes."""
     doc_stats = dict(stats)
     doc_stats["total_nodes"] = len(nodes)
     updated_at = _utcnow_iso()
+    envelope_meta = dict(extra_meta) if extra_meta else {}
     if not compact:
         payload = (
             json.dumps(
-                {"source": source_name, "updated_at": updated_at, "stats": doc_stats, "nodes": nodes},
+                {"source": source_name, **envelope_meta, "updated_at": updated_at, "stats": doc_stats, "nodes": nodes},
                 ensure_ascii=False,
                 indent=2,
             )
@@ -1518,7 +1597,7 @@ def _serialize_proxy_json(
     compact_nodes = list(nodes)
     payload = (
         json.dumps(
-            {"source": source_name, "updated_at": updated_at, "stats": doc_stats, "nodes": compact_nodes},
+            {"source": source_name, **envelope_meta, "updated_at": updated_at, "stats": doc_stats, "nodes": compact_nodes},
             ensure_ascii=False,
             separators=(",", ":"),
         )
@@ -1541,7 +1620,7 @@ def _serialize_proxy_json(
             )
         payload = (
             json.dumps(
-                {"source": source_name, "updated_at": updated_at, "stats": doc_stats, "nodes": compact_nodes},
+                {"source": source_name, **envelope_meta, "updated_at": updated_at, "stats": doc_stats, "nodes": compact_nodes},
                 ensure_ascii=False,
                 separators=(",", ":"),
             )
@@ -1602,7 +1681,12 @@ def sync_proxy_subscription(
     if not nodes:
         raise ValueError(f"empty {source_name} nodes")
 
-    payload, count = _serialize_proxy_json(source_name, nodes, stats)
+    payload, count = _serialize_proxy_json(
+        source_name,
+        nodes,
+        stats,
+        extra_meta=SOURCE_METADATA.get(source_name),
+    )
     return {out_filename: (payload, count)}
 
 
@@ -1995,7 +2079,14 @@ def build_aggregated_proxy_feed(
         "max_source_count": max((int(item["source_count"]) for item in ranked_items), default=0),
         "probe_tcp": bool(probe_tcp),
     }
-    return _serialize_proxy_json("tg_aggregated", ranked_items, agg_stats, max_bytes=max_bytes)
+    origins = _source_origins_meta(active_feeds)
+    return _serialize_proxy_json(
+        "tg_aggregated",
+        ranked_items,
+        agg_stats,
+        max_bytes=max_bytes,
+        extra_meta={"source_origins": origins} if origins else None,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -2123,6 +2214,7 @@ _SKIP_DISCOVERY_REPOS = frozenset({
     "epodonios/v2ray-configs",
     "ripaojiedian/freenode",
     "aiboboxx/v2rayfree",
+    "free-nodes/v2rayfree",
     "surfboardv2ray/tgparse",
     "secops-institute/tor-ip-addresses",
     "joe12387/open-source-vpn-ip-lists",
@@ -2316,7 +2408,7 @@ def _is_poisoned_or_bogon_reason(host_raw: object) -> bool:
         return _is_poisoned_server_domain(clean)
     if isinstance(addr, ipaddress.IPv6Address) and addr.ipv4_mapped:
         addr = addr.ipv4_mapped
-    if str(addr) in _PLACEHOLDER_SERVERS:
+    if _is_forbidden_node_ip(str(addr)):
         return True
     if addr.is_private or addr.is_loopback or addr.is_link_local or addr.is_multicast or addr.is_reserved:
         return True
@@ -2934,6 +3026,13 @@ def _save_discovery_cache(out_dir: Path, cache: dict[str, list[dict[str, object]
     _atomic_write(out_dir / DISCOVERY_CACHE_FILENAME, payload)
 
 
+def _is_skipped_discovery_source_id(source_id: str) -> bool:
+    if not source_id.startswith("gh:"):
+        return False
+    repo_part = source_id[3:].split(":", 1)[0].strip().lower()
+    return repo_part in _SKIP_DISCOVERY_REPOS
+
+
 def _enqueue_discovery_candidate(
     state: dict[str, object],
     *,
@@ -2943,7 +3042,7 @@ def _enqueue_discovery_candidate(
     discovered_via: str,
     depth: int,
 ) -> bool:
-    if depth > MAX_DISCOVERY_DEPTH:
+    if depth > MAX_DISCOVERY_DEPTH or _is_skipped_discovery_source_id(source_id):
         return False
     sources = state.setdefault("sources", {})
     assert isinstance(sources, dict)
@@ -3368,7 +3467,7 @@ def _fetch_structured_official_api(source_id: str, url: str, *, timeout: int = 2
                 continue
             for raw_addr in relay.get("a") or ():
                 ip = _public_ip(str(raw_addr or ""))
-                if not ip or ip in seen_ips or ip in _PLACEHOLDER_SERVERS or _is_shared_cdn_ip(ip):
+                if not ip or ip in seen_ips or _is_forbidden_node_ip(ip) or _is_shared_cdn_ip(ip):
                     continue
                 seen_ips.add(ip)
                 nodes.append({"ip": ip, "port": 9001, "protocol": "tor", "transport": "tcp", "server": ip})
@@ -3380,7 +3479,7 @@ def _fetch_structured_official_api(source_id: str, url: str, *, timeout: int = 2
                 if not isinstance(host_obj, dict):
                     continue
                 ip = _public_ip(str(host_obj.get("host") or ""))
-                if not ip or ip in seen_ips or ip in _PLACEHOLDER_SERVERS or _is_shared_cdn_ip(ip):
+                if not ip or ip in seen_ips or _is_forbidden_node_ip(ip) or _is_shared_cdn_ip(ip):
                     continue
                 seen_ips.add(ip)
                 nodes.append({"ip": ip, "port": 2049, "protocol": "wireguard", "transport": "udp", "server": str(host_obj.get("hostname") or ip)})
@@ -3394,7 +3493,7 @@ def _fetch_structured_official_api(source_id: str, url: str, *, timeout: int = 2
         resolved = _resolve_domains_batch(valid_domains, max_workers=16, max_seconds=15.0)
         for dom in valid_domains:
             for ip in resolved.get(dom, []):
-                if ip in seen_ips or ip in _PLACEHOLDER_SERVERS or _is_shared_cdn_ip(ip):
+                if ip in seen_ips or _is_forbidden_node_ip(ip) or _is_shared_cdn_ip(ip):
                     continue
                 seen_ips.add(ip)
                 nodes.append({"ip": ip, "port": 51820, "protocol": "wireguard", "transport": "udp", "server": dom})
@@ -3453,6 +3552,9 @@ def run_discovery_cycle(
     cache = _load_discovery_cache(out_dir)
     sources = state.setdefault("sources", {})
     assert isinstance(sources, dict)
+    for stale_sid in [sid for sid in list(sources.keys()) if _is_skipped_discovery_source_id(str(sid))]:
+        sources.pop(stale_sid, None)
+        cache.pop(stale_sid, None)
     data_lock = threading.Lock()
     tg_lock = threading.Lock()
     new_candidates = 0
@@ -3933,7 +4035,7 @@ def _update_ip_persistence(
     updated = dict(persistence)
     for raw_ip in seen_ips:
         ip_str = _public_ip(str(raw_ip or ""))
-        if not ip_str or ip_str in _PLACEHOLDER_SERVERS or _is_shared_cdn_ip(ip_str):
+        if not ip_str or _is_forbidden_node_ip(ip_str) or _is_shared_cdn_ip(ip_str):
             continue
         prev = updated.get(ip_str)
         if isinstance(prev, dict):
@@ -4027,7 +4129,7 @@ def _probe_auto_discovered_endpoints(
             transport = str(rec.get("transport") or "").strip().lower()
             if not ip_str or port is None or transport != "tcp":
                 continue
-            if ip_str in _PLACEHOLDER_SERVERS or _is_shared_cdn_ip(ip_str):
+            if _is_forbidden_node_ip(ip_str) or _is_shared_cdn_ip(ip_str):
                 continue
             ep_hits[(ip_str, port)] += 1
 
@@ -4158,7 +4260,7 @@ def build_auto_tiered_outputs(
             protocol = str(rec.get("protocol") or "").strip().lower()
             transport = str(rec.get("transport") or "").strip().lower()
             server = str(rec.get("server") or ip_str or "").strip()
-            if not ip_str or ip_str in _PLACEHOLDER_SERVERS or _is_shared_cdn_ip(ip_str):
+            if not ip_str or _is_forbidden_node_ip(ip_str) or _is_shared_cdn_ip(ip_str):
                 continue
             if not is_official and (port is None or not protocol or transport not in ("tcp", "udp")):
                 continue
@@ -4311,6 +4413,15 @@ def build_auto_tiered_outputs(
     formal_items.sort(key=_sort_key)
     formal_items = formal_items[:AUTO_VERIFIED_MAX_NODES]
 
+    def _origins_for_items(items: list[dict[str, object]]) -> dict[str, object] | None:
+        used: list[str] = []
+        for item in items:
+            srcs = item.get("sources")
+            if isinstance(srcs, list):
+                used.extend(str(s) for s in srcs)
+        origins = _source_origins_meta(used)
+        return {"source_origins": origins} if origins else None
+
     all_stats: dict[str, object] = {
         "unique_nodes": len(all_items),
         "corroborated_nodes": sum(1 for item in all_items if int(item.get("source_count") or 0) >= 2),
@@ -4319,7 +4430,12 @@ def build_auto_tiered_outputs(
         "probe_tcp": bool(probe_tcp or probe_auto_tcp),
     }
     all_out = _serialize_proxy_json(
-        "auto_discovered_all", all_items, all_stats, max_bytes=max_output_bytes, compact=True
+        "auto_discovered_all",
+        all_items,
+        all_stats,
+        max_bytes=max_output_bytes,
+        compact=True,
+        extra_meta=_origins_for_items(all_items),
     )
 
     formal_out: tuple[bytes, int] | None = None
@@ -4334,7 +4450,12 @@ def build_auto_tiered_outputs(
             "probe_tcp": bool(probe_tcp or probe_auto_tcp),
         }
         formal_out = _serialize_proxy_json(
-            "auto_verified_formal", formal_items, formal_stats, max_bytes=max_output_bytes, compact=True
+            "auto_verified_formal",
+            formal_items,
+            formal_stats,
+            max_bytes=max_output_bytes,
+            compact=True,
+            extra_meta=_origins_for_items(formal_items),
         )
         kept_formal_count = int(formal_out[1])
 
@@ -4346,6 +4467,7 @@ def build_auto_tiered_outputs(
         if str(item["ip"]) not in formal_ips
         and str(item["ip"]) not in excluded_fixed_ips
         and int(item.get("port") or 0) > 0
+        and not _is_forbidden_node_ip(str(item["ip"]))
         and not _is_shared_cdn_ip(str(item["ip"]))
     ]
     delta_items.sort(key=_sort_key)
@@ -4358,7 +4480,12 @@ def build_auto_tiered_outputs(
         "probe_tcp": bool(probe_tcp or probe_auto_tcp),
     }
     delta_out = _serialize_proxy_json(
-        "auto_pending_delta", delta_items, delta_stats, max_bytes=max_output_bytes, compact=True
+        "auto_pending_delta",
+        delta_items,
+        delta_stats,
+        max_bytes=max_output_bytes,
+        compact=True,
+        extra_meta=_origins_for_items(delta_items),
     )
 
     return all_out, formal_out, delta_out
@@ -4418,6 +4545,7 @@ SOURCES = {
     "epodonios": ("https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_Sub.txt", _sync_proxy_source("epodonios", "epodonios.json")),
     "ripaojiedian": ("https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub", _sync_proxy_source("ripaojiedian", "ripaojiedian.json")),
     "aiboboxx": ("https://raw.githubusercontent.com/aiboboxx/v2rayfree/main/v2", _sync_proxy_source("aiboboxx", "aiboboxx.json")),
+    "clashgithub": ("https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub", _sync_proxy_source("clashgithub", "clashgithub.json")),
     "goida_proxies": (None, sync_goida_proxies),
     "igareck_black": (None, sync_igareck_black),
 }
@@ -4582,6 +4710,7 @@ def run_sync(
     failed = 0
     for name in selected:
         url, handler = SOURCES[name]
+        source_meta = SOURCE_METADATA.get(name) or {}
         try:
             if url is None:
                 files = handler(
@@ -4612,6 +4741,7 @@ def run_sync(
                 failed += 1
                 results[name] = {
                     **prev,
+                    **source_meta,
                     "ok": False,
                     "last_error": f"ShrinkGuardError: {shrink_reason}",
                     "last_attempt_at": _utcnow_iso(),
@@ -4635,6 +4765,7 @@ def run_sync(
                         elif name in ("goida_proxies", "vpngate", "protonvpn"):
                             synced_special_nodes[name] = doc["nodes"]
             results[name] = {
+                **source_meta,
                 "ok": True,
                 "updated_at": _utcnow_iso(),
                 "files": written,
@@ -4646,6 +4777,7 @@ def run_sync(
             prev = results.get(name) if isinstance(results.get(name), dict) else {}
             results[name] = {
                 **prev,
+                **source_meta,
                 "ok": False,
                 "last_error": f"{type(exc).__name__}: {exc}",
                 "last_attempt_at": _utcnow_iso(),
@@ -4728,7 +4860,7 @@ def run_sync(
                     transport = str(rec.get("transport") or "").strip().lower()
                     if not ip_str or port is None or transport not in ("tcp", "udp"):
                         continue
-                    if ip_str in _PLACEHOLDER_SERVERS or _is_shared_cdn_ip(ip_str):
+                    if _is_forbidden_node_ip(ip_str) or _is_shared_cdn_ip(ip_str):
                         continue
                     if probe_auto_tcp and auto_probe_results is not None and transport == "tcp":
                         ep = (ip_str, port)
