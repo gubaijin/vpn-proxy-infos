@@ -1,34 +1,20 @@
 {
   "source": "ripaojiedian",
-  "updated_at": "2026-12-24T19:10:23+00:00",
+  "updated_at": "2026-12-25T01:40:28+00:00",
   "stats": {
-    "raw_lines": 22,
-    "parsed_uris": 22,
+    "raw_lines": 26,
+    "parsed_uris": 26,
     "unique_domains": 5,
     "resolved_domains": 5,
     "unresolved_domains": 0,
     "filtered_cdn": 0,
     "filtered_web_port": 0,
     "filtered_dead_tcp": 0,
-    "deduped_same_ip": 0,
+    "deduped_same_ip": 1,
     "rejected": 0,
-    "total_nodes": 25
+    "total_nodes": 28
   },
   "nodes": [
-    {
-      "ip": "104.233.251.175",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "104.233.251.175"
-    },
-    {
-      "ip": "107.149.126.16",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "107.149.126.16"
-    },
     {
       "ip": "107.149.188.175",
       "port": 443,
@@ -37,25 +23,39 @@
       "server": "107.149.188.175"
     },
     {
-      "ip": "112.119.139.97",
-      "port": 443,
-      "protocol": "anytls",
-      "transport": "tcp",
-      "server": "ibsdsf.df6h451rh.xin"
-    },
-    {
-      "ip": "125.224.48.237",
+      "ip": "111.252.180.234",
       "port": 443,
       "protocol": "anytls",
       "transport": "tcp",
       "server": "a54ge.df6h451rh.xin"
     },
     {
-      "ip": "125.230.67.72",
+      "ip": "112.119.53.9",
+      "port": 443,
+      "protocol": "anytls",
+      "transport": "tcp",
+      "server": "ibsdsf.df6h451rh.xin"
+    },
+    {
+      "ip": "122.118.138.214",
+      "port": 443,
+      "protocol": "anytls",
+      "transport": "tcp",
+      "server": "er8u54dh.df6h451rh.xin"
+    },
+    {
+      "ip": "125.224.60.61",
       "port": 443,
       "protocol": "anytls",
       "transport": "tcp",
       "server": "mfjh645drfj1dr6j5.df6h451rh.xin"
+    },
+    {
+      "ip": "137.175.6.35",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "137.175.6.35"
     },
     {
       "ip": "139.162.91.137",
@@ -121,25 +121,32 @@
       "server": "172.236.241.130"
     },
     {
-      "ip": "176.116.35.17",
-      "port": 1270,
-      "protocol": "vmess",
-      "transport": "tcp",
-      "server": "176.116.35.17"
-    },
-    {
-      "ip": "177.2.20.83",
-      "port": 36778,
-      "protocol": "trojan",
-      "transport": "tcp",
-      "server": "177.2.20.83"
-    },
-    {
-      "ip": "191.223.39.246",
+      "ip": "172.81.96.29",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "191.223.39.246"
+      "server": "172.81.96.29"
+    },
+    {
+      "ip": "177.2.20.245",
+      "port": 35754,
+      "protocol": "anytls",
+      "transport": "tcp",
+      "server": "177.2.20.245"
+    },
+    {
+      "ip": "188.208.49.15",
+      "port": 11371,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "188.208.49.15"
+    },
+    {
+      "ip": "191.223.39.79",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "191.223.39.79"
     },
     {
       "ip": "2001:b030:a429:61b:600c:ca6:a415:fcdc",
@@ -163,11 +170,11 @@
       "server": "er8u54dh.df6h451rh.xin"
     },
     {
-      "ip": "216.122.186.45",
-      "port": 19999,
-      "protocol": "ss",
+      "ip": "38.106.19.247",
+      "port": 22301,
+      "protocol": "trojan",
       "transport": "tcp",
-      "server": "216.122.186.45"
+      "server": "38.106.19.247"
     },
     {
       "ip": "45.76.100.165",
@@ -177,18 +184,32 @@
       "server": "45.76.100.165"
     },
     {
-      "ip": "61.224.104.10",
-      "port": 443,
-      "protocol": "anytls",
-      "transport": "tcp",
-      "server": "er8u54dh.df6h451rh.xin"
-    },
-    {
-      "ip": "61.224.74.1",
+      "ip": "61.224.86.29",
       "port": 443,
       "protocol": "trojan",
       "transport": "tcp",
       "server": "zhilegelian444.bpca2026.top"
+    },
+    {
+      "ip": "91.124.168.6",
+      "port": 11371,
+      "protocol": "vmess",
+      "transport": "tcp",
+      "server": "91.124.168.6"
+    },
+    {
+      "ip": "91.124.168.7",
+      "port": 52014,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "91.124.168.7"
+    },
+    {
+      "ip": "91.124.168.9",
+      "port": 19999,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "91.124.168.9"
     }
   ]
 }
