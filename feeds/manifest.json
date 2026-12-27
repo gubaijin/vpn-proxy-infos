@@ -1,27 +1,27 @@
 {
-  "generated_at": "2026-12-27T13:54:56+00:00",
-  "succeeded": 15,
-  "failed": 7,
+  "generated_at": "2026-12-27T20:01:57+00:00",
+  "succeeded": 16,
+  "failed": 6,
   "sources": {
     "vpngate": {
       "ok": true,
-      "updated_at": "2026-12-27T13:51:42+00:00",
+      "updated_at": "2026-12-27T19:57:34+00:00",
       "files": {
         "vpngate.csv": {
-          "count": 97,
-          "bytes": 1307112,
-          "sha256": "2f4ff0b548068b815a29f0af1e92ad5d366720f87fc2fdae771d5e8ddea1cfc7"
+          "count": 95,
+          "bytes": 1280150,
+          "sha256": "28802e8a18b01bcb59255774b41b10fee117399951cb490f9b3c09bf1672e6bc"
         },
         "vpngate.json": {
-          "count": 97,
-          "bytes": 16872,
-          "sha256": "82c9cc6b8187317453d175f82a928a24ef7cf59e083ff44724736d6c51b722a2"
+          "count": 95,
+          "bytes": 16522,
+          "sha256": "6dd5701a8b27a1b56413af757b88278bb9e2749eab5f52f9deb55ac4b445b958"
         }
       }
     },
     "mullvad": {
       "ok": true,
-      "updated_at": "2026-12-27T13:51:44+00:00",
+      "updated_at": "2026-12-27T19:57:36+00:00",
       "files": {
         "mullvad.json": {
           "count": 1058,
@@ -32,12 +32,12 @@
     },
     "protonvpn": {
       "ok": true,
-      "updated_at": "2026-12-27T13:51:44+00:00",
+      "updated_at": "2026-12-27T19:57:37+00:00",
       "files": {
         "protonvpn.json": {
           "count": 647,
           "bytes": 57701,
-          "sha256": "1216fac7e23b7b7e8b11775d084f0a0fd30c1c6902f1b92354be512447acaa3f"
+          "sha256": "c4f5190bc9c98e4644c2d3fe1dc76570d739439fb6ef0ee19efaa6e3a6f39e91"
         }
       }
     },
@@ -52,11 +52,11 @@
         }
       },
       "last_error": "HTTPError: HTTP Error 503: Backend.max_conn reached",
-      "last_attempt_at": "2026-12-27T13:51:44+00:00"
+      "last_attempt_at": "2026-12-27T19:57:37+00:00"
     },
     "ivpn": {
       "ok": true,
-      "updated_at": "2026-12-27T13:51:45+00:00",
+      "updated_at": "2026-12-27T19:57:37+00:00",
       "files": {
         "ivpn.txt": {
           "count": 264,
@@ -66,26 +66,24 @@
       }
     },
     "windscribe": {
-      "ok": false,
-      "updated_at": "2026-12-27T06:22:40+00:00",
+      "ok": true,
+      "updated_at": "2026-12-27T19:57:37+00:00",
       "files": {
         "windscribe.txt": {
           "count": 1080,
           "bytes": 15339,
           "sha256": "be669ab151c649b38af10e4dad22f3997b6e6de87e50140f1cf646f1ac1ef73f"
         }
-      },
-      "last_error": "HTTPError: HTTP Error 503: Backend.max_conn reached",
-      "last_attempt_at": "2026-12-27T13:51:45+00:00"
+      }
     },
     "tor_exit": {
       "ok": true,
-      "updated_at": "2026-12-27T13:51:47+00:00",
+      "updated_at": "2026-12-27T19:57:39+00:00",
       "files": {
         "tor_exit.txt": {
           "count": 1343,
-          "bytes": 19097,
-          "sha256": "aaffeffcfd6c771e547b5b4c69801451902f933846429ccaab88cddbf19b5caf"
+          "bytes": 19099,
+          "sha256": "1e75b62bebf97066af39206232d06003c12f592ea0886aa66c7860f00b9e5f5a"
         }
       }
     },
@@ -96,7 +94,7 @@
     },
     "x4bnet_vpn_ipv4": {
       "ok": true,
-      "updated_at": "2026-12-27T13:51:47+00:00",
+      "updated_at": "2026-12-27T19:57:39+00:00",
       "files": {
         "x4bnet_vpn_ipv4.txt": {
           "count": 1685,
@@ -107,7 +105,7 @@
     },
     "surfshark": {
       "ok": true,
-      "updated_at": "2026-12-27T13:51:45+00:00",
+      "updated_at": "2026-12-27T19:57:37+00:00",
       "files": {
         "surfshark.txt": {
           "count": 283,
@@ -118,7 +116,7 @@
     },
     "pia": {
       "ok": true,
-      "updated_at": "2026-12-27T13:51:45+00:00",
+      "updated_at": "2026-12-27T19:57:38+00:00",
       "files": {
         "pia.txt": {
           "count": 1594,
@@ -129,7 +127,7 @@
     },
     "airvpn": {
       "ok": true,
-      "updated_at": "2026-12-27T13:51:46+00:00",
+      "updated_at": "2026-12-27T19:57:38+00:00",
       "files": {
         "airvpn.txt": {
           "count": 2016,
@@ -140,7 +138,7 @@
     },
     "ovpn": {
       "ok": true,
-      "updated_at": "2026-12-27T13:51:46+00:00",
+      "updated_at": "2026-12-27T19:57:38+00:00",
       "files": {
         "ovpn.txt": {
           "count": 96,
@@ -160,20 +158,18 @@
         }
       },
       "last_error": "HTTPError: HTTP Error 503: Backend.max_conn reached",
-      "last_attempt_at": "2026-12-27T13:51:46+00:00"
+      "last_attempt_at": "2026-12-27T19:57:38+00:00"
     },
     "tor_nodes": {
-      "ok": false,
-      "updated_at": "2026-12-27T06:22:41+00:00",
+      "ok": true,
+      "updated_at": "2026-12-27T19:57:39+00:00",
       "files": {
         "tor_nodes.txt": {
-          "count": 10709,
-          "bytes": 187112,
-          "sha256": "24b09ea3aa03d0125faf94b70b872348f970b59c7f0ef55ee2ececa91741caef"
+          "count": 10683,
+          "bytes": 186776,
+          "sha256": "62b619e9e5994565e63a524553dc1109693ded11c3cd858701590f8e346423dd"
         }
-      },
-      "last_error": "HTTPError: HTTP Error 503: Backend.max_conn reached",
-      "last_attempt_at": "2026-12-27T13:51:47+00:00"
+      }
     },
     "firehol_socks": {
       "ok": false,
@@ -186,7 +182,7 @@
         }
       },
       "last_error": "HTTPError: HTTP Error 503: Backend.max_conn reached",
-      "last_attempt_at": "2026-12-27T13:51:47+00:00"
+      "last_attempt_at": "2026-12-27T19:57:39+00:00"
     },
     "firehol_sslproxies": {
       "ok": false,
@@ -199,27 +195,27 @@
         }
       },
       "last_error": "HTTPError: HTTP Error 503: Backend.max_conn reached",
-      "last_attempt_at": "2026-12-27T13:51:47+00:00"
+      "last_attempt_at": "2026-12-27T19:57:39+00:00"
     },
     "thespeedx_socks5": {
       "ok": true,
-      "updated_at": "2026-12-27T13:51:47+00:00",
+      "updated_at": "2026-12-27T19:57:40+00:00",
       "files": {
         "thespeedx_socks5.txt": {
-          "count": 1632,
-          "bytes": 31505,
-          "sha256": "2c00fbfeb1f030744dd807c2c6e9cb5029d98620dd1fbc39f1fe7ff6d9ffc8e3"
+          "count": 1129,
+          "bytes": 21861,
+          "sha256": "5ea4d4d5004103da7c961b65979a5642dcf9048dfb47a51f94b083bb344a5492"
         }
       }
     },
     "tgparse": {
       "ok": true,
-      "updated_at": "2026-12-27T13:52:02+00:00",
+      "updated_at": "2026-12-27T19:57:55+00:00",
       "files": {
         "tgparse.json": {
-          "count": 2822,
-          "bytes": 417547,
-          "sha256": "7f1a92ad3a96717d0dfcf3be63348162b06c102d91e8e16e6304e109a0c0da4b"
+          "count": 2780,
+          "bytes": 411533,
+          "sha256": "d5f532d8ef4428816e9b9e435794091d212cf51ec2a02d7e2c043396e5e28cf9"
         }
       }
     },
@@ -229,7 +225,7 @@
       "last_attempt_at": "2026-12-11T16:26:05+00:00"
     },
     "mahdibland": {
-      "ok": true,
+      "ok": false,
       "updated_at": "2026-12-27T13:52:03+00:00",
       "files": {
         "mahdibland.json": {
@@ -237,7 +233,9 @@
           "bytes": 28572,
           "sha256": "24d7828ce51b1f08053e5e600a1485a470b77fa96f7558b55633c5e595add2cf"
         }
-      }
+      },
+      "last_error": "HTTPError: HTTP Error 503: Backend.max_conn reached",
+      "last_attempt_at": "2026-12-27T19:57:55+00:00"
     },
     "epodonios": {
       "ok": false,
@@ -246,12 +244,12 @@
     },
     "ripaojiedian": {
       "ok": true,
-      "updated_at": "2026-12-27T13:52:03+00:00",
+      "updated_at": "2026-12-27T19:57:55+00:00",
       "files": {
         "ripaojiedian.json": {
           "count": 22,
           "bytes": 3615,
-          "sha256": "5aad1f58f5e84ccfe65d773ee5a0044a46dc4d90926bd1c940fb30e1665dd76c"
+          "sha256": "109b763e28c8ce183ff9b0263e185e54af4c52ae811bb7815cf3c8f02e03df5a"
         }
       }
     },
@@ -261,7 +259,7 @@
       "last_attempt_at": "2026-12-11T16:26:06+00:00"
     },
     "goida_proxies": {
-      "ok": true,
+      "ok": false,
       "updated_at": "2026-12-27T13:52:36+00:00",
       "files": {
         "goida_proxies.json": {
@@ -269,33 +267,33 @@
           "bytes": 1324877,
           "sha256": "e73c0b333dc866a22a5da9c3723141e2a327056111a9622f9988dbdf9644c599"
         }
-      }
+      },
+      "last_error": "ShrinkGuardError: goida_proxies.json shrunk from 8953 to 4464 (< 50% of previous snapshot; kept last-known-good)",
+      "last_attempt_at": "2026-12-27T19:58:13+00:00"
     },
     "clashgithub": {
       "display_name": "clashgithub.com (free-nodes/v2rayfree)",
       "origin_url": "https://clashgithub.com/",
       "upstream_url": "https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub",
       "note": "站内 .txt/.yml 当前失效或占位且正文 vless 受 Cloudflare 邮箱混淆影响，实际采集同源上游 free-nodes/v2rayfree/sub；建议以 pending（待审核）消费",
-      "ok": false,
-      "updated_at": "2026-12-27T06:22:55+00:00",
+      "ok": true,
+      "updated_at": "2026-12-27T19:57:56+00:00",
       "files": {
         "clashgithub.json": {
           "count": 91,
           "bytes": 14381,
-          "sha256": "e2f13c68d1eeb4b52fa723db1542911fb950cbf0445682db513ebc2227ef5b3e"
+          "sha256": "d2e4e7c7e990201adf5408d349cbd796b98edf2a0f0dda34419898647c87e8ec"
         }
-      },
-      "last_error": "HTTPError: HTTP Error 503: Backend.max_conn reached",
-      "last_attempt_at": "2026-12-27T13:52:03+00:00"
+      }
     }
   },
   "aggregated": {
     "tg_aggregated.json": {
       "ok": true,
-      "updated_at": "2026-12-27T13:52:36+00:00",
-      "count": 3024,
-      "bytes": 665258,
-      "sha256": "cc149f2c7462ec95cfc24f8f5cfabb2dc540103ec5c5568fe7bab588aaa4b786",
+      "updated_at": "2026-12-27T19:58:13+00:00",
+      "count": 2995,
+      "bytes": 658839,
+      "sha256": "a678b28a935b0863f61f4010c4a9648ebefcb29f6fc70fe3e6fec3cc3324d730",
       "feeds": [
         "tgparse",
         "mahdibland",
@@ -305,36 +303,36 @@
     },
     "auto_discovered_all.json": {
       "ok": true,
-      "updated_at": "2026-12-27T13:54:56+00:00",
-      "count": 31596,
-      "bytes": 7858341,
-      "sha256": "813c5227da5ec163c826f8cdc81714945f0039eb304dab7c6258ce6c65052827"
+      "updated_at": "2026-12-27T20:01:57+00:00",
+      "count": 31639,
+      "bytes": 9723532,
+      "sha256": "8e52d099728805b5a15ff67df5810cec230d6c926948c6697d586bc7c94c2231"
     },
     "auto_verified_formal.json": {
       "ok": true,
-      "updated_at": "2026-12-27T13:54:56+00:00",
-      "count": 18049,
-      "bytes": 4369548,
-      "sha256": "7173a9347bed72801eeed0bc711100de8a140dddf4878781f0c9055c151e412d"
+      "updated_at": "2026-12-27T20:01:57+00:00",
+      "count": 22485,
+      "bytes": 6056451,
+      "sha256": "31d00b0c59a8371297230ca4bb996801f6bf517b1f09ecf1ed8000d0cba2e685"
     },
     "auto_pending_delta.json": {
       "ok": true,
-      "updated_at": "2026-12-27T13:54:56+00:00",
-      "count": 11316,
-      "bytes": 2815293,
-      "sha256": "e1a03e9765691b2696edc65c86fabf0ec6ff763e6e50a8059f070ca96bfccc83"
+      "updated_at": "2026-12-27T20:01:57+00:00",
+      "count": 25405,
+      "bytes": 7014792,
+      "sha256": "8824a0e295a38b8aae6f87297254a002bcba281ee71e6dca7fe0e200439a2697"
     }
   },
   "discovery": {
     "discovered_sources_total": 8000,
-    "active_sources": 2726,
-    "new_candidates": 210,
-    "fetched_with_yield": 162,
+    "active_sources": 2934,
+    "new_candidates": 488,
+    "fetched_with_yield": 326,
     "by_channel": {
-      "github_raw": 6470,
+      "github_raw": 6780,
       "official_api": 3,
-      "tg_channel": 239,
-      "web_page": 1498
+      "tg_channel": 215,
+      "web_page": 1490
     }
   }
 }
