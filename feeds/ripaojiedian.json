@@ -1,33 +1,47 @@
 {
   "source": "ripaojiedian",
-  "updated_at": "2026-12-28T01:34:01+00:00",
+  "updated_at": "2026-12-28T12:16:27+00:00",
   "stats": {
-    "raw_lines": 22,
-    "parsed_uris": 22,
-    "unique_domains": 1,
-    "resolved_domains": 1,
+    "raw_lines": 23,
+    "parsed_uris": 23,
+    "unique_domains": 3,
+    "resolved_domains": 3,
     "unresolved_domains": 0,
     "filtered_cdn": 0,
     "filtered_web_port": 0,
     "filtered_dead_tcp": 0,
-    "deduped_same_ip": 0,
+    "deduped_same_ip": 2,
     "rejected": 0,
-    "total_nodes": 22
+    "total_nodes": 24
   },
   "nodes": [
     {
-      "ip": "104.192.82.94",
+      "ip": "104.192.82.65",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "104.192.82.94"
+      "server": "104.192.82.65"
     },
     {
-      "ip": "107.148.1.49",
+      "ip": "104.233.251.176",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "107.148.1.49"
+      "server": "104.233.251.176"
+    },
+    {
+      "ip": "107.148.1.50",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "107.148.1.50"
+    },
+    {
+      "ip": "107.149.126.46",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "107.149.126.46"
     },
     {
       "ip": "107.149.188.183",
@@ -37,18 +51,25 @@
       "server": "107.149.188.183"
     },
     {
+      "ip": "13.114.46.8",
+      "port": 24200,
+      "protocol": "anytls",
+      "transport": "tcp",
+      "server": "hk-1.fzvip1.com"
+    },
+    {
+      "ip": "13.230.95.169",
+      "port": 24131,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "hk-2.fzvip1.com"
+    },
+    {
       "ip": "130.94.36.68",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
       "server": "130.94.36.68"
-    },
-    {
-      "ip": "137.175.6.36",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "137.175.6.36"
     },
     {
       "ip": "139.162.91.137",
@@ -65,11 +86,25 @@
       "server": "139.162.91.182"
     },
     {
+      "ip": "172.105.239.77",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "172.105.239.77"
+    },
+    {
       "ip": "172.233.129.172",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
       "server": "172.233.129.172"
+    },
+    {
+      "ip": "172.233.137.94",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "172.233.137.94"
     },
     {
       "ip": "172.235.50.209",
@@ -86,39 +121,39 @@
       "server": "172.235.51.71"
     },
     {
-      "ip": "172.81.96.32",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "172.81.96.32"
-    },
-    {
-      "ip": "181.215.18.22",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "181.215.18.22"
-    },
-    {
-      "ip": "188.208.49.18",
-      "port": 19999,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "188.208.49.18"
-    },
-    {
-      "ip": "188.208.49.6",
-      "port": 11371,
+      "ip": "173.232.186.35",
+      "port": 1270,
       "protocol": "vmess",
       "transport": "tcp",
-      "server": "188.208.49.6"
+      "server": "173.232.186.35"
     },
     {
-      "ip": "191.223.39.187",
+      "ip": "177.2.20.241",
+      "port": 36779,
+      "protocol": "anytls",
+      "transport": "tcp",
+      "server": "177.2.20.241"
+    },
+    {
+      "ip": "217.217.250.170",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "191.223.39.187"
+      "server": "217.217.250.170"
+    },
+    {
+      "ip": "2406:da14:14b9:1200:8546:152f:b1f4:b076",
+      "port": 24160,
+      "protocol": "anytls",
+      "transport": "tcp",
+      "server": "jp-1.fzvip1.com"
+    },
+    {
+      "ip": "2406:da18:466:4e01:70a9:197c:fd09:4e77",
+      "port": 24131,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "hk-2.fzvip1.com"
     },
     {
       "ip": "38.106.19.247",
@@ -128,13 +163,6 @@
       "server": "38.106.19.247"
     },
     {
-      "ip": "38.127.216.82",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "38.127.216.82"
-    },
-    {
       "ip": "45.63.127.213",
       "port": 443,
       "protocol": "vless",
@@ -142,32 +170,18 @@
       "server": "45.63.127.213"
     },
     {
-      "ip": "45.76.100.165",
+      "ip": "47.254.173.61",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "45.76.100.165"
+      "server": "47.254.173.61"
     },
     {
-      "ip": "46.28.69.209",
-      "port": 443,
-      "protocol": "vless",
+      "ip": "82.153.62.145",
+      "port": 19999,
+      "protocol": "ss",
       "transport": "tcp",
-      "server": "46.28.69.209"
-    },
-    {
-      "ip": "61.224.111.131",
-      "port": 443,
-      "protocol": "trojan",
-      "transport": "tcp",
-      "server": "zhilegelian444.bpca2026.top"
-    },
-    {
-      "ip": "89.19.49.175",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "89.19.49.175"
+      "server": "82.153.62.145"
     }
   ]
 }
