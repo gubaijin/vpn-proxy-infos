@@ -1,6 +1,6 @@
 {
   "source": "ripaojiedian",
-  "updated_at": "2026-12-29T07:36:50+00:00",
+  "updated_at": "2026-12-29T17:30:04+00:00",
   "stats": {
     "raw_lines": 29,
     "parsed_uris": 29,
@@ -12,7 +12,7 @@
     "filtered_dead_tcp": 0,
     "deduped_same_ip": 0,
     "rejected": 0,
-    "total_nodes": 16
+    "total_nodes": 20
   },
   "nodes": [
     {
@@ -35,6 +35,48 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "107.149.188.208"
+    },
+    {
+      "ip": "114.44.97.204",
+      "port": 34038,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "prem-n1.go-cdn.dev"
+    },
+    {
+      "ip": "114.44.97.208",
+      "port": 34038,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "prem-n1.go-cdn.dev"
+    },
+    {
+      "ip": "118.166.38.1",
+      "port": 34038,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "prem-n1.go-cdn.dev"
+    },
+    {
+      "ip": "118.166.52.74",
+      "port": 34038,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "prem-n1.go-cdn.dev"
+    },
+    {
+      "ip": "118.166.53.151",
+      "port": 34038,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "prem-n1.go-cdn.dev"
+    },
+    {
+      "ip": "118.166.54.86",
+      "port": 34038,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "prem-n1.go-cdn.dev"
     },
     {
       "ip": "129.150.32.12",
@@ -84,20 +126,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "191.223.39.187"
-    },
-    {
-      "ip": "34.146.104.106",
-      "port": 34038,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "prem-n1.go-cdn.dev"
-    },
-    {
-      "ip": "34.15.171.226",
-      "port": 34038,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "prem-n1.go-cdn.dev"
     },
     {
       "ip": "38.106.19.247",
