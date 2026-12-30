@@ -1,20 +1,27 @@
 {
   "source": "ripaojiedian",
-  "updated_at": "2026-12-29T23:53:53+00:00",
+  "updated_at": "2026-12-30T07:05:19+00:00",
   "stats": {
-    "raw_lines": 29,
-    "parsed_uris": 29,
-    "unique_domains": 2,
-    "resolved_domains": 2,
+    "raw_lines": 18,
+    "parsed_uris": 18,
+    "unique_domains": 1,
+    "resolved_domains": 1,
     "unresolved_domains": 0,
-    "filtered_cdn": 1,
+    "filtered_cdn": 0,
     "filtered_web_port": 0,
     "filtered_dead_tcp": 0,
     "deduped_same_ip": 0,
     "rejected": 0,
-    "total_nodes": 20
+    "total_nodes": 18
   },
   "nodes": [
+    {
+      "ip": "104.192.82.52",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "104.192.82.52"
+    },
     {
       "ip": "107.148.1.50",
       "port": 443,
@@ -37,39 +44,25 @@
       "server": "107.149.188.208"
     },
     {
-      "ip": "118.166.11.83",
-      "port": 34038,
-      "protocol": "vless",
+      "ip": "130.78.27.172",
+      "port": 443,
+      "protocol": "ss",
       "transport": "tcp",
-      "server": "prem-n1.go-cdn.dev"
+      "server": "a-3f5364904830.cuivert.ir"
     },
     {
-      "ip": "118.166.15.132",
-      "port": 34038,
+      "ip": "139.162.116.131",
+      "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "prem-n1.go-cdn.dev"
+      "server": "139.162.116.131"
     },
     {
-      "ip": "118.166.24.185",
-      "port": 34038,
+      "ip": "139.162.90.40",
+      "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "prem-n1.go-cdn.dev"
-    },
-    {
-      "ip": "118.166.25.12",
-      "port": 34038,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "prem-n1.go-cdn.dev"
-    },
-    {
-      "ip": "129.150.32.12",
-      "port": 20499,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "129.150.32.12"
+      "server": "139.162.90.40"
     },
     {
       "ip": "139.162.91.182",
@@ -84,6 +77,13 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "139.162.91.247"
+    },
+    {
+      "ip": "172.104.52.204",
+      "port": 30341,
+      "protocol": "ss",
+      "transport": "tcp",
+      "server": "172.104.52.204"
     },
     {
       "ip": "172.233.137.94",
@@ -107,6 +107,13 @@
       "server": "172.235.51.71"
     },
     {
+      "ip": "172.235.58.87",
+      "port": 443,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "172.235.58.87"
+    },
+    {
       "ip": "191.223.39.187",
       "port": 443,
       "protocol": "vless",
@@ -114,46 +121,25 @@
       "server": "191.223.39.187"
     },
     {
-      "ip": "38.106.19.247",
-      "port": 22301,
-      "protocol": "trojan",
+      "ip": "34.150.88.71",
+      "port": 30341,
+      "protocol": "ss",
       "transport": "tcp",
-      "server": "38.106.19.247"
+      "server": "34.150.88.71"
     },
     {
-      "ip": "45.63.127.213",
+      "ip": "45.76.100.165",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "45.63.127.213"
+      "server": "45.76.100.165"
     },
     {
-      "ip": "47.254.173.61",
+      "ip": "45.76.207.73",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "47.254.173.61"
-    },
-    {
-      "ip": "61.224.110.15",
-      "port": 443,
-      "protocol": "trojan",
-      "transport": "tcp",
-      "server": "zhilegelian444.bpca2026.top"
-    },
-    {
-      "ip": "61.228.75.103",
-      "port": 34038,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "prem-n1.go-cdn.dev"
-    },
-    {
-      "ip": "61.228.91.156",
-      "port": 34038,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "prem-n1.go-cdn.dev"
+      "server": "45.76.207.73"
     }
   ]
 }
