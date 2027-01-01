@@ -1,33 +1,33 @@
 {
   "source": "ripaojiedian",
-  "updated_at": "2026-12-31T23:51:18+00:00",
+  "updated_at": "2027-01-01T07:31:44+00:00",
   "stats": {
-    "raw_lines": 22,
-    "parsed_uris": 22,
-    "unique_domains": 3,
-    "resolved_domains": 3,
+    "raw_lines": 19,
+    "parsed_uris": 19,
+    "unique_domains": 2,
+    "resolved_domains": 2,
     "unresolved_domains": 0,
     "filtered_cdn": 5,
     "filtered_web_port": 0,
     "filtered_dead_tcp": 0,
     "deduped_same_ip": 0,
     "rejected": 0,
-    "total_nodes": 20
+    "total_nodes": 17
   },
   "nodes": [
     {
-      "ip": "104.192.82.52",
+      "ip": "104.192.82.14",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "104.192.82.52"
+      "server": "104.192.82.14"
     },
     {
-      "ip": "107.149.188.208",
+      "ip": "107.149.126.51",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "107.149.188.208"
+      "server": "107.149.126.51"
     },
     {
       "ip": "124.57.36.207",
@@ -72,20 +72,6 @@
       "server": "139.162.91.247"
     },
     {
-      "ip": "152.67.211.114",
-      "port": 58337,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "152.67.211.114"
-    },
-    {
-      "ip": "152.69.201.51",
-      "port": 15039,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "152.69.201.51"
-    },
-    {
       "ip": "172.233.137.94",
       "port": 443,
       "protocol": "vless",
@@ -114,25 +100,25 @@
       "server": "172.235.58.87"
     },
     {
-      "ip": "191.223.39.187",
+      "ip": "172.81.96.16",
       "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "191.223.39.187"
+      "server": "172.81.96.16"
     },
     {
-      "ip": "2a01:4f8:1c1b:1635::1",
-      "port": 2080,
+      "ip": "191.223.39.205",
+      "port": 443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "2a01:4f8:1c1b:1635::1"
+      "server": "191.223.39.205"
     },
     {
-      "ip": "36.232.25.12",
+      "ip": "34.247.66.20",
       "port": 443,
-      "protocol": "trojan",
+      "protocol": "ss",
       "transport": "tcp",
-      "server": "zephyr-tw1.bpca2026.top"
+      "server": "34.247.66.20"
     },
     {
       "ip": "45.76.100.165",
@@ -147,13 +133,6 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "45.76.207.73"
-    },
-    {
-      "ip": "47.77.185.194",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "47.77.185.194"
     }
   ]
 }
