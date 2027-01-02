@@ -1,47 +1,26 @@
 {
   "source": "ripaojiedian",
-  "updated_at": "2027-01-02T00:00:44+00:00",
+  "updated_at": "2027-01-02T06:59:08+00:00",
   "stats": {
-    "raw_lines": 19,
-    "parsed_uris": 19,
-    "unique_domains": 2,
-    "resolved_domains": 2,
+    "raw_lines": 14,
+    "parsed_uris": 14,
+    "unique_domains": 3,
+    "resolved_domains": 3,
     "unresolved_domains": 0,
-    "filtered_cdn": 5,
+    "filtered_cdn": 9,
     "filtered_web_port": 0,
     "filtered_dead_tcp": 0,
     "deduped_same_ip": 0,
     "rejected": 0,
-    "total_nodes": 17
+    "total_nodes": 10
   },
   "nodes": [
-    {
-      "ip": "104.192.82.14",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "104.192.82.14"
-    },
-    {
-      "ip": "107.149.126.51",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "107.149.126.51"
-    },
     {
       "ip": "124.57.36.207",
       "port": 37020,
       "protocol": "vless",
       "transport": "tcp",
       "server": "124.57.36.207"
-    },
-    {
-      "ip": "130.78.27.172",
-      "port": 443,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "a-3f5364904830.cuivert.ir"
     },
     {
       "ip": "139.162.116.131",
@@ -72,27 +51,6 @@
       "server": "139.162.91.247"
     },
     {
-      "ip": "172.233.137.94",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "172.233.137.94"
-    },
-    {
-      "ip": "172.235.50.209",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "172.235.50.209"
-    },
-    {
-      "ip": "172.235.51.71",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "172.235.51.71"
-    },
-    {
       "ip": "172.235.58.87",
       "port": 443,
       "protocol": "vless",
@@ -100,25 +58,11 @@
       "server": "172.235.58.87"
     },
     {
-      "ip": "172.81.96.16",
-      "port": 443,
+      "ip": "201.24.113.15",
+      "port": 7443,
       "protocol": "vless",
       "transport": "tcp",
-      "server": "172.81.96.16"
-    },
-    {
-      "ip": "191.223.39.205",
-      "port": 443,
-      "protocol": "vless",
-      "transport": "tcp",
-      "server": "191.223.39.205"
-    },
-    {
-      "ip": "34.247.66.20",
-      "port": 443,
-      "protocol": "ss",
-      "transport": "tcp",
-      "server": "34.247.66.20"
+      "server": "201.24.113.15"
     },
     {
       "ip": "45.76.100.165",
@@ -133,6 +77,13 @@
       "protocol": "vless",
       "transport": "tcp",
       "server": "45.76.207.73"
+    },
+    {
+      "ip": "94.103.90.148",
+      "port": 8111,
+      "protocol": "vless",
+      "transport": "tcp",
+      "server": "94.103.90.148"
     }
   ]
 }
